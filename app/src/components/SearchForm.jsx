@@ -39,7 +39,7 @@ export default function SearchForm({ open }) {
         <form className={open ? 'form open' : 'form'} id="search-form" onSubmit={(e) => { e.preventDefault(); submit() }}>
             <label htmlFor="searchInput">
                 <input
-                    autocomplete="off"
+                    autoComplete="off"
                     placeholder="Пошук..."
                     id="searchInput"
                     type="text"
@@ -48,10 +48,10 @@ export default function SearchForm({ open }) {
                 />
             </label>
             <div className="icon" role="button" id="search-button" aria-label="Пошук" onClick={submit}>
-                <svg stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" fill="none"
+                <svg strokeWidth="2" stroke="currentColor" viewBox="0 0 24 24" fill="none"
                     xmlns="http://www.w3.org/2000/svg" className="swap-on">
-                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linejoin="round"
-                        stroke-linecap="round"></path>
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" strokeLinejoin="round"
+                        strokeLinecap="round"></path>
                 </svg>
                 <svg className="swap-off"></svg>
             </div>

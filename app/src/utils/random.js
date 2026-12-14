@@ -6,7 +6,7 @@ export function randomInt(max) {
     return Math.floor(Math.random() * max) + 1
 }
 
-export function getRandomElementsWithMaxRepeat(arr, count, maxRepeat = 3) {
+export function getRandomElementsWithMaxRepeat(arr, count, maxRepeat = 1) {
     if (!arr || arr.length === 0) {
         return []
     }

@@ -17,7 +17,7 @@ export default function HomePage() {
         const selected = getRandomElementsWithMaxRepeat(
             articles,
             LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT + BOTTOM_CARDS_LIMIT,
-            3
+            1
         )
 
         return {
@@ -60,19 +60,19 @@ export default function HomePage() {
                 <div className="mw-page-container-inner">
                     <div className="wiki-main-page-grid">
                         <div className="col-left">
-                            {columns.left.map(article => (
-                                <WikiCard key={article.slug} article={article} variant="left" />
+                            {columns.left.map((article, i) => (
+                                <WikiCard key={`left-${i}-${article.slug}`} article={article} variant="left" />
                             ))}
                         </div>
                         <div className="col-right">
-                            {columns.right.map(article => (
-                                <WikiCard key={article.slug} article={article} variant="right" />
+                            {columns.right.map((article, i) => (
+                                <WikiCard key={`right-${i}-${article.slug}`} article={article} variant="right" />
                             ))}
                         </div>
                     </div>
                     <div className="col-bottom">
-                        {columns.bottom.map(article => (
-                            <WikiCard key={article.slug} article={article} variant="bottom" />
+                        {columns.bottom.map((article, i) => (
+                            <WikiCard key={`bottom-${i}-${article.slug}`} article={article} variant="bottom" />
                         ))}
                     </div>
                 </div>

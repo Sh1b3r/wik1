@@ -560,6 +560,17 @@ function SpaceWorld(props) {
         precision: 'mediump',
       }}
       style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
+      onCreated={({ gl }) => {
+        const canvas = gl.domElement
+        const handleContextLost = (e) => {
+          e.preventDefault()
+        }
+        const handleContextRestored = () => {
+          gl.setSize(canvas.clientWidth, canvas.clientHeight)
+        }
+        canvas.addEventListener('webglcontextlost', handleContextLost)
+        canvas.addEventListener('webglcontextrestored', handleContextRestored)
+      }}
     >
       <SpaceWorldContent {...props} />
     </Canvas>

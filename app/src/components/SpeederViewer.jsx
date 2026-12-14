@@ -118,11 +118,22 @@ export default function SpeederViewer({ height = '420px', className = '' }) {
 
       {/* Desktop 3D Canvas Scene (hidden on mobile to prevent any lag) */}
       <div className="speeder-viewer-canvas-wrap">
-        <Canvas
+      <Canvas
           camera={{ position: [0, 0.7, 5.2], fov: 36, near: 0.001, far: 1000 }}
           dpr={[1, 1.5]}
           shadows={false}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          onCreated={({ gl }) => {
+            const canvas = gl.domElement
+            const handleContextLost = (e) => {
+              e.preventDefault()
+            }
+            const handleContextRestored = () => {
+              gl.setSize(canvas.clientWidth, canvas.clientHeight)
+            }
+            canvas.addEventListener('webglcontextlost', handleContextLost)
+            canvas.addEventListener('webglcontextrestored', handleContextRestored)
+          }}
         >
           <ambientLight intensity={1.1} />
           <directionalLight position={[6, 12, 8]} intensity={1.8} />
