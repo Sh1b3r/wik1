@@ -1724,3 +1724,703 @@ a.new.red-link-flash {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   WEB 1.0 / РАННЯ ВІКІПЕДІЯ (2001–2003) + HTML 3.2 + ARG/TERMINAL/SEC-00
+   Увага: стилі гри (.speeder-game-wrapper) не зачіпаються!
+   ========================================================================== */
+
+:root {
+    --bg-page: #e4e4dc;
+    --border-color: #9f9f94;
+    --text-main: #111111;
+    --a-color: #0000ee;
+    --a-visited: #551a8b;
+    --a-red: #aa0000;
+    --surface: #ffffff;
+    --surface-muted: #edede6;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+/* Класичні гіперпосилання (синій / фіолетовий / червоний) */
+a {
+    color: var(--a-color);
+    text-decoration: underline;
+}
+
+a:visited {
+    color: var(--a-visited);
+}
+
+a:hover {
+    color: #cc0000;
+    text-decoration: underline;
+}
+
+a.new,
+a.new:visited {
+    color: var(--a-red);
+    text-decoration: underline dotted;
+}
+
+/* Прелоадер у стилі сервера 1998 */
+.preloader {
+    background-color: #d8d8d0;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.preloader-box {
+    background: #ffffff;
+    border: 2px outset #ffffff;
+    outline: 1px solid #444;
+    padding: 18px 26px;
+    text-align: center;
+}
+
+.preloader-text {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1rem;
+    color: #111;
+    font-weight: bold;
+    letter-spacing: 0;
+}
+
+.preloader-sub {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #555;
+}
+
+/* Шапка */
+header {
+    background-color: var(--surface-muted);
+    border-bottom: 3px ridge #b0b0a4;
+    padding: 10px 18px;
+}
+
+.header-brand {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.02em;
+    color: #000000;
+}
+
+.header-tagline {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.7rem;
+    color: #444444;
+    white-space: nowrap;
+}
+
+.retro-pipe {
+    color: #666666;
+    font-family: "Courier New", Courier, monospace;
+    user-select: none;
+}
+
+.header-nav {
+    gap: 10px;
+    font-size: 0.94rem;
+}
+
+/* Форма пошуку (HTML 3.2 inset) */
+.form {
+    background: #ffffff;
+    border: 2px inset #a0a098;
+    border-radius: 0;
+    height: 32px;
+}
+
+.form input {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+}
+
+.mobile-search-toggle {
+    background: #d8d8d0;
+    border: 2px outset #ffffff;
+    border-radius: 0;
+}
+
+.search-suggestions {
+    border: 2px outset #ffffff;
+    outline: 1px solid #666;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.search-suggestion-item {
+    font-family: "Times New Roman", Times, serif;
+    border-bottom: 1px dotted #aaa;
+}
+
+.search-suggestion-item:hover {
+    background: #000080;
+    color: #ffffff;
+}
+
+.search-suggestion-item:hover .suggestion-cat {
+    color: #dcdcdc;
+}
+
+/* Картки й контейнери (гострі кути 0px + 3D-рамки) */
+.main-card,
+.home-categories-bar,
+.grid-block-left,
+.grid-block-right,
+.grid-block-bottom,
+.content,
+.archive-entry,
+.related-card {
+    background-color: var(--surface);
+    border: 2px ridge #b0b0a4;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.main-card {
+    background-color: #f9f9f3;
+}
+
+.left-card h1,
+.content h1,
+.content h2 {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    color: #000000;
+}
+
+.content h1,
+.content h2 {
+    border-bottom: 1px solid #777770;
+}
+
+/* Смуга статусу ARG на головній */
+.retro-arg-strip {
+    background-color: #edede4;
+    border: 2px inset #b0b0a4;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+/* Категорії на головній */
+.home-category-chip {
+    background: #edede6;
+    border: 2px outset #ffffff;
+    outline: 1px solid #888;
+    border-radius: 0;
+    color: #0000ee;
+    text-decoration: underline;
+    font-size: 0.86rem;
+}
+
+.home-category-chip:hover {
+    background: #dfdfcf;
+    color: #cc0000;
+}
+
+.home-cat-count {
+    color: #333333;
+}
+
+/* Карточки на головній + статус замка */
+.card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.card-header-row > a {
+    font-weight: bold;
+    font-size: 1.08rem;
+}
+
+.card-lock-badge {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.card-lock-badge.locked {
+    background: #222;
+    color: #ffcc00;
+    border: 1px solid #000;
+}
+
+.card-lock-badge.unlocked {
+    background: #e6f4e6;
+    color: #005500;
+    border: 1px solid #005500;
+}
+
+.grid-block-locked {
+    background-color: #f4f4ee;
+    border: 2px dashed #666;
+}
+
+/* Кнопки та інпути HTML 3.2 */
+.retro-btn {
+    display: inline-block;
+    background-color: #dcdcd4;
+    color: #000000 !important;
+    border: 2px outset #ffffff;
+    outline: 1px solid #555550;
+    border-radius: 0;
+    padding: 5px 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    font-weight: bold;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.retro-btn:hover {
+    background-color: #e8e8e0;
+}
+
+.retro-btn:active,
+.retro-btn.active {
+    border-style: inset;
+    background-color: #000080;
+    color: #ffffff !important;
+}
+
+.retro-input {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px inset #999990;
+    border-radius: 0;
+    padding: 5px 8px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+}
+
+.retro-hr {
+    border: 0;
+    border-top: 1px solid #777770;
+    border-bottom: 1px solid #ffffff;
+    margin: 14px 0;
+    width: 100%;
+}
+
+/* Пов'язані таємниці та архів */
+.archive-cat-pill {
+    background: #dcdcd4;
+    border: 2px outset #ffffff;
+    outline: 1px solid #777;
+    border-radius: 0;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.archive-cat-pill.active {
+    background: #000080;
+    border-style: inset;
+    color: #ffffff;
+}
+
+.archive-entry-locked {
+    background: #f3f3eb;
+    border-style: dashed;
+    border-color: #666;
+}
+
+.archive-entry-title,
+.related-card-title {
+    color: #0000ee;
+}
+
+.related-card {
+    background: #f7f7f0;
+}
+
+.related-card:hover {
+    background: #ecece0;
+}
+
+.status-locked {
+    color: #aa0000;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+}
+
+.status-open {
+    color: #006600;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+}
+
+/* Підвал + LED-лічильник + бейджі 88x31 */
+footer {
+    background-color: var(--surface-muted);
+    border-top: 3px ridge #b0b0a4;
+    font-size: 0.9rem;
+}
+
+.retro-hit-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+}
+
+.retro-hit-counter {
+    background: #000000;
+    color: #33ff33;
+    border: 2px inset #888;
+    padding: 2px 10px;
+    letter-spacing: 0.18em;
+    font-weight: bold;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.retro-badge-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.retro-badge-88 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 34px;
+    background: #d8d8d0;
+    border: 2px outset #ffffff;
+    outline: 1px solid #444;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.62rem;
+    line-height: 1.1;
+    font-weight: bold;
+    text-align: center;
+    color: #111111;
+    text-decoration: none;
+}
+
+.retro-badge-link {
+    background: #000080;
+    color: #ffff66 !important;
+}
+
+/* DecryptorBox & зашифровані статті */
+.decryptor-box,
+.marginalia-box,
+.sec00-fieldset {
+    border: 2px groove #999990;
+    background-color: #f6f6ee;
+    padding: 14px 16px;
+    margin: 10px 0 16px;
+}
+
+.decryptor-legend,
+.marginalia-legend,
+.sec00-legend {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    font-weight: bold;
+    padding: 0 6px;
+    color: #000000;
+}
+
+.decryptor-keystone-badge {
+    display: inline-block;
+    background: #000080;
+    color: #ffff66;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+}
+
+.decryptor-desc {
+    margin: 6px 0 10px;
+    font-size: 0.96rem;
+}
+
+.decryptor-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.decryptor-label {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.decryptor-input {
+    min-width: 190px;
+}
+
+.decryptor-error {
+    margin-top: 8px;
+    color: #aa0000;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    font-weight: bold;
+}
+
+.decryptor-success {
+    margin-top: 8px;
+    color: #005500;
+    background: #e6f4e6;
+    border: 1px solid #005500;
+    padding: 6px 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.86rem;
+    font-weight: bold;
+}
+
+.decryptor-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dotted #999;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.88rem;
+}
+
+.unlocked-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #e8f5e8;
+    border: 2px inset #88aa88;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+}
+
+.unlocked-reward-pill {
+    color: #000080;
+    font-weight: bold;
+}
+
+.encrypted-heading,
+.encrypted-body-text {
+    font-family: "Courier New", Courier, monospace;
+    letter-spacing: 0.02em;
+    color: #2b2b2b;
+    background: #f2f2ea;
+    padding: 2px 4px;
+}
+
+/* Перехоплена маргіналія */
+.marginalia-container {
+    margin-top: 14px;
+}
+
+.marginalia-box {
+    background: #141714;
+    border: 2px inset #666;
+    color: #c8f5c8;
+}
+
+.marginalia-legend {
+    color: #33ff66;
+    background: #141714;
+}
+
+.marginalia-code {
+    margin: 6px 0 12px;
+    padding: 10px;
+    background: #080c08;
+    border: 1px solid #2b4a2b;
+    color: #66ff88;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.86rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.marginalia-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.marginalia-hint {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: #b7d7b7;
+}
+
+/* Сторінка Термінала & Фінал /sec-00/ */
+.terminal-subtitle {
+    margin-top: 0;
+    color: #333;
+}
+
+.terminal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.terminal-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.86rem;
+}
+
+.terminal-field-label {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    margin: 8px 0 4px;
+}
+
+.terminal-textarea {
+    width: 100%;
+    resize: vertical;
+    font-size: 0.88rem;
+}
+
+.terminal-output {
+    background: #f0f5f0;
+}
+
+.terminal-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.sector-keys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+}
+
+.sector-key-card {
+    border: 2px inset #999;
+    background: #ecece4;
+    padding: 8px 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+}
+
+.sector-key-card.unlocked {
+    background: #e6f4e6;
+    border-color: #2b7a2b;
+}
+
+.sector-key-head {
+    color: #000;
+}
+
+.sector-key-label {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.9rem;
+    margin: 2px 0;
+}
+
+.sector-key-token {
+    font-weight: bold;
+    color: #005500;
+}
+
+.retro-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #ffffff;
+}
+
+.retro-table th,
+.retro-table td {
+    border: 1px solid #888880;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.retro-table th {
+    background: #dcdcd4;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+}
+
+.sec00-radio-panel {
+    background: #0c120d;
+    color: #c8f5c8;
+    border-color: #2b5a2b;
+}
+
+.sec00-radio-panel .sec00-legend {
+    color: #33ff66;
+    background: #0c120d;
+}
+
+.sec00-radio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sec00-radio-status {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    color: #66ff88;
+}
+
+.sec00-oscilloscope {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: 110px;
+    background: #061108;
+    border: 2px inset #3b6b3b;
+    margin-bottom: 10px;
+}
+
+.sec00-transmission-log {
+    margin: 0;
+    padding: 10px;
+    background: #050905;
+    border: 1px solid #2b4a2b;
+    color: #66ff88;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    min-height: 92px;
+}

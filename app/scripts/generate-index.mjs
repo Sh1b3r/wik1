@@ -11,6 +11,7 @@ import * as radioInternet from '../src/data/categories/radioInternet.js'
 import * as artifactsHistory from '../src/data/categories/artifactsHistory.js'
 import * as biologyMind from '../src/data/categories/biologyMind.js'
 import * as hiddenArchive from '../src/data/categories/hiddenArchive.js'
+import { ENCRYPTED_ARTICLES } from '../src/data/argNetwork.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(__dirname, '..')
@@ -185,6 +186,20 @@ if (brokenLinks.length || brokenRelated.length || missingImages.length) {
     process.exit(1)
 }
 
+// 3b. Validate ARG encrypted articles and clue sources
+const brokenArg = []
+const argSlugSet = new Set()
+for (const entry of ENCRYPTED_ARTICLES) {
+    if (argSlugSet.has(entry.slug)) brokenArg.push(`duplicate ARG slug: ${entry.slug}`)
+    argSlugSet.add(entry.slug)
+    if (!seenSlugs.has(entry.slug)) brokenArg.push(`missing ARG target slug: ${entry.slug}`)
+    if (!seenSlugs.has(entry.clueSourceSlug)) brokenArg.push(`missing ARG clueSourceSlug: ${entry.clueSourceSlug} (for ${entry.slug})`)
+}
+if (brokenArg.length > 0) {
+    console.error('[ERROR] Broken ARG network definitions:\n  ' + brokenArg.join('\n  '))
+    process.exit(1)
+}
+
 const publicArticles = allFullArticles.filter((a) => !a.hidden)
 const hiddenArticles = allFullArticles.filter((a) => a.hidden)
 
@@ -242,5 +257,5 @@ export const HIDDEN_INDEX = ${JSON.stringify(hiddenArticles.map(toIndexEntry), n
 
 fs.writeFileSync(outFile, fileContent, 'utf8')
 console.log(
-    `[OK] Generated articleIndex.js: ${publicArticles.length} public articles, ${hiddenArticles.length} hidden articles across ${categoriesOut.length} categories. 0 broken links, 0 duplicates, 0 missing images.`
+    `[OK] Generated articleIndex.js: ${publicArticles.length} public articles, ${hiddenArticles.length} hidden articles across ${categoriesOut.length} categories, ${ENCRYPTED_ARTICLES.length} ARG encrypted entries. 0 broken links, 0 duplicates, 0 missing images.`
 )

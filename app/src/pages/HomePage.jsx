@@ -1,6 +1,12 @@
 import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ARTICLE_INDEX, HIDDEN_INDEX, CATEGORIES } from '../data/catalog.js'
+import {
+    ENCRYPTED_ARTICLES,
+    SECTOR_KEYS,
+    getUnlockedArticles,
+    getCollectedSectorKeys,
+} from '../data/argNetwork.js'
 import { months, weekdayArr } from '../data/fun.js'
 import { getRandomElementsWithMaxRepeat, pick, randomInt } from '../utils/random.js'
 import { shouldTriggerAnomaly } from '../utils/anomaly.js'
@@ -12,7 +18,7 @@ const BOTTOM_CARDS_LIMIT = 1
 
 export default function HomePage() {
     useEffect(() => {
-        document.title = 'Вікіпедія'
+        document.title = 'Вікіпедія — вільна енциклопедія (дзеркало 1998–2002)'
     }, [])
 
     const columns = useMemo(() => {
@@ -46,6 +52,9 @@ export default function HomePage() {
         ],
     }), [])
 
+    const unlockedCount = getUnlockedArticles().length
+    const keysCount = getCollectedSectorKeys().length
+
     return (
         <main className="mw-content-container">
             <div className="main-card-container">
@@ -64,13 +73,27 @@ export default function HomePage() {
                 </div>
             </div>
 
+            <div className="retro-arg-strip">
+                <span>
+                    🔒 Зашифровані матеріали: <b>{unlockedCount} / {ENCRYPTED_ARTICLES.length}</b> розшифровано
+                </span>
+                <span className="retro-pipe">|</span>
+                <span>
+                    ★ Ключі Секторів: <b>{keysCount} / {SECTOR_KEYS.length}</b>
+                </span>
+                <span className="retro-pipe">|</span>
+                <Link to="/terminal">[ Відкрити Дешифратор 1998 ]</Link>
+                <span className="retro-pipe">|</span>
+                <Link to="/sec-00">[ Шлюз /sec-00/ ]</Link>
+            </div>
+
             <nav className="home-categories-bar" aria-label="Розділи архіву">
                 <div className="home-categories-list">
                     {CATEGORIES.map((cat) => (
                         <Link key={cat.id} to={`/archive?cat=${cat.id}`} className="home-category-chip">
                             <span className="home-cat-code">{cat.code}</span>
                             <span>{cat.name}</span>
-                            <span className="home-cat-count">{cat.count}</span>
+                            <span className="home-cat-count">({cat.count})</span>
                         </Link>
                     ))}
                 </div>

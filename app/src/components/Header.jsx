@@ -32,13 +32,10 @@ export default function Header() {
 
     return (
         <header>
-            <h1
-                onClick={handleLogoClick}
-                style={{ cursor: 'pointer', userSelect: 'none' }}
-                title="Вікіпедія"
-            >
-                Вікіпедія
-            </h1>
+            <div className="header-brand" onClick={handleLogoClick} style={{ cursor: 'pointer', userSelect: 'none' }} title="Вікіпедія">
+                <h1>Вікіпедія</h1>
+                <span className="header-tagline">Вільна енциклопедія · версія 2001</span>
+            </div>
             <button
                 type="button"
                 className="mobile-search-toggle"
@@ -55,7 +52,11 @@ export default function Header() {
             <SearchForm open={searchOpen} onNavigate={() => setSearchOpen(false)} />
             <nav className="header-nav">
                 <Link to="/">Головна</Link>
+                <span className="retro-pipe">|</span>
                 <Link to="/archive">Архів ({ARTICLE_INDEX.length})</Link>
+                <span className="retro-pipe">|</span>
+                <Link to="/terminal">Дешифратор</Link>
+                <span className="retro-pipe">|</span>
                 <a href="#/" id="random" onClick={(e) => { e.preventDefault(); goRandom() }}>Випадкова стаття</a>
             </nav>
         </header>

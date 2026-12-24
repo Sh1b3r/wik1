@@ -9,19 +9,22 @@ import ArchivePage from './pages/ArchivePage.jsx'
 
 const SpeederGamePage = lazy(() => import('./pages/SpeederGamePage.jsx'))
 const LogoPreviewPage = lazy(() => import('./pages/LogoPreviewPage.jsx'))
+const TerminalPage = lazy(() => import('./pages/TerminalPage.jsx'))
 
 export default function App() {
     return (
         <>
             <ScrollToTop />
             <Preloader />
-            <Suspense fallback={<div style={{ padding: '40px', textAlign: 'center', fontFamily: 'sans-serif' }}>Завантаження…</div>}>
+            <Suspense fallback={<div style={{ padding: '40px', textAlign: 'center', fontFamily: '"Courier New", monospace' }}>Завантаження сторінки…</div>}>
                 <Routes>
                     <Route path="/game" element={<SpeederGamePage />} />
                     <Route path="/logo-preview" element={<LogoPreviewPage />} />
                     <Route element={<Layout />}>
                         <Route path="/" element={<HomePage />} />
                         <Route path="/archive" element={<ArchivePage />} />
+                        <Route path="/terminal" element={<TerminalPage />} />
+                        <Route path="/sec-00" element={<TerminalPage defaultTab="sec00" />} />
                         <Route path="/article/:slug" element={<ArticlePage />} />
                         <Route path="*" element={<ArticlePage />} />
                     </Route>

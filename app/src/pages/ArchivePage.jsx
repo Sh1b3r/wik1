@@ -9,6 +9,12 @@ import {
     getCategoryMeta,
     segmentsToSnippet,
 } from '../data/catalog.js'
+import {
+    ENCRYPTED_ARTICLES,
+    getEncryptedConfig,
+    isArticleUnlocked,
+    getClearArchiveMode,
+} from '../data/argNetwork.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
 
 export default function ArchivePage() {
@@ -33,10 +39,20 @@ export default function ArchivePage() {
         [discoveredSlugs]
     )
 
-    const results = useMemo(
-        () => searchArticles(localQuery, { category: activeCat }),
-        [localQuery, activeCat]
+    const encryptedSlugSet = useMemo(
+        () => new Set(ENCRYPTED_ARTICLES.map((e) => e.slug)),
+        []
     )
+    const clearMode = getClearArchiveMode()
+
+    const results = useMemo(() => {
+        if (activeCat === 'encrypted') {
+            return searchArticles(localQuery, { category: 'all' }).filter((item) =>
+                encryptedSlugSet.has(item.slug)
+            )
+        }
+        return searchArticles(localQuery, { category: activeCat })
+    }, [localQuery, activeCat, encryptedSlugSet])
 
     const selectCategory = (catId) => {
         const next = new URLSearchParams(searchParams)
@@ -60,7 +76,9 @@ export default function ArchivePage() {
         setSearchParams(next, { replace: true })
     }
 
-    const currentCatMeta = activeCat !== 'all' ? getCategoryMeta(activeCat) : null
+    const currentCatMeta = activeCat !== 'all' && activeCat !== 'encrypted'
+        ? getCategoryMeta(activeCat)
+        : null
 
     return (
         <main className="mw-content-container">
@@ -69,9 +87,11 @@ export default function ArchivePage() {
                     <div>
                         <h1>Архів таємниць та аномалій</h1>
                         <p className="archive-subtitle">
-                            {currentCatMeta
-                                ? `${currentCatMeta.code} · ${currentCatMeta.name} — ${currentCatMeta.description}`
-                                : 'Повний каталог відомих нерозгаданих явищ, артефактів, шифрів, зникнень і прикордонних свідчень.'}
+                            {activeCat === 'encrypted'
+                                ? `Зашифровані матеріали ARG-паутини (${ENCRYPTED_ARTICLES.length} записів) — підказки сховані в маргіналіях інших статей.`
+                                : currentCatMeta
+                                    ? `${currentCatMeta.code} · ${currentCatMeta.name} — ${currentCatMeta.description}`
+                                    : 'Повний каталог відомих нерозгаданих явищ, артефактів, шифрів, зникнень і прикордонних свідчень.'}
                         </p>
                     </div>
                     <div className="archive-stats-box">
@@ -111,7 +131,7 @@ export default function ArchivePage() {
                 <div className="archive-controls">
                     <input
                         type="text"
-                        className="archive-filter-input"
+                        className="archive-filter-input retro-input"
                         placeholder="Фільтр архіву за назвою, кодом, координатами або текстом..."
                         value={localQuery}
                         onChange={handleQueryChange}
@@ -125,6 +145,15 @@ export default function ArchivePage() {
                             onClick={() => selectCategory('all')}
                         >
                             Усі ({ARTICLE_INDEX.length})
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeCat === 'encrypted'}
+                            className={activeCat === 'encrypted' ? 'archive-cat-pill active' : 'archive-cat-pill'}
+                            onClick={() => selectCategory('encrypted')}
+                        >
+                            🔒 Зашифровані ({ENCRYPTED_ARTICLES.length})
                         </button>
                         {CATEGORIES.map((cat) => (
                             <button
@@ -149,11 +178,15 @@ export default function ArchivePage() {
                     <div className="archive-grid">
                         {results.map((item) => {
                             const cat = getCategoryMeta(item.category)
+                            const enc = getEncryptedConfig(item.slug)
+                            const open = enc && (isArticleUnlocked(item.slug) || clearMode)
                             return (
-                                <article key={item.slug} className="archive-entry">
+                                <article key={item.slug} className={enc && !open ? 'archive-entry archive-entry-locked' : 'archive-entry'}>
                                     <div className="archive-entry-meta">
                                         <span className="archive-entry-code">{cat?.code || 'SEC'}</span>
-                                        <span className="archive-entry-cat">{cat?.name || ''}</span>
+                                        <span className="archive-entry-cat">
+                                            {enc ? (open ? '[🔓 ВІДКРИТО]' : '[🔒 ЗАШИФРОВАНО]') : (cat?.name || '')}
+                                        </span>
                                     </div>
                                     <Link to={`/article/${item.slug}`} className="archive-entry-title">
                                         {item.id}
@@ -162,7 +195,9 @@ export default function ArchivePage() {
                                         <div className="archive-entry-raw">{item.cardName}</div>
                                     )}
                                     <p className="archive-entry-snippet">
-                                        {segmentsToSnippet(item.cardDescription, 145)}
+                                        {enc && !open
+                                            ? `[${enc.cipherLabel}] Введіть ключ усередині статті або розкрийте маргіналію в /terminal.`
+                                            : segmentsToSnippet(item.cardDescription, 145)}
                                     </p>
                                 </article>
                             )

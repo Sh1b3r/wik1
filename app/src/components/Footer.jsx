@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { pick, randomInt } from '../utils/random.js'
 import { months, parsoids, footerLinks } from '../data/fun.js'
+import { getRetroHitCount } from '../data/argNetwork.js'
 
 export default function Footer() {
     const location = useLocation()
@@ -17,6 +18,8 @@ export default function Footer() {
         parsoid: pick(parsoids),
     }), [location.pathname])
 
+    const hitCount = useMemo(() => String(getRetroHitCount()).padStart(6, '0'), [location.pathname])
+
     const handleDateClick = () => {
         const next = dateClicks + 1
         if (next >= 3) {
@@ -29,6 +32,7 @@ export default function Footer() {
 
     return (
         <footer>
+            <hr className="retro-hr" />
             <p>
                 Цю сторінку востаннє відредаговано о{' '}
                 <span
@@ -42,13 +46,23 @@ export default function Footer() {
                 </span>
                 . Сторінку було відрендерено за допомогою <span className="parsoid">{edited.parsoid}</span>.
             </p>
+            <div className="retro-hit-row">
+                <span className="retro-hit-label">Відвідувач №</span>
+                <span className="retro-hit-counter">{hitCount}</span>
+            </div>
+            <div className="retro-badge-row">
+                <span className="retro-badge-88">BEST VIEWED<br />IN 800×600</span>
+                <span className="retro-badge-88">HTML 3.2<br />COMPLIANT</span>
+                <span className="retro-badge-88">NETSCAPE<br />4.0+ READY</span>
+                <Link to="/terminal" className="retro-badge-88 retro-badge-link">SEC-00<br />MIRROR 1998</Link>
+            </div>
             <div className="footer-a">
                 {footerLinks.map((label) => {
                     if (label === 'Статистика') {
                         return <Link key={label} to="/archive">{label}</Link>
                     }
                     if (label === 'Індекс SEC-██') {
-                        return <Link key={label} to="/archive?cat=all" className="footer-anomaly-link">{label}</Link>
+                        return <Link key={label} to="/sec-00" className="footer-anomaly-link">{label}</Link>
                     }
                     return <a key={label} href="#/" onClick={(e) => e.preventDefault()}>{label}</a>
                 })}
