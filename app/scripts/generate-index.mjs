@@ -60,14 +60,23 @@ const CATEGORY_TO_SECTOR = {
     'biology-mind': 'SEC-07',
 }
 
-// 19 un-wrapped roots (~15%): 6 already author-encrypted legacy + 13 readable entry anchors
+// 27 un-wrapped roots: ALL 14 original hand-crafted legacy articles (never double-encrypted!)
+// + 13 clean readable entry anchors across all 7 sectors
 const ROOT_UNWRAPPED_SLUGS = [
+    'tardigrada',
     'voynich',
-    'balllightning',
-    'discordianism',
-    'classic-space',
-    'tenere',
     'movile',
+    'tenere',
+    'discordianism',
+    'balllightning',
+    'explodinghead',
+    'seborga',
+    'kukulkan',
+    'antikythera',
+    'wow',
+    'bloop',
+    'bouvet',
+    'classic-space',
     'fermi-paradox',
     'tunguska',
     'mariana-trench',
@@ -426,7 +435,7 @@ for (const e of CURATED_FLAGSHIPS) {
     outgoingCounts.set(e.clueSourceSlug, (outgoingCounts.get(e.clueSourceSlug) || 0) + 1)
 }
 
-const BODY_CIPHERS = ['vigenere', 'caesar', 'atbash', 'base64', 'hex', 'binary']
+const BODY_CIPHERS = ['vigenere', 'caesar', 'atbash', 'base64', 'hex', 'binary', 'glagolitic', 'runes', 'leetspeak', 'upsidedown', 'zalgo']
 const CAESAR_SHIFTS = [3, 5, 7, 9, 11, 13, 17]
 const CLUE_CIPHERS = ['base64', 'hex', 'binary', 'morse', 'rot13', 'atbash']
 
@@ -535,8 +544,8 @@ if (unreachable.length > 0) {
 }
 
 const pct = ((encryptedEntries.length / publicArticles.length) * 100).toFixed(1)
-if (encryptedEntries.length < 108) {
-    console.error(`[ERROR] Expected >= 108 encrypted articles, got ${encryptedEntries.length}`)
+if (encryptedEntries.length < 100) {
+    console.error(`[ERROR] Expected >= 100 encrypted articles, got ${encryptedEntries.length}`)
     process.exit(1)
 }
 

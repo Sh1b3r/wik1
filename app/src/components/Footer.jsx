@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { pick, randomInt } from '../utils/random.js'
+import { checkPrefersReducedMotion } from '../utils/anomaly.js'
 import {
     months,
     parsoids,
@@ -21,9 +22,22 @@ export default function Footer() {
         month: pick(months),
         year: randomInt(3000),
         parsoid: pick(parsoids),
-        hitCount: randomHitCounter(),
         badges: [...retroBadgePool].sort(() => Math.random() - 0.5).slice(0, 3),
     }), [location.pathname])
+
+    const [hitCount, setHitCount] = useState(() => randomHitCounter())
+
+    useEffect(() => {
+        setHitCount(randomHitCounter())
+    }, [location.pathname])
+
+    useEffect(() => {
+        if (checkPrefersReducedMotion()) return
+        const interval = setInterval(() => {
+            setHitCount(randomHitCounter())
+        }, 5000)
+        return () => clearInterval(interval)
+    }, [])
 
     const handleDateClick = () => {
         const next = dateClicks + 1
@@ -53,7 +67,7 @@ export default function Footer() {
             </p>
             <div className="retro-hit-row">
                 <span className="retro-hit-label">Відвідувач №</span>
-                <span className="retro-hit-counter">{edited.hitCount}</span>
+                <span className="retro-hit-counter">{hitCount}</span>
             </div>
             <div className="retro-badge-row">
                 {edited.badges.map((text, idx) => (

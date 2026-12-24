@@ -2,7 +2,12 @@ import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SearchForm from './SearchForm.jsx'
 import { ARTICLE_INDEX, HIDDEN_INDEX } from '../data/catalog.js'
-import { headerTaglines, randomSmallFakeCount } from '../data/fun.js'
+import {
+    headerTaglines,
+    wikiTitleVariants,
+    navVariants,
+    randomSmallFakeCount,
+} from '../data/fun.js'
 import { shouldTriggerAnomaly } from '../utils/anomaly.js'
 import { pick } from '../utils/random.js'
 
@@ -13,8 +18,12 @@ export default function Header() {
     const location = useLocation()
 
     const bogus = useMemo(() => ({
+        title: pick(wikiTitleVariants),
         tagline: pick(headerTaglines),
         archiveCount: randomSmallFakeCount(),
+        homeLabel: pick(navVariants.home),
+        decryptorLabel: pick(navVariants.decryptor),
+        randomLabel: pick(navVariants.random),
     }), [location.pathname])
 
     const goRandom = () => {
@@ -40,7 +49,7 @@ export default function Header() {
     return (
         <header>
             <div className="header-brand" onClick={handleLogoClick} style={{ cursor: 'pointer', userSelect: 'none' }} title="Вікіпедія">
-                <h1>Вікіпедія</h1>
+                <h1>{bogus.title}</h1>
                 <span className="header-tagline">{bogus.tagline}</span>
             </div>
             <button
@@ -58,13 +67,13 @@ export default function Header() {
             </button>
             <SearchForm open={searchOpen} onNavigate={() => setSearchOpen(false)} />
             <nav className="header-nav">
-                <Link to="/">Головна</Link>
+                <Link to="/" title="Головна сторінка">{bogus.homeLabel}</Link>
                 <span className="retro-pipe">|</span>
-                <Link to="/archive">Архів ({bogus.archiveCount})</Link>
+                <Link to="/archive" title="Архів">Архів ({bogus.archiveCount})</Link>
                 <span className="retro-pipe">|</span>
-                <Link to="/terminal">Дешифратор</Link>
+                <Link to="/terminal" title="Дешифратор">{bogus.decryptorLabel}</Link>
                 <span className="retro-pipe">|</span>
-                <a href="#/" id="random" onClick={(e) => { e.preventDefault(); goRandom() }}>Випадкова стаття</a>
+                <a href="#/" id="random" title="Випадкова стаття" onClick={(e) => { e.preventDefault(); goRandom() }}>{bogus.randomLabel}</a>
             </nav>
         </header>
     )

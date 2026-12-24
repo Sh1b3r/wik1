@@ -1,14 +1,17 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ARTICLE_INDEX, HIDDEN_INDEX, CATEGORIES } from '../data/catalog.js'
 import {
     months,
     weekdayArr,
+    welcomeHeadingVariants,
+    welcomeSubVariants,
+    randomHeroNumber,
     randomFakeCount,
     randomSmallFakeCount,
 } from '../data/fun.js'
 import { getRandomElementsWithMaxRepeat, pick, randomInt } from '../utils/random.js'
-import { shouldTriggerAnomaly } from '../utils/anomaly.js'
+import { shouldTriggerAnomaly, checkPrefersReducedMotion } from '../utils/anomaly.js'
 import WikiCard from '../components/WikiCard.jsx'
 
 const LEFT_CARDS_LIMIT = 5
@@ -17,7 +20,7 @@ const BOTTOM_CARDS_LIMIT = 1
 
 export default function HomePage() {
     useEffect(() => {
-        document.title = 'Вікіпедія — вільна енциклопедія'
+        document.title = 'Вікіпедія'
     }, [])
 
     const columns = useMemo(() => {
@@ -40,33 +43,48 @@ export default function HomePage() {
     }, [])
 
     const hero = useMemo(() => ({
+        heading: pick(welcomeHeadingVariants),
+        subtitle: pick(welcomeSubVariants),
         day: randomInt(365),
         year: randomInt(3000),
         month: pick(months),
         weekday: pick(weekdayArr),
-        counters: [
-            randomFakeCount(),
-            randomFakeCount(),
-            randomFakeCount(),
-        ],
         totalArchiveLabel: randomFakeCount(),
         catCounts: CATEGORIES.map(() => randomSmallFakeCount()),
     }), [])
+
+    const [liveCounters, setLiveCounters] = useState(() => [
+        randomHeroNumber(),
+        randomHeroNumber(),
+        randomHeroNumber(),
+    ])
+
+    useEffect(() => {
+        if (checkPrefersReducedMotion()) return
+        const interval = setInterval(() => {
+            setLiveCounters([
+                randomHeroNumber(),
+                randomHeroNumber(),
+                randomHeroNumber(),
+            ])
+        }, 3500)
+        return () => clearInterval(interval)
+    }, [])
 
     return (
         <main className="mw-content-container">
             <div className="main-card-container">
                 <div className="main-card">
                     <div className="left-card">
-                        <h1>Ласкаво просимо до Вікіпедії</h1>
-                        <p>вільної енциклопедії, яку може редагувати кожен.</p>
-                        <p>Українська Вікіпедія заснована {hero.day} {hero.month} {hero.year} року.</p>
-                        <p>{hero.weekday}, {hero.day} {hero.month} {hero.year} року</p>
+                        <h1 title="Ласкаво просимо до Вікіпедії">{hero.heading}</h1>
+                        <p title="вільної енциклопедії, яку може редагувати кожен.">{hero.subtitle}</p>
+                        <p>Українська Вікіпедія заснована <span className="day">{hero.day}</span> <span className="month">{hero.month}</span> <span className="year">{hero.year}</span> року.</p>
+                        <p><span className="weekday">{hero.weekday}</span>, <span className="day">{hero.day}</span> <span className="month">{hero.month}</span> <span className="year">{hero.year}</span> року</p>
                     </div>
                     <div className="right">
-                        <p><span className="article">{hero.counters[0]}</span> статті українською</p>
-                        <p><span className="article">{hero.counters[1]}</span> зареєстрованих дописувачів</p>
-                        <p><span className="article">{hero.counters[2]}</span> з них активні останнього місяця</p>
+                        <p><span className="article">{liveCounters[0]}</span> статті українською</p>
+                        <p><span className="article">{liveCounters[1]}</span> зареєстрованих дописувачів</p>
+                        <p><span className="article">{liveCounters[2]}</span> з них активні останнього місяця</p>
                     </div>
                 </div>
             </div>

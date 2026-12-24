@@ -1,7 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
+import { wikiTitleVariants } from '../data/fun.js'
+import { pick } from '../utils/random.js'
 
 export default function Preloader() {
     const [hidden, setHidden] = useState(false)
+    const label = useMemo(() => pick(wikiTitleVariants), [])
 
     useEffect(() => {
         const hide = setTimeout(() => setHidden(true), 450)
@@ -15,7 +18,7 @@ export default function Preloader() {
     return (
         <div id="preloader" className={hidden ? 'preloader preloader-hidden' : 'preloader'}>
             <div className="preloader-box">
-                <div className="preloader-text">З&apos;єднання з дзеркалом Вікіпедії (1998)...</div>
+                <div className="preloader-text">{label}</div>
                 <div className="preloader-sub">HTTP/1.0 200 OK · Apache/1.2.6</div>
             </div>
         </div>

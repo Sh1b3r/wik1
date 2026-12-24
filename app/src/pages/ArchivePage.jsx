@@ -15,7 +15,12 @@ import {
 } from '../data/argNetwork.js'
 import { encryptTextBySpec } from '../utils/ciphers.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
-import { randomFakeCount, randomSmallFakeCount } from '../data/fun.js'
+import {
+    archiveHeadingVariants,
+    randomFakeCount,
+    randomSmallFakeCount,
+} from '../data/fun.js'
+import { pick } from '../utils/random.js'
 
 export default function ArchivePage() {
     const [searchParams, setSearchParams] = useSearchParams()
@@ -47,6 +52,7 @@ export default function ArchivePage() {
     )
 
     const fakeStats = useMemo(() => ({
+        heading: pick(archiveHeadingVariants),
         shown: randomSmallFakeCount(),
         total: randomFakeCount(),
         allPill: randomSmallFakeCount(),
@@ -83,7 +89,7 @@ export default function ArchivePage() {
             <div className="content archive-page">
                 <div className="archive-header">
                     <div>
-                        <h1>Архів таємниць та аномалій</h1>
+                        <h1 title="Архів таємниць та аномалій">{fakeStats.heading}</h1>
                         <p className="archive-subtitle">
                             {currentCatMeta
                                 ? `${currentCatMeta.code} · ${currentCatMeta.name} — ${currentCatMeta.description}`
