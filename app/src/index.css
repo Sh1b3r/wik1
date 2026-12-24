@@ -2424,3 +2424,112 @@ footer {
     white-space: pre-wrap;
     min-height: 92px;
 }
+
+/* ==========================================================================
+   ТИХІ МОНОХРОМНІ ПРИМІТКИ ТА ПОЛЕ КЛЮЧА РЕВІЗІЇ (БЕЗ ПЛАШОК "ЗАШИФРОВАНО")
+   ========================================================================== */
+
+.decryptor-inline-bar {
+    margin-top: 14px;
+    padding: 8px 10px;
+    border-top: 1px dotted #999990;
+    background-color: #f4f4ec;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+}
+
+.decryptor-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.decryptor-help-link {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    color: #555550;
+    text-decoration: none;
+}
+
+.decryptor-help-link:hover {
+    color: #0000ee;
+    text-decoration: underline;
+}
+
+.decryptor-error-quiet {
+    margin-top: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    color: #770000;
+}
+
+.decryptor-reward-quiet {
+    margin-top: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    color: #000080;
+    font-weight: bold;
+}
+
+.quiet-raw-toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.quiet-link-btn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: #555550;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.quiet-link-btn:hover {
+    color: #0000ee;
+}
+
+.marginalia-quiet-note {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-top: 1px dotted #888880;
+    border-bottom: 1px dotted #bbb;
+    background-color: #f2f2ea;
+    color: #222222;
+}
+
+.marginalia-quiet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.75rem;
+    color: #555550;
+    margin-bottom: 4px;
+}
+
+.marginalia-quiet-link {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.75rem;
+    color: #0000ee;
+    text-decoration: underline;
+}
+
+.marginalia-quiet-code {
+    margin: 0;
+    padding: 4px 0 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    color: #2b2b2b;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

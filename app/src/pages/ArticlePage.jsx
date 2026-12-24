@@ -98,7 +98,7 @@ export default function ArticlePage() {
             <div className="main-card-container">
                 <div className="content">
                     <h1>{notFoundText}</h1>
-                    <p>Такої статті не існує. <Link to="/">Повернутися на головну</Link> або переглянути <Link to="/archive">повний архів</Link>.</p>
+                    <p>Такої статті не існує. <Link to="/">Повернутися на головну</Link> або переглянути <Link to="/archive">архів</Link>.</p>
                 </div>
             </div>
         )
@@ -130,45 +130,7 @@ export default function ArticlePage() {
                         <Link to={`/archive?cat=${categoryMeta.id}`}>
                             {categoryMeta.code} · {categoryMeta.name}
                         </Link>
-                        {encryptedConfig && (
-                            <>
-                                <span className="breadcrumb-sep">/</span>
-                                <span className={isUnlocked ? 'status-open' : 'status-locked'}>
-                                    {isUnlocked ? '🔓 РОЗШИФРОВАНО' : '🔒 ЗАШИФРОВАНО'}
-                                </span>
-                            </>
-                        )}
                     </nav>
-                )}
-
-                {encryptedConfig && !isUnlocked && (
-                    <DecryptorBox
-                        config={encryptedConfig}
-                        onUnlocked={(rewardKey) => {
-                            if (rewardKey) setRewardToast(rewardKey)
-                            setUnlockVersion((v) => v + 1)
-                        }}
-                    />
-                )}
-
-                {encryptedConfig && isUnlocked && (
-                    <div className="unlocked-status-bar">
-                        <span>
-                            🔓 <b>РОЗШИФРОВАНО</b> · Алгоритм: <code>{encryptedConfig.cipherLabel}</code>
-                            {rewardToast && (
-                                <span className="unlocked-reward-pill">
-                                    {' '}★ Отримано {rewardToast.id}: {rewardToast.token}
-                                </span>
-                            )}
-                        </span>
-                        <button
-                            type="button"
-                            className="retro-btn"
-                            onClick={() => setShowCipherRaw((v) => !v)}
-                        >
-                            {showCipherRaw ? '[ Показати розшифровку ]' : '[ Показати оригінал шифру ]'}
-                        </button>
-                    </div>
                 )}
 
                 {article.sections.map((section, i) => {
@@ -212,6 +174,33 @@ export default function ArticlePage() {
                     )
                 })}
 
+                {encryptedConfig && !isUnlocked && (
+                    <DecryptorBox
+                        config={encryptedConfig}
+                        onUnlocked={(rewardKey) => {
+                            if (rewardKey) setRewardToast(rewardKey)
+                            setUnlockVersion((v) => v + 1)
+                        }}
+                    />
+                )}
+
+                {encryptedConfig && isUnlocked && (
+                    <div className="quiet-raw-toggle-row">
+                        {rewardToast && (
+                            <span className="decryptor-reward-quiet">
+                                Зафіксовано фрагмент: {rewardToast.id} // {rewardToast.token}
+                            </span>
+                        )}
+                        <button
+                            type="button"
+                            className="quiet-link-btn"
+                            onClick={() => setShowCipherRaw((v) => !v)}
+                        >
+                            {showCipherRaw ? '[ читати ]' : '[ оригінал ]'}
+                        </button>
+                    </div>
+                )}
+
                 {!displayEncrypted && cluesHosted.length > 0 && (
                     <ClueMarginalia clues={cluesHosted} />
                 )}
@@ -231,8 +220,6 @@ export default function ArticlePage() {
                         <div className="related-mysteries-grid">
                             {related.map((item) => {
                                 const relCat = getCategoryMeta(item.category)
-                                const relEnc = getEncryptedConfig(item.slug)
-                                const relLocked = relEnc && !isArticleUnlocked(item.slug) && !getClearArchiveMode()
                                 return (
                                     <Link
                                         key={item.slug}
@@ -240,9 +227,7 @@ export default function ArticlePage() {
                                         className={item.isAnomalyLink ? 'related-card related-card-anomaly' : 'related-card'}
                                     >
                                         <span className="related-card-code">
-                                            {item.isAnomalyLink
-                                                ? 'SEC-██ // ANOMALY'
-                                                : `${relCat?.code || 'SEC'}${relLocked ? ' · 🔒' : ''}`}
+                                            {item.isAnomalyLink ? 'SEC-██ // ANOMALY' : (relCat?.code || 'SEC')}
                                         </span>
                                         <span className="related-card-title">
                                             {item.isAnomalyLink ? item.cardName : item.id}

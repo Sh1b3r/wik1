@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { tryUnlockArticle, getCollectedSectorKeys, SECTOR_KEYS } from '../data/argNetwork.js'
+import { tryUnlockArticle } from '../data/argNetwork.js'
 
 export default function DecryptorBox({ config, onUnlocked }) {
     const [keyInput, setKeyInput] = useState('')
@@ -11,47 +11,30 @@ export default function DecryptorBox({ config, onUnlocked }) {
         e.preventDefault()
         const result = tryUnlockArticle(config.slug, keyInput)
         if (!result.ok) {
-            setError('ПОМИЛКА КЛЮЧА: спробуйте розшифрувати підказку у Дешифраторі.')
+            setError('Невідповідний ключ.')
             setRewardMsg('')
             return
         }
         setError('')
         if (result.rewardKey) {
-            setRewardMsg(`★ ОТРИМАНО КЛЮЧ СЕКТОРА: ${result.rewardKey.id} (${result.rewardKey.token})`)
+            setRewardMsg(`Зафіксовано фрагмент: ${result.rewardKey.id} // ${result.rewardKey.token}`)
         }
         if (onUnlocked) {
             onUnlocked(result.rewardKey || null)
         }
     }
 
-    const keysCount = getCollectedSectorKeys().length
-
     return (
-        <fieldset className="decryptor-box">
-            <legend className="decryptor-legend">
-                [ ЗАШИФРОВАНИЙ ЗАПИС · {config.sector} · {config.cipherLabel} ]
-            </legend>
-
-            {config.tier === 'keystone' && (
-                <div className="decryptor-keystone-badge">
-                    ★ КЛЮЧОВИЙ ЗАПИС СЕКТОРА — розшифрування відкриє ключ для /sec-00
-                </div>
-            )}
-
-            <p className="decryptor-desc">
-                Текст нижче пошкоджено або зашифровано за алгоритмом <b>{config.cipherLabel}</b>.
-                Підказка з ключем захована в іншій статті архіву у вигляді перехопленої маргіналії.
-            </p>
-
-            <form className="decryptor-form" onSubmit={handleSubmit}>
-                <label htmlFor={`decrypt-input-${config.slug}`} className="decryptor-label">
-                    КЛЮЧ РОЗШИФРУВАННЯ:
+        <div className="decryptor-inline-bar">
+            <form className="decryptor-inline-form" onSubmit={handleSubmit}>
+                <label htmlFor={`rev-key-${config.slug}`} className="decryptor-label">
+                    Ключ ревізії:
                 </label>
                 <input
-                    id={`decrypt-input-${config.slug}`}
+                    id={`rev-key-${config.slug}`}
                     type="text"
                     className="retro-input decryptor-input"
-                    placeholder="Введіть ключ..."
+                    placeholder="..."
                     value={keyInput}
                     onChange={(e) => {
                         setKeyInput(e.target.value)
@@ -59,19 +42,11 @@ export default function DecryptorBox({ config, onUnlocked }) {
                     }}
                     autoComplete="off"
                 />
-                <button type="submit" className="retro-btn decryptor-submit">
-                    [ РОЗШИФРУВАТИ ]
-                </button>
+                <button type="submit" className="retro-btn">[ OK ]</button>
+                <Link to="/terminal" className="decryptor-help-link" title="Термінал">[ ? ]</Link>
             </form>
-
-            {error && <div className="decryptor-error">{error}</div>}
-            {rewardMsg && <div className="decryptor-success">{rewardMsg}</div>}
-
-            <div className="decryptor-footer">
-                <span>Зібрано ключів секторів: <b>{keysCount} / {SECTOR_KEYS.length}</b></span>
-                <span className="retro-pipe">|</span>
-                <Link to="/terminal">Відкрити Універсальний Дешифратор і мапу ARG →</Link>
-            </div>
-        </fieldset>
+            {error && <div className="decryptor-error-quiet">{error}</div>}
+            {rewardMsg && <div className="decryptor-reward-quiet">{rewardMsg}</div>}
+        </div>
     )
 }

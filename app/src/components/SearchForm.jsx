@@ -81,7 +81,7 @@ export default function SearchForm({ open, onNavigate }) {
             <label htmlFor="searchInput">
                 <input
                     autoComplete="off"
-                    placeholder="Пошук серед 128 таємниць..."
+                    placeholder="Пошук..."
                     id="searchInput"
                     type="text"
                     value={query}

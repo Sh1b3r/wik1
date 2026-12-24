@@ -9,19 +9,12 @@ export default function WikiCard({ article, variant }) {
     const isLocked = Boolean(enc) && !isArticleUnlocked(article.slug) && !getClearArchiveMode()
 
     const snippetText = isLocked
-        ? encryptTextBySpec(segmentsToRawText(article.cardDescription).slice(0, 140), enc.cipherType, enc.cipherParam)
+        ? encryptTextBySpec(segmentsToRawText(article.cardDescription).slice(0, 150), enc.cipherType, enc.cipherParam)
         : null
 
     return (
-        <div className={`grid-block-${variant}${isLocked ? ' grid-block-locked' : ''}`} data-id={article.id}>
-            <div className="card-header-row">
-                <Link to={`/article/${article.slug}`}>{article.cardName}</Link>
-                {enc && (
-                    <span className={isLocked ? 'card-lock-badge locked' : 'card-lock-badge unlocked'}>
-                        {isLocked ? '🔒 ЗАШИФРОВАНО' : '🔓 ВІДКРИТО'}
-                    </span>
-                )}
-            </div>
+        <div className={`grid-block-${variant}`} data-id={article.id}>
+            <Link to={`/article/${article.slug}`}>{article.cardName}</Link>
             <div className="block-desc-img">
                 <span className={isLocked ? 'block-desc encrypted-body-text' : 'block-desc'}>
                     {isLocked ? snippetText : <RichText segments={article.cardDescription} />}

@@ -1,8 +1,13 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { pick, randomInt } from '../utils/random.js'
-import { months, parsoids, footerLinks } from '../data/fun.js'
-import { getRetroHitCount } from '../data/argNetwork.js'
+import {
+    months,
+    parsoids,
+    footerLinks,
+    retroBadgePool,
+    randomHitCounter,
+} from '../data/fun.js'
 
 export default function Footer() {
     const location = useLocation()
@@ -16,9 +21,9 @@ export default function Footer() {
         month: pick(months),
         year: randomInt(3000),
         parsoid: pick(parsoids),
+        hitCount: randomHitCounter(),
+        badges: [...retroBadgePool].sort(() => Math.random() - 0.5).slice(0, 3),
     }), [location.pathname])
-
-    const hitCount = useMemo(() => String(getRetroHitCount()).padStart(6, '0'), [location.pathname])
 
     const handleDateClick = () => {
         const next = dateClicks + 1
@@ -48,12 +53,16 @@ export default function Footer() {
             </p>
             <div className="retro-hit-row">
                 <span className="retro-hit-label">Відвідувач №</span>
-                <span className="retro-hit-counter">{hitCount}</span>
+                <span className="retro-hit-counter">{edited.hitCount}</span>
             </div>
             <div className="retro-badge-row">
-                <span className="retro-badge-88">BEST VIEWED<br />IN 800×600</span>
-                <span className="retro-badge-88">HTML 3.2<br />COMPLIANT</span>
-                <span className="retro-badge-88">NETSCAPE<br />4.0+ READY</span>
+                {edited.badges.map((text, idx) => (
+                    <span key={idx} className="retro-badge-88">
+                        {text.split('\n').map((line, i) => (
+                            <span key={i}>{line}{i === 0 ? <br /> : null}</span>
+                        ))}
+                    </span>
+                ))}
                 <Link to="/terminal" className="retro-badge-88 retro-badge-link">SEC-00<br />MIRROR 1998</Link>
             </div>
             <div className="footer-a">

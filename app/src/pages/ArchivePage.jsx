@@ -3,19 +3,19 @@ import { Link, useSearchParams } from 'react-router-dom'
 import {
     CATEGORIES,
     HIDDEN_CATEGORY,
-    ARTICLE_INDEX,
     HIDDEN_INDEX,
     searchArticles,
     getCategoryMeta,
     segmentsToSnippet,
 } from '../data/catalog.js'
 import {
-    ENCRYPTED_ARTICLES,
     getEncryptedConfig,
     isArticleUnlocked,
     getClearArchiveMode,
 } from '../data/argNetwork.js'
+import { encryptTextBySpec } from '../utils/ciphers.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
+import { randomFakeCount, randomSmallFakeCount } from '../data/fun.js'
 
 export default function ArchivePage() {
     const [searchParams, setSearchParams] = useSearchParams()
@@ -39,20 +39,20 @@ export default function ArchivePage() {
         [discoveredSlugs]
     )
 
-    const encryptedSlugSet = useMemo(
-        () => new Set(ENCRYPTED_ARTICLES.map((e) => e.slug)),
-        []
-    )
     const clearMode = getClearArchiveMode()
 
-    const results = useMemo(() => {
-        if (activeCat === 'encrypted') {
-            return searchArticles(localQuery, { category: 'all' }).filter((item) =>
-                encryptedSlugSet.has(item.slug)
-            )
-        }
-        return searchArticles(localQuery, { category: activeCat })
-    }, [localQuery, activeCat, encryptedSlugSet])
+    const results = useMemo(
+        () => searchArticles(localQuery, { category: activeCat }),
+        [localQuery, activeCat]
+    )
+
+    const fakeStats = useMemo(() => ({
+        shown: randomSmallFakeCount(),
+        total: randomFakeCount(),
+        allPill: randomSmallFakeCount(),
+        catCounts: CATEGORIES.map(() => randomSmallFakeCount()),
+        hiddenDenominator: randomSmallFakeCount(),
+    }), [activeCat, localQuery])
 
     const selectCategory = (catId) => {
         const next = new URLSearchParams(searchParams)
@@ -76,9 +76,7 @@ export default function ArchivePage() {
         setSearchParams(next, { replace: true })
     }
 
-    const currentCatMeta = activeCat !== 'all' && activeCat !== 'encrypted'
-        ? getCategoryMeta(activeCat)
-        : null
+    const currentCatMeta = activeCat !== 'all' ? getCategoryMeta(activeCat) : null
 
     return (
         <main className="mw-content-container">
@@ -87,22 +85,20 @@ export default function ArchivePage() {
                     <div>
                         <h1>Архів таємниць та аномалій</h1>
                         <p className="archive-subtitle">
-                            {activeCat === 'encrypted'
-                                ? `Зашифровані матеріали ARG-паутини (${ENCRYPTED_ARTICLES.length} записів) — підказки сховані в маргіналіях інших статей.`
-                                : currentCatMeta
-                                    ? `${currentCatMeta.code} · ${currentCatMeta.name} — ${currentCatMeta.description}`
-                                    : 'Повний каталог відомих нерозгаданих явищ, артефактів, шифрів, зникнень і прикордонних свідчень.'}
+                            {currentCatMeta
+                                ? `${currentCatMeta.code} · ${currentCatMeta.name} — ${currentCatMeta.description}`
+                                : 'Повний каталог відомих нерозгаданих явищ, артефактів, шифрів, зникнень і прикордонних свідчень.'}
                         </p>
                     </div>
                     <div className="archive-stats-box">
-                        <div>Показано: <strong>{results.length}</strong> із <strong>{ARTICLE_INDEX.length}</strong></div>
+                        <div>Показано: <strong>{fakeStats.shown}</strong> із <strong>{fakeStats.total}</strong></div>
                         <button
                             type="button"
                             className="archive-hidden-badge"
                             onClick={() => setShowDiscovered((v) => !v)}
-                            title="Приховані сектори, виявлені під час читання"
+                            title="Приховані сектори"
                         >
-                            {HIDDEN_CATEGORY.code}: {discoveredEntries.length} / {HIDDEN_INDEX.length}
+                            {HIDDEN_CATEGORY.code}: {discoveredEntries.length} / {fakeStats.hiddenDenominator}
                         </button>
                     </div>
                 </div>
@@ -114,7 +110,7 @@ export default function ArchivePage() {
                         </div>
                         {discoveredEntries.length === 0 ? (
                             <p className="archive-discovered-empty">
-                                Жодного запису ще не виявлено. Спробуйте натискати на логотип, дату в підвалі, червоні посилання або старі коди клавіш.
+                                Жодного запису ще не виявлено.
                             </p>
                         ) : (
                             <div className="archive-discovered-list">
@@ -132,7 +128,7 @@ export default function ArchivePage() {
                     <input
                         type="text"
                         className="archive-filter-input retro-input"
-                        placeholder="Фільтр архіву за назвою, кодом, координатами або текстом..."
+                        placeholder="Фільтр архіву..."
                         value={localQuery}
                         onChange={handleQueryChange}
                     />
@@ -144,18 +140,9 @@ export default function ArchivePage() {
                             className={activeCat === 'all' ? 'archive-cat-pill active' : 'archive-cat-pill'}
                             onClick={() => selectCategory('all')}
                         >
-                            Усі ({ARTICLE_INDEX.length})
+                            Усі ({fakeStats.allPill})
                         </button>
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={activeCat === 'encrypted'}
-                            className={activeCat === 'encrypted' ? 'archive-cat-pill active' : 'archive-cat-pill'}
-                            onClick={() => selectCategory('encrypted')}
-                        >
-                            🔒 Зашифровані ({ENCRYPTED_ARTICLES.length})
-                        </button>
-                        {CATEGORIES.map((cat) => (
+                        {CATEGORIES.map((cat, idx) => (
                             <button
                                 key={cat.id}
                                 type="button"
@@ -164,7 +151,7 @@ export default function ArchivePage() {
                                 className={activeCat === cat.id ? 'archive-cat-pill active' : 'archive-cat-pill'}
                                 onClick={() => selectCategory(cat.id)}
                             >
-                                <span className="pill-code">{cat.code}</span> {cat.name} ({cat.count})
+                                <span className="pill-code">{cat.code}</span> {cat.name} ({fakeStats.catCounts[idx]})
                             </button>
                         ))}
                     </div>
@@ -172,21 +159,24 @@ export default function ArchivePage() {
 
                 {results.length === 0 ? (
                     <div className="archive-empty">
-                        За запитом «{localQuery}» записів у цьому секторі не знайдено.
+                        За запитом «{localQuery}» записів не знайдено.
                     </div>
                 ) : (
                     <div className="archive-grid">
                         {results.map((item) => {
                             const cat = getCategoryMeta(item.category)
                             const enc = getEncryptedConfig(item.slug)
-                            const open = enc && (isArticleUnlocked(item.slug) || clearMode)
+                            const locked = Boolean(enc) && !isArticleUnlocked(item.slug) && !clearMode
+                            const rawSnippet = segmentsToSnippet(item.cardDescription, 145)
+                            const shownSnippet = locked
+                                ? encryptTextBySpec(rawSnippet, enc.cipherType, enc.cipherParam)
+                                : rawSnippet
+
                             return (
-                                <article key={item.slug} className={enc && !open ? 'archive-entry archive-entry-locked' : 'archive-entry'}>
+                                <article key={item.slug} className="archive-entry">
                                     <div className="archive-entry-meta">
                                         <span className="archive-entry-code">{cat?.code || 'SEC'}</span>
-                                        <span className="archive-entry-cat">
-                                            {enc ? (open ? '[🔓 ВІДКРИТО]' : '[🔒 ЗАШИФРОВАНО]') : (cat?.name || '')}
-                                        </span>
+                                        <span className="archive-entry-cat">{cat?.name || ''}</span>
                                     </div>
                                     <Link to={`/article/${item.slug}`} className="archive-entry-title">
                                         {item.id}
@@ -194,10 +184,8 @@ export default function ArchivePage() {
                                     {item.cardName && item.cardName !== item.id && (
                                         <div className="archive-entry-raw">{item.cardName}</div>
                                     )}
-                                    <p className="archive-entry-snippet">
-                                        {enc && !open
-                                            ? `[${enc.cipherLabel}] Введіть ключ усередині статті або розкрийте маргіналію в /terminal.`
-                                            : segmentsToSnippet(item.cardDescription, 145)}
+                                    <p className={locked ? 'archive-entry-snippet encrypted-body-text' : 'archive-entry-snippet'}>
+                                        {shownSnippet}
                                     </p>
                                 </article>
                             )

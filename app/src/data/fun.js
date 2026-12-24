@@ -1,4 +1,4 @@
-// «Випадкові» дані сайту — розширено зі збереженням оригінального стилю
+// «Випадкові» дані та лжеінформація сайту — розширено зі збереженням оригінального стилю
 export const months = [
     "січня", "лютого", "березня", "квітня", "травня", "червня",
     "липня", "серпня", "вересня", "жовтня", "листопада", "грудня",
@@ -71,3 +71,65 @@ export const footerLinks = [
     "Мобільний вигляд",
     "Індекс SEC-██"
 ]
+
+export const fakeCounts = [
+    "???", "∞", "0", "-4", "404", "NaN", "0xFF", "1998", "7.5",
+    "NULL", "ERROR", "~42", "000", "невідомо", "більше ніж учора",
+    "менше ніж завтра", "досить", "забагато", "1", "999999",
+    "-128", "███", "128?", "42.0001", "?", "—", "0x00"
+]
+
+export const headerTaglines = [
+    "Вільна енциклопедія · версія 1998",
+    "Вільна енциклопедія · білд 0.0.4?",
+    "Дзеркало №404 · без гарантій",
+    "Netscape 3.0 Compatible Mirror",
+    "Parsoid Cache · стан: сумнівний",
+    "Енциклопедія, яку редагує хтось інший",
+    "Локальна копія від 32.13.1999",
+    "Редакція: [ДАНІ ВИЛУЧЕНО]",
+    "Версія 2001 · підключення нестабільне",
+    "Архів № ??? · 4625 kHz"
+]
+
+export const retroBadgePool = [
+    "BEST VIEWED\nIN 800×600",
+    "BEST VIEWED\nIN 320×200",
+    "HTML 3.2\nCOMPLIANT?",
+    "HTML 0.9\nDRAFT",
+    "NETSCAPE\n4.0+ READY",
+    "56K MODEM\nOPTIMIZED",
+    "Y2K\nUNSAFE",
+    "WINDOWS 95\nCERTIFIED",
+    "NO FRAMES\nVERSION",
+    "APACHE\n1.2.6",
+    "INDEXED BY\nNOBODY",
+    "CACHE:\nSTALE 1999"
+]
+
+const bogusHitStrings = [
+    "000000", "999999", "ERR404", "???001", "-00012",
+    "001998", "NaN000", "0xDEAD", "462500", "00000?"
+]
+
+export function randomFakeCount() {
+    if (Math.random() < 0.52) {
+        return fakeCounts[Math.floor(Math.random() * fakeCounts.length)]
+    }
+    const max = Math.random() < 0.5 ? 99999999 : 999
+    return String(Math.floor(Math.random() * max) + 1)
+}
+
+export function randomSmallFakeCount() {
+    if (Math.random() < 0.68) {
+        return fakeCounts[Math.floor(Math.random() * fakeCounts.length)]
+    }
+    return String(Math.floor(Math.random() * 404))
+}
+
+export function randomHitCounter() {
+    if (Math.random() < 0.48) {
+        return bogusHitStrings[Math.floor(Math.random() * bogusHitStrings.length)]
+    }
+    return String(Math.floor(Math.random() * 999999)).padStart(6, '0')
+}

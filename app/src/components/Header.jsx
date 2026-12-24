@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SearchForm from './SearchForm.jsx'
 import { ARTICLE_INDEX, HIDDEN_INDEX } from '../data/catalog.js'
+import { headerTaglines, randomSmallFakeCount } from '../data/fun.js'
 import { shouldTriggerAnomaly } from '../utils/anomaly.js'
 import { pick } from '../utils/random.js'
 
@@ -9,6 +10,12 @@ export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false)
     const [secretClicks, setSecretClicks] = useState(0)
     const navigate = useNavigate()
+    const location = useLocation()
+
+    const bogus = useMemo(() => ({
+        tagline: pick(headerTaglines),
+        archiveCount: randomSmallFakeCount(),
+    }), [location.pathname])
 
     const goRandom = () => {
         if (shouldTriggerAnomaly(0.05) && HIDDEN_INDEX.length > 0) {
@@ -34,7 +41,7 @@ export default function Header() {
         <header>
             <div className="header-brand" onClick={handleLogoClick} style={{ cursor: 'pointer', userSelect: 'none' }} title="Вікіпедія">
                 <h1>Вікіпедія</h1>
-                <span className="header-tagline">Вільна енциклопедія · версія 2001</span>
+                <span className="header-tagline">{bogus.tagline}</span>
             </div>
             <button
                 type="button"
@@ -53,7 +60,7 @@ export default function Header() {
             <nav className="header-nav">
                 <Link to="/">Головна</Link>
                 <span className="retro-pipe">|</span>
-                <Link to="/archive">Архів ({ARTICLE_INDEX.length})</Link>
+                <Link to="/archive">Архів ({bogus.archiveCount})</Link>
                 <span className="retro-pipe">|</span>
                 <Link to="/terminal">Дешифратор</Link>
                 <span className="retro-pipe">|</span>
