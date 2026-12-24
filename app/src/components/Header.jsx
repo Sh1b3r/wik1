@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import SearchForm from './SearchForm.jsx'
-import { articles } from '../data/articles.js'
-import { extraArticles, hiddenArticles } from '../data/extraArticles.js'
+import { ARTICLE_INDEX, HIDDEN_INDEX } from '../data/catalog.js'
 import { shouldTriggerAnomaly } from '../utils/anomaly.js'
+import { pick } from '../utils/random.js'
 
 export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false)
@@ -11,12 +11,12 @@ export default function Header() {
     const navigate = useNavigate()
 
     const goRandom = () => {
-        if (shouldTriggerAnomaly(0.05) && hiddenArticles.length > 0) {
-            navigate(`/article/${hiddenArticles[0].slug}`)
+        if (shouldTriggerAnomaly(0.05) && HIDDEN_INDEX.length > 0) {
+            const secret = pick(HIDDEN_INDEX)
+            navigate(`/article/${secret.slug}`)
             return
         }
-        const pool = [...articles, ...extraArticles]
-        const article = pool[Math.floor(Math.random() * pool.length)]
+        const article = pick(ARTICLE_INDEX)
         navigate(`/article/${article.slug}`)
     }
 
@@ -32,13 +32,19 @@ export default function Header() {
 
     return (
         <header>
-            <h1 onClick={handleLogoClick} style={{ cursor: 'pointer' }} title="Вікіпедія">Вікіпедія</h1>
+            <h1
+                onClick={handleLogoClick}
+                style={{ cursor: 'pointer', userSelect: 'none' }}
+                title="Вікіпедія"
+            >
+                Вікіпедія
+            </h1>
             <button
                 type="button"
                 className="mobile-search-toggle"
                 id="mobileSearchToggle"
                 aria-label="Пошук"
-                onClick={() => setSearchOpen(open => !open)}
+                onClick={() => setSearchOpen((open) => !open)}
             >
                 <svg strokeWidth="2" stroke="currentColor" viewBox="0 0 24 24" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
@@ -46,9 +52,10 @@ export default function Header() {
                         strokeLinecap="round"></path>
                 </svg>
             </button>
-            <SearchForm open={searchOpen} />
+            <SearchForm open={searchOpen} onNavigate={() => setSearchOpen(false)} />
             <nav className="header-nav">
-                <Link to="/">Головна сторінка</Link>
+                <Link to="/">Головна</Link>
+                <Link to="/archive">Архів ({ARTICLE_INDEX.length})</Link>
                 <a href="#/" id="random" onClick={(e) => { e.preventDefault(); goRandom() }}>Випадкова стаття</a>
             </nav>
         </header>

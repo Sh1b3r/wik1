@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
-import { scrambleText } from '../utils/anomaly.js'
+import { scrambleText, flickerChars, checkPrefersReducedMotion } from '../utils/anomaly.js'
 
-export default function CipherText({ text, duration = 420 }) {
+export default function CipherText({ text, duration = 420, ambientFlicker = false }) {
     const [display, setDisplay] = useState(text)
 
     useEffect(() => {
         if (!text) {
             setDisplay('')
+            return
+        }
+
+        if (checkPrefersReducedMotion()) {
+            setDisplay(text)
             return
         }
 
@@ -28,6 +33,25 @@ export default function CipherText({ text, duration = 420 }) {
             if (frameId !== null) cancelAnimationFrame(frameId)
         }
     }, [text, duration])
+
+    useEffect(() => {
+        if (!ambientFlicker || !text || checkPrefersReducedMotion()) return
+
+        let resetTimer = null
+        const interval = setInterval(() => {
+            if (Math.random() < 0.35) {
+                setDisplay(flickerChars(text, 2))
+                resetTimer = setTimeout(() => {
+                    setDisplay(text)
+                }, 140)
+            }
+        }, 18000)
+
+        return () => {
+            clearInterval(interval)
+            if (resetTimer) clearTimeout(resetTimer)
+        }
+    }, [text, ambientFlicker])
 
     return <>{display}</>
 }

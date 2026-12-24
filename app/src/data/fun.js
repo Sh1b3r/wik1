@@ -1,9 +1,10 @@
-// «Випадкові» дані сайту — перенесено з wiki.js без змін
+// «Випадкові» дані сайту — розширено зі збереженням оригінального стилю
 export const months = [
     "січня", "лютого", "березня", "квітня", "травня", "червня",
     "липня", "серпня", "вересня", "жовтня", "листопада", "грудня",
     "0000", "іьхічф", "цщьщзш", "бштушу", "щч", "في مارس",
-    "янтівк", "Jbmfxhyq", "December"
+    "янтівк", "Jbmfxhyq", "December",
+    "тринадцятого місяця", "невідомого кварталу", "SEC-██", "NULL", "404-го"
 ]
 
 export const parsoids = [
@@ -11,14 +12,17 @@ export const parsoids = [
     "PArsoid", "Parsoid", "Parsoid", "Google", "Youtube", "Facebook",
     "Instagram", "Twitter", "Tik Tok", "Microsoft", "Apple", "Parson",
     "Temu", "АЛіекспресс", "Ilon Mask", "Steve Job", "Mark Cucketburg",
-    "Stephen King"
+    "Stephen King",
+    "Parsoid v0.0.0-null", "NOAA-SOSUS", "UVB-76 Relay", "IndexDaemon",
+    "Невідомий архівіст", "Observer_404", "Liber Primus Parser"
 ]
 
 export const weekdayArr = [
     "понеділок", "вівторок", "середа", "четвер", "п'ятниця",
     "субота", "неділя", "Ісус Христос", "Будда", "Gollum",
     "Barack Obama", "Billie Eilish", "phjpir", "котротвів",
-    "Леонід Каневський"
+    "Леонід Каневський",
+    "вісімниця", "день тиші", "невизначений цикл", "п'ятниця 13 (повтор)", "0x07"
 ]
 
 export const mistakes = [
@@ -46,7 +50,12 @@ export const mistakes = [
     "V2FybmluZzogT3V0IG9mIE1lbW9yeSE=",
     "Gur cntr lbh ner ybbxvatu sbe qbrf abg rkvfg.",
     "---=== [ E.R.R.O.R _ 404 ] ===---",
-    "ꕤꕤ System.Corrupted.State ꕤꕤ"
+    "ꕤꕤ System.Corrupted.State ꕤꕤ",
+    "[ДАНІ ВИЛУЧЕНО НА ПІДСТАВІ SEC-██]",
+    "SIGNAL_LOST // 4625 kHz",
+    "CROATOAN // NO INDEX FOUND",
+    "PARSOID_FATAL: UNCLOSED_REALITY_TAG",
+    "ARCHIVE-001: CLICK 7 TIMES TO ANSWER"
 ]
 
 export const footerLinks = [
@@ -59,5 +68,6 @@ export const footerLinks = [
     "Розробники",
     "Статистика",
     "ГЛГР",
-    "Мобільний вигляд"
+    "Мобільний вигляд",
+    "Індекс SEC-██"
 ]

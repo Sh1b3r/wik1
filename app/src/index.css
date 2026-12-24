@@ -1196,3 +1196,531 @@ footer p {
 
 
 
+
+/* ==========================================================================
+   РОЗШИРЕННЯ АРХІВУ, ШИФРИ, РЕДАКЦІЇ ТА ЗВ'ЯЗКИ (SCALE-UP)
+   ========================================================================== */
+
+/* Червоні посилання */
+a.new {
+    color: #ba0000;
+}
+
+a.new:hover {
+    color: #d33;
+}
+
+a.new.red-link-flash {
+    background-color: rgba(186, 0, 0, 0.14);
+    transition: background-color 0.2s ease;
+}
+
+/* Приховані фрагменти [ДАНІ ВИЛУЧЕНО] */
+.redacted-block {
+    position: relative;
+    display: inline;
+    background-color: #1f2326;
+    color: #1f2326;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 1px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.redacted-block .redacted-inner {
+    color: #e6e6e6;
+    letter-spacing: 0.03em;
+}
+
+.redacted-block .redacted-hover-peek {
+    display: none;
+}
+
+.redacted-block:hover,
+.redacted-block:focus-visible {
+    background-color: #2f3438;
+    outline: 1px dashed #888;
+}
+
+.redacted-block.revealed {
+    background-color: #f0f2f7;
+    color: var(--text-main);
+    border: 1px solid #d0d5dd;
+    user-select: text;
+}
+
+.redacted-block.revealed .redacted-inner {
+    color: var(--text-main);
+    font-family: inherit;
+    letter-spacing: normal;
+}
+
+/* Інтерактивний шифр у тексті */
+.cipher-inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f2f4f8;
+    border: 1px solid #dce1ea;
+    color: #2c3e50;
+    padding: 1px 5px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cipher-inline:hover,
+.cipher-inline:focus-visible {
+    border-color: var(--a-color);
+    background: #e8eefc;
+    outline: none;
+}
+
+.cipher-inline.decoded {
+    background: #eef2ff;
+    border-color: #93aef8;
+    color: #1e293b;
+}
+
+/* Випадаючі підказки пошуку */
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: -3px;
+    right: -3px;
+    background: #fff;
+    border: 3px solid var(--border-color);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-suggestion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid #efefef;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.search-suggestion-item:hover {
+    background: #f5f7ff;
+    color: var(--a-color);
+}
+
+.suggestion-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.suggestion-cat {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.search-suggestion-all {
+    background: #fafafa;
+    border: 0;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--a-color);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-suggestion-all:hover {
+    background: #eef2ff;
+}
+
+/* Смуга категорій на головній */
+.indexed-hint {
+    font-size: 0.85em;
+    color: #6b7280;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.home-categories-bar {
+    background: #fff;
+    border: 3px solid var(--border-color);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.home-categories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.home-category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 2px solid var(--border-color);
+    background: #fafafa;
+    color: var(--text-main);
+    font-size: 0.86rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.home-category-chip:hover {
+    border-color: var(--a-color);
+    background: #f5f7ff;
+    text-decoration: none;
+}
+
+.home-cat-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    color: #6b7280;
+}
+
+.home-cat-count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: var(--a-color);
+    font-weight: 700;
+}
+
+.home-archive-all-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    align-self: flex-start;
+}
+
+/* Сторінка архіву */
+.archive-page {
+    width: 100%;
+    max-width: 100%;
+}
+
+.archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--border-color);
+    padding-bottom: 14px;
+}
+
+.archive-header h1 {
+    border-bottom: 0;
+    margin: 0 0 6px 0;
+    padding-bottom: 0;
+}
+
+.archive-subtitle {
+    margin: 0;
+    color: #555b61;
+    font-size: 0.95rem;
+}
+
+.archive-stats-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.archive-hidden-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    background: #1f2326;
+    color: #e6e6e6;
+    border: 1px solid #1f2326;
+    cursor: pointer;
+}
+
+.archive-hidden-badge:hover {
+    background: #33393e;
+}
+
+.archive-discovered-panel {
+    border: 2px dashed #555b61;
+    background: #fafafa;
+    padding: 12px 16px;
+}
+
+.archive-discovered-title {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.archive-discovered-empty {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #555b61;
+}
+
+.archive-discovered-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.archive-discovered-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+}
+
+.archive-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.archive-filter-input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.98rem;
+    border: 3px solid var(--border-color);
+    background: var(--bg-page);
+    color: var(--text-main);
+    outline: none;
+}
+
+.archive-filter-input:focus {
+    border-color: var(--a-color);
+    background: #fff;
+}
+
+.archive-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.archive-cat-pill {
+    padding: 6px 12px;
+    font-size: 0.86rem;
+    background: #fff;
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.archive-cat-pill:hover {
+    border-color: var(--a-color);
+}
+
+.archive-cat-pill.active {
+    background: var(--a-color);
+    border-color: var(--a-color);
+    color: #fff;
+}
+
+.archive-cat-pill.active .pill-code {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.pill-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.archive-entry {
+    border: 2px solid var(--border-color);
+    background: #fff;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s ease;
+}
+
+.archive-entry:hover {
+    border-color: #b8c2ff;
+}
+
+.archive-entry-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: #6b7280;
+}
+
+.archive-entry-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+}
+
+.archive-entry-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--a-color);
+}
+
+.archive-entry-raw {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #777;
+    overflow-wrap: anywhere;
+}
+
+.archive-entry-snippet {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #42474b;
+}
+
+.archive-empty {
+    padding: 28px;
+    text-align: center;
+    color: #666;
+    border: 2px dashed var(--border-color);
+}
+
+/* Хлібні крихти, банер аномалії та пов'язані таємниці на сторінці статті */
+.article-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #6b7280;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.breadcrumb-sep {
+    color: #aaa;
+}
+
+.archive-anomaly-banner {
+    background: #1f2326;
+    color: #e6e6e6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    padding: 8px 12px;
+    border-left: 4px solid #ba0000;
+}
+
+.article-loading {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.article-loading-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #6b7280;
+}
+
+.related-mysteries {
+    margin-top: 12px;
+    padding-top: 8px;
+}
+
+.related-mysteries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    background: #fafafa;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.related-card:hover {
+    border-color: var(--a-color);
+    background: #f5f7ff;
+    text-decoration: none;
+}
+
+.related-card-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #6b7280;
+}
+
+.related-card-title {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--a-color);
+}
+
+.related-card-anomaly {
+    background: #1f2326;
+    border-color: #ba0000;
+}
+
+.related-card-anomaly .related-card-code {
+    color: #f87171;
+}
+
+.related-card-anomaly .related-card-title {
+    color: #e6e6e6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.footer-date-trigger {
+    cursor: pointer;
+}
+
+.footer-date-trigger:hover {
+    text-decoration: underline dotted;
+}
+
+.footer-anomaly-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    color: #555b61;
+}
+
+@media (max-width: 640px) {
+    .archive-stats-box {
+        align-items: flex-start;
+    }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+}

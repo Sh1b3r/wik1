@@ -1,50 +1,92 @@
-import { useState } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { articles } from '../data/articles.js'
+import { searchArticles, findSecretSearchMatch, getCategoryMeta } from '../data/catalog.js'
 
-export default function SearchForm({ open }) {
+export default function SearchForm({ open, onNavigate }) {
     const [query, setQuery] = useState('')
     const [error, setError] = useState('')
+    const [dropdownOpen, setDropdownOpen] = useState(false)
     const navigate = useNavigate()
+    const formRef = useRef(null)
+
+    const suggestions = useMemo(() => {
+        const q = query.trim()
+        if (q.length < 1) return []
+        return searchArticles(q, { limit: 6 })
+    }, [query])
+
+    useEffect(() => {
+        const onDocClick = (e) => {
+            if (formRef.current && !formRef.current.contains(e.target)) {
+                setDropdownOpen(false)
+            }
+        }
+        document.addEventListener('mousedown', onDocClick)
+        return () => document.removeEventListener('mousedown', onDocClick)
+    }, [])
+
+    const goToSlug = (slug) => {
+        setQuery('')
+        setError('')
+        setDropdownOpen(false)
+        if (onNavigate) onNavigate()
+        navigate(`/article/${slug}`)
+    }
 
     const submit = () => {
-        const value = query.trim().toLowerCase()
-
+        const value = query.trim()
         if (!value) {
             setError('Введіть текст для пошуку!')
             return
         }
 
-        const found = articles.find(article =>
-            article.slug.toLowerCase().includes(value) ||
-            article.id.toLowerCase().includes(value) ||
-            article.cardName.toLowerCase().includes(value)
-        )
+        const secretSlug = findSecretSearchMatch(value)
+        if (secretSlug) {
+            goToSlug(secretSlug)
+            return
+        }
 
-        if (found) {
+        const matches = searchArticles(value)
+        if (matches.length === 1 || (matches.length > 0 && matches[0].id.toLowerCase() === value.toLowerCase())) {
+            goToSlug(matches[0].slug)
+            return
+        }
+
+        if (matches.length > 0) {
+            const encoded = encodeURIComponent(value)
             setQuery('')
             setError('')
-            navigate(`/article/${found.slug}`)
-        } else {
-            setError('❌ Статтю не знайдено')
+            setDropdownOpen(false)
+            if (onNavigate) onNavigate()
+            navigate(`/archive?q=${encoded}`)
+            return
         }
+
+        setError('❌ Статтю не знайдено')
     }
 
     const change = (e) => {
         setQuery(e.target.value)
+        setDropdownOpen(true)
         if (error) setError('')
     }
 
     return (
-        <form className={open ? 'form open' : 'form'} id="search-form" onSubmit={(e) => { e.preventDefault(); submit() }}>
+        <form
+            ref={formRef}
+            className={open ? 'form open' : 'form'}
+            id="search-form"
+            onSubmit={(e) => { e.preventDefault(); submit() }}
+        >
             <label htmlFor="searchInput">
                 <input
                     autoComplete="off"
-                    placeholder="Пошук..."
+                    placeholder="Пошук серед 128 таємниць..."
                     id="searchInput"
                     type="text"
                     value={query}
                     onChange={change}
+                    onFocus={() => setDropdownOpen(true)}
                 />
             </label>
             <div className="icon" role="button" id="search-button" aria-label="Пошук" onClick={submit}>
@@ -55,6 +97,37 @@ export default function SearchForm({ open }) {
                 </svg>
                 <svg className="swap-off"></svg>
             </div>
+            {dropdownOpen && suggestions.length > 0 && (
+                <div className="search-suggestions" role="listbox">
+                    {suggestions.map((item) => {
+                        const cat = getCategoryMeta(item.category)
+                        return (
+                            <button
+                                key={item.slug}
+                                type="button"
+                                className="search-suggestion-item"
+                                onClick={() => goToSlug(item.slug)}
+                            >
+                                <span className="suggestion-title">{item.id}</span>
+                                {cat && <span className="suggestion-cat">{cat.code}</span>}
+                            </button>
+                        )
+                    })}
+                    <button
+                        type="button"
+                        className="search-suggestion-all"
+                        onClick={() => {
+                            const encoded = encodeURIComponent(query.trim())
+                            setQuery('')
+                            setDropdownOpen(false)
+                            if (onNavigate) onNavigate()
+                            navigate(`/archive?q=${encoded}`)
+                        }}
+                    >
+                        Показати всі результати в архіві →
+                    </button>
+                </div>
+            )}
             {error && <div className="search-error">{error}</div>}
         </form>
     )
