@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from 'react'
 import { articles } from '../data/articles.js'
+import { extraArticles, hiddenArticles } from '../data/extraArticles.js'
 import { months, weekdayArr } from '../data/fun.js'
 import { getRandomElementsWithMaxRepeat, pick, randomInt } from '../utils/random.js'
+import { shouldTriggerAnomaly } from '../utils/anomaly.js'
 import WikiCard from '../components/WikiCard.jsx'
 
 const LEFT_CARDS_LIMIT = 4
@@ -14,16 +16,22 @@ export default function HomePage() {
     }, [])
 
     const columns = useMemo(() => {
+        const pool = [...articles, ...extraArticles]
         const selected = getRandomElementsWithMaxRepeat(
-            articles,
+            pool,
             LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT + BOTTOM_CARDS_LIMIT,
             1
         )
 
+        const bottom = selected.slice(LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT)
+        if (shouldTriggerAnomaly(0.12) && hiddenArticles.length > 0) {
+            bottom[0] = pick(hiddenArticles)
+        }
+
         return {
             left: selected.slice(0, LEFT_CARDS_LIMIT),
             right: selected.slice(LEFT_CARDS_LIMIT, LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT),
-            bottom: selected.slice(LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT),
+            bottom,
         }
     }, [])
 
