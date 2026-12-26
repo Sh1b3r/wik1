@@ -2735,3 +2735,27 @@ body::after {
     border-bottom: 0;
     padding: 8px 2px 2px;
 }
+
+/* ==========================================================================
+   PHASE 2: ПЕРЕХОДИ МЕНШОСТІ (РУЛЕТКА ЧИСЕЛ) ТА GIBBERISH НА НАВЕДЕННЯ
+   ========================================================================== */
+
+.roulette-num {
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+}
+
+.roulette-num.roulette-spinning {
+    opacity: 0.88;
+}
+
+.scramble-link-active {
+    font-family: "Courier New", Courier, monospace;
+    letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roulette-num.roulette-spinning {
+        opacity: 1;
+    }
+}

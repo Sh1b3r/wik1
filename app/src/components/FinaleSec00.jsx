@@ -10,6 +10,7 @@ import {
     SECTOR_KEYS,
 } from '../data/argNetwork.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
+import { withFriction } from '../utils/friction.js'
 import { HIDDEN_INDEX } from '../data/catalog.js'
 
 const TRANSMISSION_LINES = [
@@ -142,7 +143,11 @@ export default function FinaleSec00() {
             <fieldset className="sec00-fieldset sec00-radio-panel">
                 <legend className="sec00-legend">Станція 0000 кГц — Запис Ω (Прямий ефір)</legend>
                 <div className="sec00-radio-controls">
-                    <button type="button" className="retro-btn" onClick={toggleRadio}>
+                    <button
+                        type="button"
+                        className="retro-btn"
+                        onClick={withFriction('sec00-radio', toggleRadio, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
+                    >
                         {playing ? '[ ■ ЗУПИНИТИ ЕФІР 0000 кГц ]' : '[ ▶ УВІМКНУТИ ЕФІР 0000 кГц ]'}
                     </button>
                     <span className="sec00-radio-status">
@@ -193,7 +198,11 @@ export default function FinaleSec00() {
                     </tbody>
                 </table>
                 <div style={{ marginTop: '10px' }}>
-                    <button type="button" className="retro-btn" onClick={downloadCertificate}>
+                    <button
+                        type="button"
+                        className="retro-btn"
+                        onClick={withFriction('sec00-cert', downloadCertificate, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
+                    >
                         [ ЗБЕРЕГТИ СВІДОЦТВО (.TXT) ]
                     </button>
                 </div>
@@ -206,7 +215,11 @@ export default function FinaleSec00() {
                     Увімкнення цього режиму дозволяє читати всі {ENCRYPTED_ARTICLES.length} зашифрованих статей у чистому
                     розшифрованому вигляді (їх завжди можна знову зашифрувати).
                 </p>
-                <button type="button" className="retro-btn" onClick={handleToggleClearMode}>
+                <button
+                    type="button"
+                    className="retro-btn"
+                    onClick={withFriction('sec00-clear-mode', handleToggleClearMode, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
+                >
                     {clearMode
                         ? '[ ✓ РЕЖИМ ЧИСТОГО АРХІВУ УВІМКНЕНО — ВИМКНУТИ ]'
                         : '[ УВІМКНУТИ РЕЖИМ ЧИСТОГО АРХІВУ ]'}

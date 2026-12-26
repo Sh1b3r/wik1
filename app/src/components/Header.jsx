@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SearchForm from './SearchForm.jsx'
 import { ARTICLE_INDEX, HIDDEN_INDEX } from '../data/catalog.js'
@@ -8,8 +8,25 @@ import {
     navVariants,
     randomSmallFakeCount,
 } from '../data/fun.js'
-import { shouldTriggerAnomaly } from '../utils/anomaly.js'
+import { shouldTriggerAnomaly, checkPrefersReducedMotion } from '../utils/anomaly.js'
+import { HEADER_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
+import { withFriction } from '../utils/friction.js'
 import { pick } from '../utils/random.js'
+import { MutatingText, RouletteNumber } from './MutatingSlot.jsx'
+
+const HEADER_TEXT_KEYS = ['title', 'tagline', 'homeLabel', 'decryptorLabel', 'randomLabel']
+const HEADER_NUM_KEYS = ['archiveCount']
+
+function createHeaderState() {
+    return {
+        title: pick(wikiTitleVariants),
+        tagline: pick(headerTaglines),
+        archiveCount: randomSmallFakeCount(),
+        homeLabel: pick(navVariants.home),
+        decryptorLabel: pick(navVariants.decryptor),
+        randomLabel: pick(navVariants.random),
+    }
+}
 
 export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false)
@@ -17,14 +34,39 @@ export default function Header() {
     const navigate = useNavigate()
     const location = useLocation()
 
-    const bogus = useMemo(() => ({
-        title: pick(wikiTitleVariants),
-        tagline: pick(headerTaglines),
-        archiveCount: randomSmallFakeCount(),
-        homeLabel: pick(navVariants.home),
-        decryptorLabel: pick(navVariants.decryptor),
-        randomLabel: pick(navVariants.random),
-    }), [location.pathname])
+    const [bogus, setBogus] = useState(createHeaderState)
+    const [animFlags, setAnimFlags] = useState(() => ({
+        text: pickMinoritySet(HEADER_TEXT_KEYS, { rate: 0.28 }),
+        nums: pickMinoritySet(HEADER_NUM_KEYS, { rate: 0.28 }),
+    }))
+
+    useEffect(() => {
+        setBogus(createHeaderState())
+    }, [location.pathname])
+
+    useEffect(() => {
+        if (checkPrefersReducedMotion()) return
+        const interval = setInterval(() => {
+            setAnimFlags({
+                text: pickMinoritySet(HEADER_TEXT_KEYS, { rate: 0.28 }),
+                nums: pickMinoritySet(HEADER_NUM_KEYS, { rate: 0.28 }),
+            })
+            setBogus((prev) => {
+                const next = { ...prev, archiveCount: randomSmallFakeCount() }
+                const count = Math.random() < 0.5 ? 1 : 2
+                for (let k = 0; k < count; k++) {
+                    const field = pick(HEADER_TEXT_KEYS)
+                    if (field === 'title') next.title = pick(wikiTitleVariants)
+                    else if (field === 'tagline') next.tagline = pick(headerTaglines)
+                    else if (field === 'homeLabel') next.homeLabel = pick(navVariants.home)
+                    else if (field === 'decryptorLabel') next.decryptorLabel = pick(navVariants.decryptor)
+                    else if (field === 'randomLabel') next.randomLabel = pick(navVariants.random)
+                }
+                return next
+            })
+        }, HEADER_MUTATION_MS)
+        return () => clearInterval(interval)
+    }, [])
 
     const goRandom = () => {
         if (shouldTriggerAnomaly(0.05) && HIDDEN_INDEX.length > 0) {
@@ -49,8 +91,12 @@ export default function Header() {
     return (
         <header>
             <div className="header-brand" onClick={handleLogoClick} style={{ cursor: 'pointer', userSelect: 'none' }} title="Вікіпедія">
-                <h1>{bogus.title}</h1>
-                <span className="header-tagline">{bogus.tagline}</span>
+                <h1>
+                    <MutatingText value={bogus.title} animated={animFlags.text.has('title')} />
+                </h1>
+                <span className="header-tagline">
+                    <MutatingText value={bogus.tagline} animated={animFlags.text.has('tagline')} />
+                </span>
             </div>
             <button
                 type="button"
@@ -67,13 +113,33 @@ export default function Header() {
             </button>
             <SearchForm open={searchOpen} onNavigate={() => setSearchOpen(false)} />
             <nav className="header-nav">
-                <Link to="/" title="Головна сторінка">{bogus.homeLabel}</Link>
+                <Link to="/" title="Головна сторінка">
+                    <MutatingText value={bogus.homeLabel} animated={animFlags.text.has('homeLabel')} />
+                </Link>
                 <span className="retro-pipe">|</span>
-                <Link to="/archive" title="Усі статті">Усі статті ({bogus.archiveCount})</Link>
+                <Link to="/archive" title="Усі статті">
+                    Усі статті (<RouletteNumber value={bogus.archiveCount} animated={animFlags.nums.has('archiveCount')} />)
+                </Link>
                 <span className="retro-pipe">|</span>
-                <Link to="/terminal" title="Дешифратор">{bogus.decryptorLabel}</Link>
+                <Link to="/terminal" title="Дешифратор">
+                    <MutatingText value={bogus.decryptorLabel} animated={animFlags.text.has('decryptorLabel')} />
+                </Link>
                 <span className="retro-pipe">|</span>
-                <a href="#/" id="random" title="Випадкова стаття" onClick={(e) => { e.preventDefault(); goRandom() }}>{bogus.randomLabel}</a>
+                <a
+                    href="#/"
+                    id="random"
+                    title="Випадкова стаття"
+                    onClick={withFriction(
+                        'nav-random',
+                        (e) => {
+                            e.preventDefault()
+                            goRandom()
+                        },
+                        { alwaysPreventDefault: true }
+                    )}
+                >
+                    <MutatingText value={bogus.randomLabel} animated={animFlags.text.has('randomLabel')} />
+                </a>
             </nav>
         </header>
     )

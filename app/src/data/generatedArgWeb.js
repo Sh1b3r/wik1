@@ -46,7 +46,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "fermi-paradox",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET OUMUAMUA / CIPHER VIGENERE / KEY PROMIN (PRO-MIN)"
+    "cluePlaintext": "TARGET OUMUAMUA / CIPHER VIGENERE / KEY PROMIN (PRO-MIN)",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ПРОМІНЬ"
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "vela-incident",
@@ -69,7 +83,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-01",
       "token": "VELA-79",
       "label": "Космос і час"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 7
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "upsweep-sound",
@@ -84,7 +108,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "mariana-trench",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: upsweep-sound | ШИФР: Віженер | КЛЮЧ: ХВИЛЯ"
+    "cluePlaintext": "ЦІЛЬ: upsweep-sound | ШИФР: Віженер | КЛЮЧ: ХВИЛЯ",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ХВИЛЯ"
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "lake-vostok",
@@ -106,7 +148,13 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-02",
       "token": "VOSTOK-15",
       "label": "Океан і Земля"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "КРИГА"
+      }
+    ]
   },
   {
     "slug": "rohonc-codex",
@@ -122,7 +170,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "phaistos",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: rohonc-codex | ШИФР: Атбаш | КЛЮЧ: ДЗЕРКАЛО"
+    "cluePlaintext": "ЦІЛЬ: rohonc-codex | ШИФР: Атбаш | КЛЮЧ: ДЗЕРКАЛО",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "kryptos",
@@ -144,7 +198,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-03",
       "token": "KRYPTOS-K4",
       "label": "Шифри й книги"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "БЕРЛІН"
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "flannan-isles",
@@ -160,7 +224,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "mary-celeste",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: flannan-isles | SHIFT: +11 | KEY: MAYAK (МАЯК)"
+    "cluePlaintext": "TARGET: flannan-isles | SHIFT: +11 | KEY: MAYAK (МАЯК)",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 11
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "somerton-man",
@@ -182,7 +256,13 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-04",
       "token": "TAMAM-48",
       "label": "Зникнення"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ТАМАМ"
+      }
+    ]
   },
   {
     "slug": "uvb76",
@@ -198,7 +278,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "conet-project",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET UVB76 / CIPHER HEX / KEY 4625"
+    "cluePlaintext": "TARGET UVB76 / CIPHER HEX / KEY 4625",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "cicada-3301",
@@ -220,7 +314,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-05",
       "token": "CICADA-3301",
       "label": "Радіо та інтернет"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ЦИКАДА"
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 3
+      }
+    ]
   },
   {
     "slug": "derinkuyu",
@@ -235,7 +339,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "gobekli-tepe",
     "clueCipher": "binary",
-    "cluePlaintext": "TARGET: derinkuyu | KEY: ТУНЕЛЬ"
+    "cluePlaintext": "TARGET: derinkuyu | KEY: ТУНЕЛЬ",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ТУНЕЛЬ"
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "piri-reis-map",
@@ -258,7 +372,13 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-06",
       "token": "PIRI-1513",
       "label": "Артефакти"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 5
+      }
+    ]
   },
   {
     "slug": "taos-hum",
@@ -274,7 +394,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dancing-plague-1518",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: taos-hum | ШИФР: Віженер | КЛЮЧ: ГУЛ"
+    "cluePlaintext": "ЦІЛЬ: taos-hum | ШИФР: Віженер | КЛЮЧ: ГУЛ",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ГУЛ"
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "blindsight",
@@ -296,7 +430,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-07",
       "token": "V1-SHADOW",
       "label": "Біологія і розум"
-    }
+    },
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "rockall",
@@ -311,7 +455,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tardigrada",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: rockall | КЛЮЧ: ГОРИЗОНТ"
+    "cluePlaintext": "ЦІЛЬ: rockall | КЛЮЧ: ГОРИЗОНТ",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ГОРИЗОНТ"
+      }
+    ]
   },
   {
     "slug": "dunningkruger",
@@ -328,7 +478,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tardigrada",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: dunningkruger | КЛЮЧ: БЕЗОДНЯ"
+    "cluePlaintext": "ЦІЛЬ: dunningkruger | КЛЮЧ: БЕЗОДНЯ",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 5
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "tavolara",
@@ -343,7 +511,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "voynich",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: tavolara | КЛЮЧ: ПЕРГАМЕНТ"
+    "cluePlaintext": "ЦІЛЬ: tavolara | КЛЮЧ: ПЕРГАМЕНТ",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "sponge",
@@ -358,7 +536,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "voynich",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: sponge | KEY: KOMPAS"
+    "cluePlaintext": "TARGET: sponge | KEY: KOMPAS",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "great-attractor",
@@ -373,7 +561,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "movile",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: great-attractor | KEY: CHASTOTA"
+    "cluePlaintext": "TARGET: great-attractor | KEY: CHASTOTA",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "bootes-void",
@@ -388,7 +586,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "movile",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: bootes-void | КЛЮЧ: МЕГАЛІТ"
+    "cluePlaintext": "ЦІЛЬ: bootes-void | КЛЮЧ: МЕГАЛІТ",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "tabbys-star",
@@ -403,7 +619,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tenere",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: tabbys-star | КЛЮЧ: ІМПУЛЬС"
+    "cluePlaintext": "ЦІЛЬ: tabbys-star | КЛЮЧ: ІМПУЛЬС",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "fast-radio-bursts",
@@ -418,7 +648,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tenere",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: fast-radio-bursts | КЛЮЧ: ОРБІТА"
+    "cluePlaintext": "ЦІЛЬ: fast-radio-bursts | КЛЮЧ: ОРБІТА",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 9
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ТУРБІНА"
+      }
+    ]
   },
   {
     "slug": "black-knight",
@@ -433,7 +685,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "discordianism",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: black-knight | КЛЮЧ: АЙСБЕРГ"
+    "cluePlaintext": "ЦІЛЬ: black-knight | КЛЮЧ: АЙСБЕРГ",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "dark-flow",
@@ -448,7 +710,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "discordianism",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: dark-flow | KEY: SYMVOL"
+    "cluePlaintext": "TARGET: dark-flow | KEY: SYMVOL",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "time-slips",
@@ -463,7 +743,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "balllightning",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: time-slips | KEY: SLID"
+    "cluePlaintext": "TARGET: time-slips | KEY: SLID",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "axis-of-evil-cmb",
@@ -478,7 +772,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "balllightning",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: axis-of-evil-cmb | КЛЮЧ: СИГНАЛ"
+    "cluePlaintext": "ЦІЛЬ: axis-of-evil-cmb | КЛЮЧ: СИГНАЛ",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "СИГНАЛ"
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "oh-my-god-particle",
@@ -495,7 +807,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "explodinghead",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: oh-my-god-particle | КЛЮЧ: КАМІНЬ"
+    "cluePlaintext": "ЦІЛЬ: oh-my-god-particle | КЛЮЧ: КАМІНЬ",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 13
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ШЕЛЬФ"
+      }
+    ]
   },
   {
     "slug": "flyby-anomaly",
@@ -510,7 +832,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "explodinghead",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: flyby-anomaly | КЛЮЧ: РЕФЛЕКС"
+    "cluePlaintext": "ЦІЛЬ: flyby-anomaly | КЛЮЧ: РЕФЛЕКС",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 3
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "pioneer-anomaly",
@@ -525,7 +865,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "seborga",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: pioneer-anomaly | КЛЮЧ: ТУМАН"
+    "cluePlaintext": "ЦІЛЬ: pioneer-anomaly | КЛЮЧ: ТУМАН",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "iapetus-ridge",
@@ -540,7 +890,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "seborga",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: iapetus-ridge | KEY: PULSAR"
+    "cluePlaintext": "TARGET: iapetus-ridge | KEY: PULSAR",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 11
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "julia-sound",
@@ -555,7 +923,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "kukulkan",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: julia-sound | KEY: VIKHRA"
+    "cluePlaintext": "TARGET: julia-sound | KEY: VIKHRA",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "slow-down-sound",
@@ -570,7 +956,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "kukulkan",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: slow-down-sound | КЛЮЧ: СКРИНЯ"
+    "cluePlaintext": "ЦІЛЬ: slow-down-sound | КЛЮЧ: СКРИНЯ",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "baltic-sea-anomaly",
@@ -585,7 +989,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "antikythera",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: baltic-sea-anomaly | КЛЮЧ: ПОРОГ"
+    "cluePlaintext": "ЦІЛЬ: baltic-sea-anomaly | КЛЮЧ: ПОРОГ",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "yonaguni-monument",
@@ -600,7 +1010,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "antikythera",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: yonaguni-monument | КЛЮЧ: МАЯТНИК"
+    "cluePlaintext": "ЦІЛЬ: yonaguni-monument | КЛЮЧ: МАЯТНИК",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "door-to-hell",
@@ -615,7 +1035,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "wow",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: door-to-hell | КЛЮЧ: ДЗВІН"
+    "cluePlaintext": "ЦІЛЬ: door-to-hell | КЛЮЧ: ДЗВІН",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "blood-falls",
@@ -630,7 +1056,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "wow",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: blood-falls | KEY: PECHATKA"
+    "cluePlaintext": "TARGET: blood-falls | KEY: PECHATKA",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "sailing-stones",
@@ -645,7 +1077,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bloop",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: sailing-stones | KEY: RUYINA"
+    "cluePlaintext": "TARGET: sailing-stones | KEY: RUYINA",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "РУЇНА"
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "kola-superdeep",
@@ -662,7 +1108,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bloop",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: kola-superdeep | КЛЮЧ: ШИФР"
+    "cluePlaintext": "ЦІЛЬ: kola-superdeep | КЛЮЧ: ШИФР",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 7
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "point-nemo",
@@ -677,7 +1133,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bouvet",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: point-nemo | КЛЮЧ: ТРАСА"
+    "cluePlaintext": "ЦІЛЬ: point-nemo | КЛЮЧ: ТРАСА",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 7
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "zone-of-silence",
@@ -692,7 +1162,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bouvet",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: zone-of-silence | КЛЮЧ: ШТОРМ"
+    "cluePlaintext": "ЦІЛЬ: zone-of-silence | КЛЮЧ: ШТОРМ",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "eye-of-sahara",
@@ -707,7 +1187,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "classic-space",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: eye-of-sahara | КЛЮЧ: ВОЙД"
+    "cluePlaintext": "ЦІЛЬ: eye-of-sahara | КЛЮЧ: ВОЙД",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "boiling-river",
@@ -722,7 +1208,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "classic-space",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: boiling-river | KEY: EFIR"
+    "cluePlaintext": "TARGET: boiling-river | KEY: EFIR",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "СИГНАЛ"
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 11
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "codex-seraphinianus",
@@ -737,7 +1245,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "fermi-paradox",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: codex-seraphinianus | KEY: LABIRYNT"
+    "cluePlaintext": "TARGET: codex-seraphinianus | KEY: LABIRYNT",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "dorabella-cipher",
@@ -752,7 +1270,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tunguska",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: dorabella-cipher | КЛЮЧ: ЗСУВ"
+    "cluePlaintext": "ЦІЛЬ: dorabella-cipher | КЛЮЧ: ЗСУВ",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "beale-ciphers",
@@ -767,7 +1295,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tunguska",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: beale-ciphers | КЛЮЧ: СПЕКТР"
+    "cluePlaintext": "ЦІЛЬ: beale-ciphers | КЛЮЧ: СПЕКТР",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "shugborough-inscription",
@@ -782,7 +1320,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "mariana-trench",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: shugborough-inscription | КЛЮЧ: АТЛАС"
+    "cluePlaintext": "ЦІЛЬ: shugborough-inscription | КЛЮЧ: АТЛАС",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "linear-a",
@@ -797,7 +1341,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bermuda-triangle",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: linear-a | КЛЮЧ: ШУМ"
+    "cluePlaintext": "ЦІЛЬ: linear-a | КЛЮЧ: ШУМ",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "rongorongo",
@@ -812,7 +1378,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bermuda-triangle",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: rongorongo | KEY: KRYSTAL"
+    "cluePlaintext": "TARGET: rongorongo | KEY: KRYSTAL",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "КРИСТАЛ"
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "copiale-cipher",
@@ -829,7 +1405,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "phaistos",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: copiale-cipher | KEY: PLYTA"
+    "cluePlaintext": "TARGET: copiale-cipher | KEY: PLYTA",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 17
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "СКРИНЯ"
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "book-of-soyga",
@@ -844,7 +1442,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "codex-gigas",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: book-of-soyga | КЛЮЧ: МОНОЛІТ"
+    "cluePlaintext": "ЦІЛЬ: book-of-soyga | КЛЮЧ: МОНОЛІТ",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "indus-script",
@@ -859,7 +1471,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "codex-gigas",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: indus-script | КЛЮЧ: КРАТЕР"
+    "cluePlaintext": "ЦІЛЬ: indus-script | КЛЮЧ: КРАТЕР",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "zodiac-ciphers",
@@ -874,7 +1496,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dyatlov-pass",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: zodiac-ciphers | КЛЮЧ: ШЕЛЬФ"
+    "cluePlaintext": "ЦІЛЬ: zodiac-ciphers | КЛЮЧ: ШЕЛЬФ",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "ricky-mccormick",
@@ -889,7 +1517,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dyatlov-pass",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: ricky-mccormick | КЛЮЧ: СВІТЛО"
+    "cluePlaintext": "ЦІЛЬ: ricky-mccormick | КЛЮЧ: СВІТЛО",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "roanoke-colony",
@@ -904,7 +1546,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "mary-celeste",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: roanoke-colony | KEY: VIKNO"
+    "cluePlaintext": "TARGET: roanoke-colony | KEY: VIKNO",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ЖЕЛЕ"
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "flight-19",
@@ -919,7 +1575,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "conet-project",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: flight-19 | KEY: POTIK"
+    "cluePlaintext": "TARGET: flight-19 | KEY: POTIK",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "mh370",
@@ -934,7 +1604,33 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "max-headroom",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: mh370 | КЛЮЧ: МАГНІТ"
+    "cluePlaintext": "ЦІЛЬ: mh370 | КЛЮЧ: МАГНІТ",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 17
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "СОН"
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "sodder-children",
@@ -949,7 +1645,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "max-headroom",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: sodder-children | КЛЮЧ: ПРОТОКОЛ"
+    "cluePlaintext": "ЦІЛЬ: sodder-children | КЛЮЧ: ПРОТОКОЛ",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "ourang-medan",
@@ -964,7 +1670,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "gobekli-tepe",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: ourang-medan | КЛЮЧ: СФЕРА"
+    "cluePlaintext": "ЦІЛЬ: ourang-medan | КЛЮЧ: СФЕРА",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "hinterkaifeck",
@@ -979,7 +1699,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "nazca-lines",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: hinterkaifeck | КЛЮЧ: РЕЗОНАНС"
+    "cluePlaintext": "ЦІЛЬ: hinterkaifeck | КЛЮЧ: РЕЗОНАНС",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "РЕЗОНАНС"
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "db-cooper",
@@ -996,7 +1738,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "nazca-lines",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: db-cooper | KEY: DOLYNA"
+    "cluePlaintext": "TARGET: db-cooper | KEY: DOLYNA",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 9
+      }
+    ]
   },
   {
     "slug": "isdal-woman",
@@ -1011,7 +1759,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dancing-plague-1518",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: isdal-woman | KEY: MIRAZH"
+    "cluePlaintext": "TARGET: isdal-woman | KEY: MIRAZH",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "lead-masks-case",
@@ -1026,7 +1780,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "oumuamua",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: lead-masks-case | КЛЮЧ: ІНДЕКС"
+    "cluePlaintext": "ЦІЛЬ: lead-masks-case | КЛЮЧ: ІНДЕКС",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "yuba-county-five",
@@ -1041,7 +1805,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "vela-incident",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: yuba-county-five | КЛЮЧ: ПРИМАРА"
+    "cluePlaintext": "ЦІЛЬ: yuba-county-five | КЛЮЧ: ПРИМАРА",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "man-from-taured",
@@ -1056,7 +1826,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "vela-incident",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: man-from-taured | КЛЮЧ: СВІДОК"
+    "cluePlaintext": "ЦІЛЬ: man-from-taured | КЛЮЧ: СВІДОК",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "bennington-triangle",
@@ -1071,7 +1859,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "upsweep-sound",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: bennington-triangle | КЛЮЧ: ГЛИБИНА"
+    "cluePlaintext": "ЦІЛЬ: bennington-triangle | КЛЮЧ: ГЛИБИНА",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "lincolnshire-poacher",
@@ -1086,7 +1896,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "lake-vostok",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: lincolnshire-poacher | KEY: DREYF"
+    "cluePlaintext": "TARGET: lincolnshire-poacher | KEY: DREYF",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ВУЛКАН"
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "swedish-rhapsody",
@@ -1101,7 +1929,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "lake-vostok",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: swedish-rhapsody | KEY: SOYHA"
+    "cluePlaintext": "TARGET: swedish-rhapsody | KEY: SOYHA",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 17
+      }
+    ]
   },
   {
     "slug": "webdriver-torso",
@@ -1116,7 +1954,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "rohonc-codex",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: webdriver-torso | КЛЮЧ: БЕРГЕН"
+    "cluePlaintext": "ЦІЛЬ: webdriver-torso | КЛЮЧ: БЕРГЕН",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "markovian-parallax",
@@ -1131,7 +1979,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "kryptos",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: markovian-parallax | КЛЮЧ: ВУЛКАН"
+    "cluePlaintext": "ЦІЛЬ: markovian-parallax | КЛЮЧ: ВУЛКАН",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "lake-city-quiet-pills",
@@ -1146,7 +2004,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "kryptos",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: lake-city-quiet-pills | КЛЮЧ: КОРДОН"
+    "cluePlaintext": "ЦІЛЬ: lake-city-quiet-pills | КЛЮЧ: КОРДОН",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "КОРДОН"
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "a858-reddit",
@@ -1163,7 +2031,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "flannan-isles",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: a858-reddit | КЛЮЧ: ПІРАМІДА"
+    "cluePlaintext": "ЦІЛЬ: a858-reddit | КЛЮЧ: ПІРАМІДА",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 3
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ВУЛКАН"
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "polybius-arcade",
@@ -1178,7 +2064,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "somerton-man",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: polybius-arcade | KEY: KODEKS"
+    "cluePlaintext": "TARGET: polybius-arcade | KEY: KODEKS",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "most-mysterious-song",
@@ -1193,7 +2085,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "somerton-man",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: most-mysterious-song | KEY: MARSHRUT"
+    "cluePlaintext": "TARGET: most-mysterious-song | KEY: MARSHRUT",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "the-pip-squeaky-wheel",
@@ -1208,7 +2110,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "uvb76",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: the-pip-squeaky-wheel | КЛЮЧ: АНТЕНА"
+    "cluePlaintext": "ЦІЛЬ: the-pip-squeaky-wheel | КЛЮЧ: АНТЕНА",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "vrillon-broadcast",
@@ -1223,7 +2131,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "cicada-3301",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: vrillon-broadcast | КЛЮЧ: ОСТРІВ"
+    "cluePlaintext": "ЦІЛЬ: vrillon-broadcast | КЛЮЧ: ОСТРІВ",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 9
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "dead-internet-theory",
@@ -1238,7 +2160,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "cicada-3301",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: dead-internet-theory | КЛЮЧ: ПЕЧЕРА"
+    "cluePlaintext": "ЦІЛЬ: dead-internet-theory | КЛЮЧ: ПЕЧЕРА",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "baghdad-battery",
@@ -1253,7 +2181,33 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "derinkuyu",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: baghdad-battery | КЛЮЧ: КЛІТИНА"
+    "cluePlaintext": "ЦІЛЬ: baghdad-battery | КЛЮЧ: КЛІТИНА",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "iron-pillar-delhi",
@@ -1268,7 +2222,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "piri-reis-map",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: iron-pillar-delhi | KEY: MATRYTSYA"
+    "cluePlaintext": "TARGET: iron-pillar-delhi | KEY: MATRYTSYA",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "nan-madol",
@@ -1283,7 +2247,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "piri-reis-map",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: nan-madol | KEY: SEKTOR"
+    "cluePlaintext": "TARGET: nan-madol | KEY: SEKTOR",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "puma-punku",
@@ -1298,7 +2272,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "taos-hum",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: puma-punku | КЛЮЧ: ПІВНІЧ"
+    "cluePlaintext": "ЦІЛЬ: puma-punku | КЛЮЧ: ПІВНІЧ",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "ШУМ"
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "terracotta-mercury",
@@ -1313,7 +2309,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "blindsight",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: terracotta-mercury | КЛЮЧ: РОЗЛОМ"
+    "cluePlaintext": "ЦІЛЬ: terracotta-mercury | КЛЮЧ: РОЗЛОМ",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "РОЗЛОМ"
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "roman-dodecahedron",
@@ -1330,7 +2340,33 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "blindsight",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: roman-dodecahedron | КЛЮЧ: ГІДРОФОН"
+    "cluePlaintext": "ЦІЛЬ: roman-dodecahedron | КЛЮЧ: ГІДРОФОН",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 11
+      },
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "klerksdorp-spheres",
@@ -1345,7 +2381,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "rockall",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: klerksdorp-spheres | КЛЮЧ: МЕТЕОР"
+    "cluePlaintext": "ЦІЛЬ: klerksdorp-spheres | КЛЮЧ: МЕТЕОР",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 13
+      }
+    ]
   },
   {
     "slug": "costa-rica-spheres",
@@ -1360,7 +2410,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "rockall",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: costa-rica-spheres | KEY: SUPUTNYK"
+    "cluePlaintext": "TARGET: costa-rica-spheres | KEY: SUPUTNYK",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "london-hammer",
@@ -1375,7 +2431,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dunningkruger",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: london-hammer | KEY: PAPIRUS"
+    "cluePlaintext": "TARGET: london-hammer | KEY: PAPIRUS",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "sacsayhuaman",
@@ -1390,7 +2464,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dunningkruger",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: sacsayhuaman | КЛЮЧ: ХРОНІКА"
+    "cluePlaintext": "ЦІЛЬ: sacsayhuaman | КЛЮЧ: ХРОНІКА",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 3
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "shroud-of-turin",
@@ -1405,7 +2497,33 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tavolara",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: shroud-of-turin | КЛЮЧ: ШЛЮПКА"
+    "cluePlaintext": "ЦІЛЬ: shroud-of-turin | КЛЮЧ: ШЛЮПКА",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "caesar",
+        "cipherParam": 13
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "КОЛОНА"
+      }
+    ]
   },
   {
     "slug": "oak-island-money-pit",
@@ -1420,7 +2538,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tavolara",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: oak-island-money-pit | КЛЮЧ: РАДАР"
+    "cluePlaintext": "ЦІЛЬ: oak-island-money-pit | КЛЮЧ: РАДАР",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "tanganyika-laughter",
@@ -1435,7 +2571,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "sponge",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: tanganyika-laughter | КЛЮЧ: ВЕЖА"
+    "cluePlaintext": "ЦІЛЬ: tanganyika-laughter | КЛЮЧ: ВЕЖА",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "morse",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "capgras-cotard",
@@ -1450,7 +2596,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "sponge",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: capgras-cotard | KEY: KANAL"
+    "cluePlaintext": "TARGET: capgras-cotard | KEY: KANAL",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "havana-syndrome",
@@ -1465,7 +2617,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "great-attractor",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: havana-syndrome | KEY: TURBINA"
+    "cluePlaintext": "TARGET: havana-syndrome | KEY: TURBINA",
+    "ciphers": [
+      {
+        "cipherType": "zalgo",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "spontaneous-combustion",
@@ -1480,7 +2638,13 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "great-attractor",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: spontaneous-combustion | КЛЮЧ: КОРОНА"
+    "cluePlaintext": "ЦІЛЬ: spontaneous-combustion | КЛЮЧ: КОРОНА",
+    "ciphers": [
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "КОРОНА"
+      }
+    ]
   },
   {
     "slug": "hessdalen",
@@ -1497,7 +2661,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bootes-void",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: hessdalen | КЛЮЧ: СКЕЛЯ"
+    "cluePlaintext": "ЦІЛЬ: hessdalen | КЛЮЧ: СКЕЛЯ",
+    "ciphers": [
+      {
+        "cipherType": "caesar",
+        "cipherParam": 5
+      },
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "turritopsis-dohrnii",
@@ -1512,7 +2690,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "bootes-void",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: turritopsis-dohrnii | КЛЮЧ: РЕЙС"
+    "cluePlaintext": "ЦІЛЬ: turritopsis-dohrnii | КЛЮЧ: РЕЙС",
+    "ciphers": [
+      {
+        "cipherType": "atbash",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "kalachi-sleep",
@@ -1527,7 +2715,17 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tabbys-star",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: kalachi-sleep | КЛЮЧ: АРХІВ"
+    "cluePlaintext": "ЦІЛЬ: kalachi-sleep | КЛЮЧ: АРХІВ",
+    "ciphers": [
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "encephalitis-lethargica",
@@ -1542,7 +2740,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "tabbys-star",
     "clueCipher": "morse",
-    "cluePlaintext": "TARGET: encephalitis-lethargica | KEY: TYSHA"
+    "cluePlaintext": "TARGET: encephalitis-lethargica | KEY: TYSHA",
+    "ciphers": [
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "mandela-effect",
@@ -1557,7 +2769,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "fast-radio-bursts",
     "clueCipher": "rot13",
-    "cluePlaintext": "TARGET: mandela-effect | KEY: PULS"
+    "cluePlaintext": "TARGET: mandela-effect | KEY: PULS",
+    "ciphers": [
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "vigenere",
+        "cipherParam": "СЛІД"
+      }
+    ]
   },
   {
     "slug": "star-jelly",
@@ -1572,7 +2798,21 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "fast-radio-bursts",
     "clueCipher": "atbash",
-    "cluePlaintext": "ЦІЛЬ: star-jelly | КЛЮЧ: КОЛОНА"
+    "cluePlaintext": "ЦІЛЬ: star-jelly | КЛЮЧ: КОЛОНА",
+    "ciphers": [
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "naga-fireballs",
@@ -1587,7 +2827,29 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "black-knight",
     "clueCipher": "base64",
-    "cluePlaintext": "ЦІЛЬ: naga-fireballs | КЛЮЧ: БАТАРЕЯ"
+    "cluePlaintext": "ЦІЛЬ: naga-fireballs | КЛЮЧ: БАТАРЕЯ",
+    "ciphers": [
+      {
+        "cipherType": "runes",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "binary",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "earthquake-lights",
@@ -1602,7 +2864,25 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "black-knight",
     "clueCipher": "hex",
-    "cluePlaintext": "ЦІЛЬ: earthquake-lights | КЛЮЧ: РТУТЬ"
+    "cluePlaintext": "ЦІЛЬ: earthquake-lights | КЛЮЧ: РТУТЬ",
+    "ciphers": [
+      {
+        "cipherType": "leetspeak",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "hex",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "rot13",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   },
   {
     "slug": "baader-meinhof",
@@ -1617,6 +2897,16 @@ export const ENCRYPTED_ARTICLES = [
     ],
     "clueSourceSlug": "dark-flow",
     "clueCipher": "binary",
-    "cluePlaintext": "ЦІЛЬ: baader-meinhof | КЛЮЧ: ШАХТА"
+    "cluePlaintext": "ЦІЛЬ: baader-meinhof | КЛЮЧ: ШАХТА",
+    "ciphers": [
+      {
+        "cipherType": "upsidedown",
+        "cipherParam": null
+      },
+      {
+        "cipherType": "glagolitic",
+        "cipherParam": null
+      }
+    ]
   }
 ]

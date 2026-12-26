@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { pick, randomInt } from '../utils/random.js'
 import { checkPrefersReducedMotion } from '../utils/anomaly.js'
+import { FOOTER_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
 import {
     months,
     parsoids,
@@ -9,33 +10,65 @@ import {
     retroBadgePool,
     randomHitCounter,
 } from '../data/fun.js'
+import { MutatingText, RouletteNumber } from './MutatingSlot.jsx'
+import ScrambleLink from './ScrambleLink.jsx'
+
+const FOOTER_TEXT_KEYS = ['month', 'parsoid']
+const FOOTER_NUM_KEYS = ['hitCount', 'hour', 'minute', 'day', 'year']
+
+function createEditedState() {
+    return {
+        hour: String(randomInt(49)),
+        minute: String(randomInt(99)).padStart(2, '0'),
+        day: String(randomInt(365)),
+        month: pick(months),
+        year: String(randomInt(3000)),
+        parsoid: pick(parsoids),
+        badges: [...retroBadgePool].sort(() => Math.random() - 0.5).slice(0, 3),
+    }
+}
 
 export default function Footer() {
     const location = useLocation()
     const navigate = useNavigate()
     const [dateClicks, setDateClicks] = useState(0)
 
-    const edited = useMemo(() => ({
-        hour: randomInt(49),
-        minute: String(randomInt(99)).padStart(2, '0'),
-        day: randomInt(365),
-        month: pick(months),
-        year: randomInt(3000),
-        parsoid: pick(parsoids),
-        badges: [...retroBadgePool].sort(() => Math.random() - 0.5).slice(0, 3),
-    }), [location.pathname])
-
+    const [edited, setEdited] = useState(createEditedState)
     const [hitCount, setHitCount] = useState(() => randomHitCounter())
+    const [animFlags, setAnimFlags] = useState(() => ({
+        text: pickMinoritySet(FOOTER_TEXT_KEYS, { rate: 0.3 }),
+        nums: pickMinoritySet(FOOTER_NUM_KEYS, { rate: 0.28 }),
+    }))
 
     useEffect(() => {
+        setEdited(createEditedState())
         setHitCount(randomHitCounter())
     }, [location.pathname])
 
     useEffect(() => {
         if (checkPrefersReducedMotion()) return
         const interval = setInterval(() => {
+            setAnimFlags({
+                text: pickMinoritySet(FOOTER_TEXT_KEYS, { rate: 0.3 }),
+                nums: pickMinoritySet(FOOTER_NUM_KEYS, { rate: 0.28 }),
+            })
             setHitCount(randomHitCounter())
-        }, 5000)
+            setEdited((prev) => {
+                const keys = ['hour', 'minute', 'day', 'month', 'year', 'parsoid']
+                const toMutate = Math.random() < 0.5 ? 1 : 2
+                const next = { ...prev }
+                for (let k = 0; k < toMutate; k++) {
+                    const field = pick(keys)
+                    if (field === 'hour') next.hour = String(randomInt(49))
+                    else if (field === 'minute') next.minute = String(randomInt(99)).padStart(2, '0')
+                    else if (field === 'day') next.day = String(randomInt(365))
+                    else if (field === 'month') next.month = pick(months)
+                    else if (field === 'year') next.year = String(randomInt(3000))
+                    else if (field === 'parsoid') next.parsoid = pick(parsoids)
+                }
+                return next
+            })
+        }, FOOTER_MUTATION_MS)
         return () => clearInterval(interval)
     }, [])
 
@@ -59,15 +92,22 @@ export default function Footer() {
                     onClick={handleDateClick}
                     title="Редакційна мітка часу"
                 >
-                    <span className="hour">{edited.hour}</span>:<span className="minute">{edited.minute}</span>,{' '}
-                    <span className="day">{edited.day}</span> <span className="month">{edited.month}</span>{' '}
-                    <span className="year">{edited.year}</span>
+                    <RouletteNumber value={edited.hour} animated={animFlags.nums.has('hour')} className="hour" />:
+                    <RouletteNumber value={edited.minute} animated={animFlags.nums.has('minute')} className="minute" />,{' '}
+                    <RouletteNumber value={edited.day} animated={animFlags.nums.has('day')} className="day" />{' '}
+                    <MutatingText value={edited.month} animated={animFlags.text.has('month')} className="month" />{' '}
+                    <RouletteNumber value={edited.year} animated={animFlags.nums.has('year')} className="year" />
                 </span>
-                . Сторінку було відрендерено за допомогою <span className="parsoid">{edited.parsoid}</span>.
+                . Сторінку було відрендерено за допомогою{' '}
+                <MutatingText value={edited.parsoid} animated={animFlags.text.has('parsoid')} className="parsoid" />.
             </p>
             <div className="retro-hit-row">
                 <span className="retro-hit-label">Відвідувач №</span>
-                <span className="retro-hit-counter">{hitCount}</span>
+                <RouletteNumber
+                    value={hitCount}
+                    animated={animFlags.nums.has('hitCount')}
+                    className="retro-hit-counter"
+                />
             </div>
             <div className="retro-badge-row">
                 {edited.badges.map((text, idx) => (
@@ -82,12 +122,20 @@ export default function Footer() {
             <div className="footer-a">
                 {footerLinks.map((label) => {
                     if (label === 'Статистика') {
-                        return <Link key={label} to="/archive">{label}</Link>
+                        return <ScrambleLink key={label} to="/archive" mode="burst">{label}</ScrambleLink>
                     }
                     if (label === '№ -0.00') {
-                        return <Link key={label} to="/sec-00" className="footer-anomaly-link">{label}</Link>
+                        return (
+                            <ScrambleLink key={label} to="/sec-00" mode="burst" className="footer-anomaly-link">
+                                {label}
+                            </ScrambleLink>
+                        )
                     }
-                    return <a key={label} href="#/" onClick={(e) => e.preventDefault()}>{label}</a>
+                    return (
+                        <ScrambleLink key={label} href="#/" mode="sustain" onClick={(e) => e.preventDefault()}>
+                            {label}
+                        </ScrambleLink>
+                    )
                 })}
             </div>
         </footer>

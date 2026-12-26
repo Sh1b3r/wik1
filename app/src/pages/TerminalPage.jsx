@@ -12,6 +12,7 @@ import {
     tryOmegaOverride,
 } from '../data/argNetwork.js'
 import { randomFakeCount } from '../data/fun.js'
+import { withFriction } from '../utils/friction.js'
 import FinaleSec00 from '../components/FinaleSec00.jsx'
 
 const TOOL_CIPHERS = [
@@ -108,21 +109,21 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                     <button
                         type="button"
                         className={activeTab === 'workbench' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={() => setActiveTab('workbench')}
+                        onClick={withFriction('terminal-tab-workbench', () => setActiveTab('workbench'), { group: 'terminal-tabs', groupLimit: 1 })}
                     >
                         [ 1. ДЕШИФРАТОР ]
                     </button>
                     <button
                         type="button"
                         className={activeTab === 'map' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={() => setActiveTab('map')}
+                        onClick={withFriction('terminal-tab-map', () => setActiveTab('map'), { group: 'terminal-tabs', groupLimit: 1 })}
                     >
                         [ 2. МАТРИЦЯ СЕКТОРІВ ({collectedKeys.length}/{SECTOR_KEYS.length}) ]
                     </button>
                     <button
                         type="button"
                         className={activeTab === 'sec00' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={() => setActiveTab('sec00')}
+                        onClick={withFriction('terminal-tab-sec00', () => setActiveTab('sec00'), { group: 'terminal-tabs', groupLimit: 1 })}
                     >
                         [ 3. ШЛЮЗ /sec-00/ {finaleOpen ? '★' : ''} ]
                     </button>
@@ -171,19 +172,31 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                         />
 
                         <div className="terminal-btn-row">
-                            <button type="button" className="retro-btn" onClick={handleDecode}>
+                            <button
+                                type="button"
+                                className="retro-btn"
+                                onClick={withFriction('terminal-decode', handleDecode, { group: 'terminal-actions', groupLimit: 1, maxClicks: 12 })}
+                            >
                                 [ ДЕКОДУВАТИ ↓ ]
                             </button>
-                            <button type="button" className="retro-btn" onClick={handleEncode}>
+                            <button
+                                type="button"
+                                className="retro-btn"
+                                onClick={withFriction('terminal-encode', handleEncode, { group: 'terminal-actions', groupLimit: 1, maxClicks: 12 })}
+                            >
                                 [ ЗАШИФРУВАТИ ↓ ]
                             </button>
                             <button
                                 type="button"
                                 className="retro-btn"
-                                onClick={() => {
-                                    setInputText('')
-                                    setOutputText('')
-                                }}
+                                onClick={withFriction(
+                                    'terminal-clear',
+                                    () => {
+                                        setInputText('')
+                                        setOutputText('')
+                                    },
+                                    { group: 'terminal-actions', groupLimit: 1, maxClicks: 12 }
+                                )}
                             >
                                 [ ОЧИСТИТИ ]
                             </button>

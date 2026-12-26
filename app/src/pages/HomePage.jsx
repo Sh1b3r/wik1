@@ -12,12 +12,39 @@ import {
 } from '../data/fun.js'
 import { getRandomElementsWithMaxRepeat, pick, randomInt } from '../utils/random.js'
 import { shouldTriggerAnomaly, checkPrefersReducedMotion } from '../utils/anomaly.js'
+import { HOME_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
+import { MutatingText, RouletteNumber } from '../components/MutatingSlot.jsx'
 import WikiCard from '../components/WikiCard.jsx'
 
 // Симетрична сітка: рівна кількість карток у лівій та правій колонках
 const LEFT_CARDS_LIMIT = 5
 const RIGHT_CARDS_LIMIT = 5
 const BOTTOM_CARDS_LIMIT = 1
+
+const HOME_TEXT_KEYS = ['heading', 'subtitle', 'month', 'weekday']
+const HOME_NUM_KEYS = [
+    'counter0',
+    'counter1',
+    'counter2',
+    'day',
+    'year',
+    'totalArchive',
+    ...CATEGORIES.map((_, i) => `cat-${i}`),
+]
+
+function createInitialHeroState() {
+    return {
+        heading: pick(welcomeHeadingVariants),
+        subtitle: pick(welcomeSubVariants),
+        day: String(randomInt(365)),
+        year: String(randomInt(3000)),
+        month: pick(months),
+        weekday: pick(weekdayArr),
+        totalArchiveLabel: randomFakeCount(),
+        catCounts: CATEGORIES.map(() => randomSmallFakeCount()),
+        counters: [randomHeroNumber(), randomHeroNumber(), randomHeroNumber()],
+    }
+}
 
 export default function HomePage() {
     useEffect(() => {
@@ -43,32 +70,54 @@ export default function HomePage() {
         }
     }, [])
 
-    const hero = useMemo(() => ({
-        heading: pick(welcomeHeadingVariants),
-        subtitle: pick(welcomeSubVariants),
-        day: randomInt(365),
-        year: randomInt(3000),
-        month: pick(months),
-        weekday: pick(weekdayArr),
-        totalArchiveLabel: randomFakeCount(),
-        catCounts: CATEGORIES.map(() => randomSmallFakeCount()),
-    }), [])
-
-    const [liveCounters, setLiveCounters] = useState(() => [
-        randomHeroNumber(),
-        randomHeroNumber(),
-        randomHeroNumber(),
-    ])
+    const [heroState, setHeroState] = useState(createInitialHeroState)
+    const [animFlags, setAnimFlags] = useState(() => ({
+        text: pickMinoritySet(HOME_TEXT_KEYS, { rate: 0.3 }),
+        nums: pickMinoritySet(HOME_NUM_KEYS, { rate: 0.28 }),
+    }))
 
     useEffect(() => {
         if (checkPrefersReducedMotion()) return
         const interval = setInterval(() => {
-            setLiveCounters([
-                randomHeroNumber(),
-                randomHeroNumber(),
-                randomHeroNumber(),
-            ])
-        }, 3500)
+            setAnimFlags({
+                text: pickMinoritySet(HOME_TEXT_KEYS, { rate: 0.3 }),
+                nums: pickMinoritySet(HOME_NUM_KEYS, { rate: 0.28 }),
+            })
+
+            setHeroState((prev) => {
+                const nextCatCounts = [...prev.catCounts]
+                const mutateCats = Math.min(nextCatCounts.length, Math.random() < 0.5 ? 2 : 3)
+                for (let k = 0; k < mutateCats; k++) {
+                    const idx = Math.floor(Math.random() * nextCatCounts.length)
+                    nextCatCounts[idx] = randomSmallFakeCount()
+                }
+
+                const rotateText = Math.random() < 0.45
+                const nextHeading = rotateText && Math.random() < 0.55
+                    ? pick(welcomeHeadingVariants)
+                    : prev.heading
+                const nextSubtitle = rotateText && Math.random() < 0.55
+                    ? pick(welcomeSubVariants)
+                    : prev.subtitle
+
+                return {
+                    ...prev,
+                    heading: nextHeading,
+                    subtitle: nextSubtitle,
+                    day: Math.random() < 0.6 ? String(randomInt(365)) : prev.day,
+                    year: Math.random() < 0.6 ? String(randomInt(3000)) : prev.year,
+                    month: Math.random() < 0.5 ? pick(months) : prev.month,
+                    weekday: Math.random() < 0.5 ? pick(weekdayArr) : prev.weekday,
+                    totalArchiveLabel: Math.random() < 0.7 ? randomFakeCount() : prev.totalArchiveLabel,
+                    catCounts: nextCatCounts,
+                    counters: [
+                        randomHeroNumber(),
+                        randomHeroNumber(),
+                        randomHeroNumber(),
+                    ],
+                }
+            })
+        }, HOME_MUTATION_MS)
         return () => clearInterval(interval)
     }, [])
 
@@ -77,15 +126,38 @@ export default function HomePage() {
             <div className="main-card-container">
                 <div className="main-card">
                     <div className="left-card">
-                        <h1 title="Ласкаво просимо до Вікіпедії">{hero.heading}</h1>
-                        <p title="вільної енциклопедії, яку може редагувати кожен.">{hero.subtitle}</p>
-                        <p>Українська Вікіпедія заснована <span className="day">{hero.day}</span> <span className="month">{hero.month}</span> <span className="year">{hero.year}</span> року.</p>
-                        <p><span className="weekday">{hero.weekday}</span>, <span className="day">{hero.day}</span> <span className="month">{hero.month}</span> <span className="year">{hero.year}</span> року</p>
+                        <h1 title="Ласкаво просимо до Вікіпедії">
+                            <MutatingText value={heroState.heading} animated={animFlags.text.has('heading')} />
+                        </h1>
+                        <p title="вільної енциклопедії, яку може редагувати кожен.">
+                            <MutatingText value={heroState.subtitle} animated={animFlags.text.has('subtitle')} />
+                        </p>
+                        <p>
+                            Українська Вікіпедія заснована{' '}
+                            <RouletteNumber value={heroState.day} animated={animFlags.nums.has('day')} className="day" />{' '}
+                            <MutatingText value={heroState.month} animated={animFlags.text.has('month')} className="month" />{' '}
+                            <RouletteNumber value={heroState.year} animated={animFlags.nums.has('year')} className="year" /> року.
+                        </p>
+                        <p>
+                            <MutatingText value={heroState.weekday} animated={animFlags.text.has('weekday')} className="weekday" />,{' '}
+                            <RouletteNumber value={heroState.day} animated={animFlags.nums.has('day')} className="day" />{' '}
+                            <MutatingText value={heroState.month} animated={animFlags.text.has('month')} className="month" />{' '}
+                            <RouletteNumber value={heroState.year} animated={animFlags.nums.has('year')} className="year" /> року
+                        </p>
                     </div>
                     <div className="right">
-                        <p><span className="article">{liveCounters[0]}</span> статті українською</p>
-                        <p><span className="article">{liveCounters[1]}</span> зареєстрованих дописувачів</p>
-                        <p><span className="article">{liveCounters[2]}</span> з них активні останнього місяця</p>
+                        <p>
+                            <RouletteNumber value={heroState.counters[0]} animated={animFlags.nums.has('counter0')} className="article" />{' '}
+                            статті українською
+                        </p>
+                        <p>
+                            <RouletteNumber value={heroState.counters[1]} animated={animFlags.nums.has('counter1')} className="article" />{' '}
+                            зареєстрованих дописувачів
+                        </p>
+                        <p>
+                            <RouletteNumber value={heroState.counters[2]} animated={animFlags.nums.has('counter2')} className="article" />{' '}
+                            з них активні останнього місяця
+                        </p>
                     </div>
                 </div>
             </div>
@@ -95,12 +167,14 @@ export default function HomePage() {
                     {CATEGORIES.map((cat, idx) => (
                         <Link key={cat.id} to={`/archive?cat=${cat.id}`} className="home-category-chip">
                             <span>{cat.name}</span>
-                            <span className="home-cat-count">({hero.catCounts[idx]})</span>
+                            <span className="home-cat-count">
+                                (<RouletteNumber value={heroState.catCounts[idx]} animated={animFlags.nums.has(`cat-${idx}`)} />)
+                            </span>
                         </Link>
                     ))}
                 </div>
                 <Link to="/archive" className="home-archive-all-link">
-                    Покажчик усіх статей ({hero.totalArchiveLabel}) →
+                    Покажчик усіх статей (<RouletteNumber value={heroState.totalArchiveLabel} animated={animFlags.nums.has('totalArchive')} />) →
                 </Link>
             </nav>
 

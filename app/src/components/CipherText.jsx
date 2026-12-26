@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { scrambleText, flickerChars, checkPrefersReducedMotion } from '../utils/anomaly.js'
+import { AMBIENT_FLICKER_MS } from '../utils/mutation.js'
 
 export default function CipherText({ text, duration = 420, ambientFlicker = false }) {
     const [display, setDisplay] = useState(text)
@@ -45,7 +46,7 @@ export default function CipherText({ text, duration = 420, ambientFlicker = fals
                     setDisplay(text)
                 }, 140)
             }
-        }, 18000)
+        }, AMBIENT_FLICKER_MS)
 
         return () => {
             clearInterval(interval)

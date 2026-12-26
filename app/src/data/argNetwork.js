@@ -19,14 +19,73 @@ const OBSERVER_KEY = 'wiki_arg_observer_v1'
 
 const bySlug = new Map(ENCRYPTED_ARTICLES.map((item) => [item.slug, item]))
 
+function hashSeed(str) {
+    let h = 2166136261 >>> 0
+    const s = String(str || '')
+    for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i)
+        h = Math.imul(h, 16777619) >>> 0
+    }
+    return h >>> 0
+}
+
 export function getEncryptedConfig(slug) {
     const entry = bySlug.get(slug)
     if (!entry) return null
+    const ciphers = Array.isArray(entry.ciphers) && entry.ciphers.length > 0
+        ? entry.ciphers
+        : [{ cipherType: entry.cipherType, cipherParam: entry.cipherParam ?? null }]
     return {
         ...entry,
+        ciphers,
         cipherLabel: CIPHER_LABELS[entry.cipherType] || entry.cipherType,
         clueCipherLabel: CIPHER_LABELS[entry.clueCipher] || entry.clueCipher,
     }
+}
+
+export function pickBlockCipher(config, blockIndex = 0, slug = '') {
+    if (!config) return { cipherType: null, cipherParam: null }
+    const list = Array.isArray(config.ciphers) && config.ciphers.length > 0
+        ? config.ciphers
+        : [{ cipherType: config.cipherType, cipherParam: config.cipherParam ?? null }]
+    if (list.length <= 1) return list[0]
+
+    const key = slug || config.slug || ''
+    if (blockIndex < list.length) {
+        // Детермінована перестановка гарантує, що кожен активний шифр статті з'явиться
+        const order = list.map((_, idx) => idx)
+        for (let i = order.length - 1; i > 0; i--) {
+            const j = hashSeed(`${key}:perm:${i}`) % (i + 1)
+            const tmp = order[i]
+            order[i] = order[j]
+            order[j] = tmp
+        }
+        return list[order[blockIndex]]
+    }
+
+    const picked = hashSeed(`${key}:blk:${blockIndex}`) % list.length
+    return list[picked]
+}
+
+export function encryptSnippetOrganic(rawSnippet, config, slug = '') {
+    const text = String(rawSnippet || '')
+    if (!config) return text
+    const list = Array.isArray(config.ciphers) && config.ciphers.length > 0
+        ? config.ciphers
+        : [{ cipherType: config.cipherType, cipherParam: config.cipherParam ?? null }]
+    const key = slug || config.slug || ''
+
+    if (list.length >= 2 && text.length > 60 && (hashSeed(`${key}:split`) % 100) < 45) {
+        const approxMid = Math.floor(text.length / 2)
+        const spaceAfter = text.indexOf(' ', approxMid)
+        const splitAt = spaceAfter !== -1 && spaceAfter < text.length - 12 ? spaceAfter : approxMid
+        const first = text.slice(0, splitAt)
+        const second = text.slice(splitAt).trimStart()
+        return `${encryptTextBySpec(first, list[0].cipherType, list[0].cipherParam)} ${encryptTextBySpec(second, list[1].cipherType, list[1].cipherParam)}`
+    }
+
+    const c = pickBlockCipher(config, 0, key)
+    return encryptTextBySpec(text, c.cipherType, c.cipherParam)
 }
 
 export function getCluesHostedInArticle(slug) {

@@ -11,15 +11,18 @@ import {
     getCluesHostedInArticle,
     isArticleUnlocked,
     getClearArchiveMode,
+    pickBlockCipher,
 } from '../data/argNetwork.js'
 import { encryptSegments, encryptTextBySpec } from '../utils/ciphers.js'
 import { mistakes } from '../data/fun.js'
 import { pick } from '../utils/random.js'
 import { recordDiscoveredArchive, resolveArchiveSlug } from '../utils/anomaly.js'
+import { withFriction } from '../utils/friction.js'
 import RichText from '../components/RichText.jsx'
 import CipherText from '../components/CipherText.jsx'
 import DecryptorBox from '../components/DecryptorBox.jsx'
 import ClueMarginalia from '../components/ClueMarginalia.jsx'
+import ScrambleLink from '../components/ScrambleLink.jsx'
 import { assetUrl, isArchivalImageAllowed } from '../utils/asset.js'
 
 const SpeederViewer = lazy(() => import('../components/SpeederViewer.jsx'))
@@ -116,6 +119,7 @@ export default function ArticlePage() {
     }
 
     const displayEncrypted = Boolean(encryptedConfig) && (!isUnlocked || showCipherRaw)
+    let blockIdx = 0
 
     return (
         <div className="main-card-container">
@@ -136,13 +140,19 @@ export default function ArticlePage() {
                 </div>
 
                 {article.sections.map((section, i) => {
+                    const headingCipher = displayEncrypted
+                        ? pickBlockCipher(encryptedConfig, blockIdx++, slug)
+                        : null
                     const headingText = displayEncrypted
-                        ? encryptTextBySpec(section.heading, encryptedConfig.cipherType, encryptedConfig.cipherParam)
+                        ? encryptTextBySpec(section.heading, headingCipher.cipherType, headingCipher.cipherParam)
                         : section.heading
 
                     const paragraphs = section.paragraphs.map((segments, j) => {
+                        const pCipher = displayEncrypted
+                            ? pickBlockCipher(encryptedConfig, blockIdx++, slug)
+                            : null
                         const segsToRender = displayEncrypted
-                            ? encryptSegments(segments, encryptedConfig.cipherType, encryptedConfig.cipherParam)
+                            ? encryptSegments(segments, pCipher.cipherType, pCipher.cipherParam)
                             : segments
                         return (
                             <p key={j} className={displayEncrypted ? 'encrypted-body-text' : undefined}>
@@ -203,7 +213,7 @@ export default function ArticlePage() {
                         <button
                             type="button"
                             className="quiet-link-btn"
-                            onClick={() => setShowCipherRaw((v) => !v)}
+                            onClick={withFriction('article-raw-toggle', () => setShowCipherRaw((v) => !v), { maxClicks: 10 })}
                         >
                             {showCipherRaw ? '[ читати ]' : '[ оригінал ]'}
                         </button>
@@ -228,9 +238,9 @@ export default function ArticlePage() {
                         <ul className="wiki-see-also">
                             {related.map((item) => (
                                 <li key={item.slug}>
-                                    <Link to={`/article/${item.slug}`}>
-                                        {item.isAnomalyLink ? item.id : item.id}
-                                    </Link>
+                                    <ScrambleLink to={`/article/${item.slug}`}>
+                                        {item.id}
+                                    </ScrambleLink>
                                 </li>
                             ))}
                         </ul>

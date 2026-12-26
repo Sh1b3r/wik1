@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { searchArticles, findSecretSearchMatch, getCategoryMeta } from '../data/catalog.js'
 import { searchPlaceholders } from '../data/fun.js'
 import { pick } from '../utils/random.js'
+import { withFriction } from '../utils/friction.js'
 
 export default function SearchForm({ open, onNavigate }) {
     const [query, setQuery] = useState('')
@@ -94,7 +95,13 @@ export default function SearchForm({ open, onNavigate }) {
                     onFocus={() => setDropdownOpen(true)}
                 />
             </label>
-            <div className="icon" role="button" id="search-button" aria-label="Пошук" onClick={submit}>
+            <div
+                className="icon"
+                role="button"
+                id="search-button"
+                aria-label="Пошук"
+                onClick={withFriction('search-submit', submit, { maxClicks: 8 })}
+            >
                 <svg strokeWidth="2" stroke="currentColor" viewBox="0 0 24 24" fill="none"
                     xmlns="http://www.w3.org/2000/svg" className="swap-on">
                     <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" strokeLinejoin="round"

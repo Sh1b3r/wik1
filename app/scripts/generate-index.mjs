@@ -456,8 +456,53 @@ for (const e of CURATED_FLAGSHIPS) {
 }
 
 const BODY_CIPHERS = ['vigenere', 'caesar', 'atbash', 'base64', 'hex', 'binary', 'glagolitic', 'runes', 'leetspeak', 'upsidedown', 'zalgo']
+const EXTRA_CIPHERS = ['vigenere', 'caesar', 'atbash', 'base64', 'hex', 'binary', 'morse', 'rot13', 'glagolitic', 'runes', 'leetspeak', 'upsidedown', 'zalgo']
 const CAESAR_SHIFTS = [3, 5, 7, 9, 11, 13, 17]
 const CLUE_CIPHERS = ['base64', 'hex', 'binary', 'morse', 'rot13', 'atbash']
+
+function hashSlug(str) {
+    let h = 2166136261 >>> 0
+    const s = String(str || '')
+    for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i)
+        h = Math.imul(h, 16777619) >>> 0
+    }
+    return h >>> 0
+}
+
+function buildOrganicCiphers(entry) {
+    const r = hashSlug(`${entry.slug}:cnt`) % 100
+    let targetCount = 1
+    if (r < 22) targetCount = 1
+    else if (r < 50) targetCount = 2
+    else if (r < 74) targetCount = 3
+    else if (r < 90) targetCount = 4
+    else if (r < 96) targetCount = 5
+    else targetCount = 6
+
+    const list = [{ cipherType: entry.cipherType, cipherParam: entry.cipherParam ?? null }]
+    const usedTypes = new Set([entry.cipherType])
+
+    let attempt = 0
+    while (list.length < targetCount && attempt < 40) {
+        const pickIdx = hashSlug(`${entry.slug}:c:${list.length}:${attempt}`) % EXTRA_CIPHERS.length
+        const candidateType = EXTRA_CIPHERS[pickIdx]
+        attempt++
+        if (usedTypes.has(candidateType)) continue
+        usedTypes.add(candidateType)
+
+        let cipherParam = null
+        if (candidateType === 'caesar') {
+            cipherParam = CAESAR_SHIFTS[hashSlug(`${entry.slug}:shift:${list.length}`) % CAESAR_SHIFTS.length]
+        } else if (candidateType === 'vigenere') {
+            cipherParam = LEXICON[hashSlug(`${entry.slug}:key:${list.length}`) % LEXICON.length]
+        }
+
+        list.push({ cipherType: candidateType, cipherParam })
+    }
+
+    return list
+}
 
 // Queue starts with all readable roots and all flagship entries so every node hangs off a reachable parent
 const parentQueue = [...ROOT_UNWRAPPED_SLUGS, ...CURATED_FLAGSHIPS.map((e) => e.slug)]
@@ -522,6 +567,18 @@ for (let i = 0; i < remainingArticles.length; i++) {
         clueCipher,
         cluePlaintext,
     })
+}
+
+// 4b. Assign organic variable number of active ciphers per encrypted article (1..6)
+const cipherCountDist = new Map()
+for (const entry of encryptedEntries) {
+    entry.ciphers = buildOrganicCiphers(entry)
+    const cLen = entry.ciphers.length
+    cipherCountDist.set(cLen, (cipherCountDist.get(cLen) || 0) + 1)
+}
+if (cipherCountDist.size < 4) {
+    console.error(`[ERROR] Expected >= 4 distinct cipher counts per article, got ${cipherCountDist.size}`)
+    process.exit(1)
 }
 
 // 5. Strict validation + BFS reachability check (must hit 100% of encryptedEntries!)
@@ -631,6 +688,10 @@ export const HIDDEN_INDEX = ${JSON.stringify(hiddenArticles.map(toIndexEntry), n
 `
 
 fs.writeFileSync(outIndexFile, indexFileContent, 'utf8')
+const distSummary = Array.from(cipherCountDist.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([k, v]) => `${k}:${v}`)
+    .join(', ')
 console.log(
-    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
+    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). Cipher layers distribution (${distSummary}). 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
 )

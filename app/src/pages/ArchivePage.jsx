@@ -11,9 +11,11 @@ import {
     getEncryptedConfig,
     isArticleUnlocked,
     getClearArchiveMode,
+    encryptSnippetOrganic,
 } from '../data/argNetwork.js'
-import { encryptTextBySpec } from '../utils/ciphers.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
+import { withFriction } from '../utils/friction.js'
+import ScrambleLink from '../components/ScrambleLink.jsx'
 import {
     archiveHeadingVariants,
     randomFakeCount,
@@ -100,7 +102,7 @@ export default function ArchivePage() {
                         <button
                             type="button"
                             className="archive-hidden-badge"
-                            onClick={() => setShowDiscovered((v) => !v)}
+                            onClick={withFriction('archive-hidden-badge', () => setShowDiscovered((v) => !v), { maxClicks: 14 })}
                             title="Невраховані сторінки"
                         >
                             № -0.00: {discoveredEntries.length} / {fakeStats.hiddenDenominator}
@@ -143,7 +145,7 @@ export default function ArchivePage() {
                             role="tab"
                             aria-selected={activeCat === 'all'}
                             className={activeCat === 'all' ? 'archive-cat-pill active' : 'archive-cat-pill'}
-                            onClick={() => selectCategory('all')}
+                            onClick={withFriction('archive-cat-all', () => selectCategory('all'), { group: 'archive-cats', groupLimit: 3 })}
                         >
                             Усі ({fakeStats.allPill})
                         </button>
@@ -154,7 +156,7 @@ export default function ArchivePage() {
                                 role="tab"
                                 aria-selected={activeCat === cat.id}
                                 className={activeCat === cat.id ? 'archive-cat-pill active' : 'archive-cat-pill'}
-                                onClick={() => selectCategory(cat.id)}
+                                onClick={withFriction(`archive-cat-${cat.id}`, () => selectCategory(cat.id), { group: 'archive-cats', groupLimit: 3 })}
                             >
                                 {cat.name} ({fakeStats.catCounts[idx]})
                             </button>
@@ -174,7 +176,7 @@ export default function ArchivePage() {
                             const locked = Boolean(enc) && !isArticleUnlocked(item.slug) && !clearMode
                             const rawSnippet = segmentsToSnippet(item.cardDescription, 145)
                             const shownSnippet = locked
-                                ? encryptTextBySpec(rawSnippet, enc.cipherType, enc.cipherParam)
+                                ? encryptSnippetOrganic(rawSnippet, enc, item.slug)
                                 : rawSnippet
 
                             return (
@@ -182,9 +184,9 @@ export default function ArchivePage() {
                                     <div className="archive-entry-meta">
                                         <span className="archive-entry-cat">{cat?.name || ''}</span>
                                     </div>
-                                    <Link to={`/article/${item.slug}`} className="archive-entry-title">
+                                    <ScrambleLink to={`/article/${item.slug}`} className="archive-entry-title">
                                         {item.id}
-                                    </Link>
+                                    </ScrambleLink>
                                     {item.cardName && item.cardName !== item.id && (
                                         <div className="archive-entry-raw">{item.cardName}</div>
                                     )}
