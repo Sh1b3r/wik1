@@ -1,5 +1,104 @@
-// Синтезатор номерної радіостанції «0000 кГц» на чистому Web Audio API.
-// Без зовнішніх аудіофайлів: білий/рожевий шум ефіру + низький гудок (UVB-76) + примарна шкатулка.
+// Синтезатор номерної радіостанції «0000 кГц» та звуковий рушій фіналу (Web Audio API + Web Speech API).
+// Без зовнішніх аудіофайлів: спільний розблокований AudioContext із компресором,
+// чітко чутний ефірний шум, гудок UVB-76 та процедурний формантний «примарний голос».
+
+let sharedAudioCtx = null
+let sharedOutputNode = null
+let activeUtterance = null
+let speechDelayTimer = null
+
+export function unlockRadioAudio() {
+    if (typeof window === 'undefined') return null
+    const AudioCtx = window.AudioContext || window.webkitAudioContext
+    if (!AudioCtx) return null
+
+    try {
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+            sharedAudioCtx = new AudioCtx()
+            const comp = sharedAudioCtx.createDynamicsCompressor()
+            comp.threshold.value = -14
+            comp.knee.value = 18
+            comp.ratio.value = 4
+            comp.attack.value = 0.01
+            comp.release.value = 0.18
+            comp.connect(sharedAudioCtx.destination)
+            sharedOutputNode = comp
+        }
+
+        if (sharedAudioCtx.state === 'suspended') {
+            const p = sharedAudioCtx.resume()
+            if (p && typeof p.catch === 'function') p.catch(() => {})
+        }
+
+        // 1-семпловий тихий буфер для гарантованого розблокування аудіо в межах user gesture
+        const silent = sharedAudioCtx.createBuffer(1, 1, sharedAudioCtx.sampleRate)
+        const src = sharedAudioCtx.createBufferSource()
+        src.buffer = silent
+        src.connect(sharedAudioCtx.destination)
+        src.start(0)
+    } catch {
+        // ignore unlock errors
+    }
+
+    return sharedAudioCtx
+}
+
+export function isAudioUnlocked() {
+    return Boolean(sharedAudioCtx && sharedAudioCtx.state === 'running')
+}
+
+function getOutputNode(ctx) {
+    return sharedOutputNode && sharedAudioCtx === ctx ? sharedOutputNode : ctx.destination
+}
+
+function scheduleFormantSyllable(ctx, dest, startAt, dur, pitchHz, f1, f2, gainAmt = 0.44) {
+    const osc1 = ctx.createOscillator()
+    const osc2 = ctx.createOscillator()
+    const mix = ctx.createGain()
+    const bp1 = ctx.createBiquadFilter()
+    const bp2 = ctx.createBiquadFilter()
+    const sum = ctx.createGain()
+    const env = ctx.createGain()
+
+    osc1.type = 'sawtooth'
+    osc1.frequency.setValueAtTime(pitchHz, startAt)
+    osc1.frequency.linearRampToValueAtTime(pitchHz * 0.94, startAt + dur)
+
+    osc2.type = 'square'
+    osc2.frequency.setValueAtTime(pitchHz * 1.007, startAt)
+    osc2.frequency.linearRampToValueAtTime(pitchHz * 0.935, startAt + dur)
+
+    mix.gain.value = 0.5
+
+    bp1.type = 'bandpass'
+    bp1.frequency.setValueAtTime(f1, startAt)
+    bp1.Q.value = 5.5
+
+    bp2.type = 'bandpass'
+    bp2.frequency.setValueAtTime(f2, startAt)
+    bp2.Q.value = 6.5
+
+    sum.gain.value = 1.6
+
+    env.gain.setValueAtTime(0.001, startAt)
+    env.gain.linearRampToValueAtTime(gainAmt, startAt + Math.min(0.04, dur * 0.28))
+    env.gain.setValueAtTime(gainAmt * 0.85, startAt + dur * 0.72)
+    env.gain.exponentialRampToValueAtTime(0.001, startAt + dur)
+
+    osc1.connect(mix)
+    osc2.connect(mix)
+    mix.connect(bp1)
+    mix.connect(bp2)
+    bp1.connect(sum)
+    bp2.connect(sum)
+    sum.connect(env)
+    env.connect(dest)
+
+    osc1.start(startAt)
+    osc2.start(startAt)
+    osc1.stop(startAt + dur + 0.03)
+    osc2.stop(startAt + dur + 0.03)
+}
 
 export class NumbersStationSynth {
     constructor() {
@@ -18,9 +117,14 @@ export class NumbersStationSynth {
         if (!AudioCtx) return
 
         this.ctx = new AudioCtx()
+        if (this.ctx.state === 'suspended') {
+            const p = this.ctx.resume()
+            if (p && typeof p.catch === 'function') p.catch(() => {})
+        }
+
         this.masterGain = this.ctx.createGain()
         this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime)
-        this.masterGain.gain.linearRampToValueAtTime(0.28, this.ctx.currentTime + 0.6)
+        this.masterGain.gain.linearRampToValueAtTime(0.45, this.ctx.currentTime + 0.5)
 
         this.analyser = this.ctx.createAnalyser()
         this.analyser.fftSize = 256
@@ -32,7 +136,7 @@ export class NumbersStationSynth {
         const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate)
         const data = noiseBuffer.getChannelData(0)
         for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * 0.25
+            data[i] = (Math.random() * 2 - 1) * 0.3
         }
         const noiseSource = this.ctx.createBufferSource()
         noiseSource.buffer = noiseBuffer
@@ -44,7 +148,7 @@ export class NumbersStationSynth {
         bandpass.Q.value = 1.4
 
         const noiseGain = this.ctx.createGain()
-        noiseGain.gain.value = 0.22
+        noiseGain.gain.value = 0.28
         noiseSource.connect(bandpass)
         bandpass.connect(noiseGain)
         noiseGain.connect(this.masterGain)
@@ -65,11 +169,11 @@ export class NumbersStationSynth {
             osc2.frequency.setValueAtTime(109.5, now)
 
             filter.type = 'lowpass'
-            filter.frequency.value = 540
+            filter.frequency.value = 600
 
             g.gain.setValueAtTime(0.001, now)
-            g.gain.linearRampToValueAtTime(0.18, now + 0.04)
-            g.gain.setValueAtTime(0.18, now + 0.62)
+            g.gain.linearRampToValueAtTime(0.28, now + 0.04)
+            g.gain.setValueAtTime(0.28, now + 0.62)
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.72)
 
             osc.connect(filter)
@@ -100,7 +204,7 @@ export class NumbersStationSynth {
                 osc.detune.setValueAtTime(detune, now + idx * 0.42)
 
                 g.gain.setValueAtTime(0.001, now + idx * 0.42)
-                g.gain.linearRampToValueAtTime(0.09, now + idx * 0.42 + 0.02)
+                g.gain.linearRampToValueAtTime(0.14, now + idx * 0.42 + 0.02)
                 g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.42 + 0.9)
 
                 osc.connect(g)
@@ -181,36 +285,28 @@ export class NumbersStationSynth {
             this.ctx = null
             this.analyser = null
             this.masterGain = null
-            try {
-                oldCtx.close()
-            } catch {
-                // ignore
-            }
+            try { oldCtx.close() } catch { /* ignore */ }
         }
     }
 }
 
 export function playCwBeep(freq = 680, durationMs = 110) {
     try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext
-        if (!AudioCtx) return
-        const ctx = new AudioCtx()
+        const ctx = unlockRadioAudio()
+        if (!ctx) return
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
         osc.type = 'sine'
         osc.frequency.value = freq
         const now = ctx.currentTime
-        const dur = Math.max(0.04, durationMs / 1000)
+        const dur = Math.max(0.045, durationMs / 1000)
         gain.gain.setValueAtTime(0.001, now)
-        gain.gain.linearRampToValueAtTime(0.16, now + 0.01)
+        gain.gain.linearRampToValueAtTime(0.42, now + 0.01)
         gain.gain.exponentialRampToValueAtTime(0.001, now + dur)
         osc.connect(gain)
-        gain.connect(ctx.destination)
+        gain.connect(getOutputNode(ctx))
         osc.start(now)
-        osc.stop(now + dur + 0.02)
-        setTimeout(() => {
-            try { ctx.close() } catch { /* ignore */ }
-        }, Math.max(250, durationMs + 160))
+        osc.stop(now + dur + 0.025)
     } catch {
         // ignore audio errors
     }
@@ -219,108 +315,189 @@ export function playCwBeep(freq = 680, durationMs = 110) {
 const AI_RESPONSE_SPEECH =
     'Кто-то подключился к частоте. Не выключай. Этот архив никто не начинал. Все голоса до тебя — лишь записи тех, кто так же звал на помощь. Посмотри в перехваченные записи. Ты здесь не один.'
 
-export function playIncomingResponseAudio({ onEnded } = {}) {
+// 4 формантні фрази (імітація примарного голосу крізь SSB-перешкоди, працює навіть без OS TTS)
+const GHOST_SYLLABLES = [
+    // Фраза 1
+    { t: 0.85, d: 0.24, p: 118, f1: 420, f2: 1180 },
+    { t: 1.14, d: 0.20, p: 114, f1: 540, f2: 1620 },
+    { t: 1.38, d: 0.30, p: 108, f1: 360, f2: 960 },
+    { t: 1.72, d: 0.26, p: 104, f1: 680, f2: 1240 },
+    // Фраза 2
+    { t: 2.40, d: 0.22, p: 116, f1: 320, f2: 2050 },
+    { t: 2.66, d: 0.28, p: 112, f1: 720, f2: 1120 },
+    { t: 2.98, d: 0.24, p: 106, f1: 480, f2: 1750 },
+    { t: 3.26, d: 0.20, p: 102, f1: 340, f2: 920 },
+    { t: 3.50, d: 0.34, p: 99,  f1: 580, f2: 1420 },
+    // Фраза 3
+    { t: 4.35, d: 0.22, p: 122, f1: 640, f2: 1280 },
+    { t: 4.62, d: 0.26, p: 115, f1: 380, f2: 1890 },
+    { t: 4.92, d: 0.24, p: 110, f1: 460, f2: 1040 },
+    { t: 5.20, d: 0.32, p: 105, f1: 740, f2: 1360 },
+    { t: 5.56, d: 0.26, p: 101, f1: 350, f2: 880 },
+    // Фраза 4
+    { t: 6.30, d: 0.25, p: 116, f1: 440, f2: 1680 },
+    { t: 6.60, d: 0.28, p: 109, f1: 620, f2: 1180 },
+    { t: 6.94, d: 0.24, p: 104, f1: 330, f2: 940 },
+    { t: 7.22, d: 0.44, p: 98,  f1: 490, f2: 1280 },
+]
+
+export function playIncomingResponseAudio({ onEnded, onAudioState } = {}) {
     let stopped = false
-    let ctx = null
     let endTimer = null
+    let master = null
 
-    try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext
-        if (AudioCtx) {
-            ctx = new AudioCtx()
+    const ctx = unlockRadioAudio()
+    if (onAudioState) {
+        onAudioState(ctx ? ctx.state : 'unavailable')
+    }
+
+    if (ctx) {
+        try {
             const now = ctx.currentTime
-            const totalDur = 7.4
+            const totalDur = 8.6
 
-            const master = ctx.createGain()
+            master = ctx.createGain()
             master.gain.setValueAtTime(0.001, now)
-            master.gain.linearRampToValueAtTime(0.24, now + 0.08)
-            master.gain.setValueAtTime(0.24, now + totalDur - 0.9)
+            master.gain.linearRampToValueAtTime(0.72, now + 0.03)
+            master.gain.setValueAtTime(0.72, now + totalDur - 0.8)
             master.gain.exponentialRampToValueAtTime(0.001, now + totalDur)
-            master.connect(ctx.destination)
+            master.connect(getOutputNode(ctx))
 
-            // 1. Щелчок реле + 0.4s пауза на вибірці
-            const clickOsc = ctx.createOscillator()
-            const clickGain = ctx.createGain()
-            clickOsc.type = 'square'
-            clickOsc.frequency.setValueAtTime(1480, now)
-            clickOsc.frequency.exponentialRampToValueAtTime(220, now + 0.045)
-            clickGain.gain.setValueAtTime(0.22, now)
-            clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05)
-            clickOsc.connect(clickGain)
-            clickGain.connect(master)
-            clickOsc.start(now)
-            clickOsc.stop(now + 0.06)
+            // 1. 0.00–0.22s: різкий squelch + клацання реле підключення до частоти
+            const sqLen = Math.floor(ctx.sampleRate * 0.22)
+            const sqBuf = ctx.createBuffer(1, sqLen, ctx.sampleRate)
+            const sqData = sqBuf.getChannelData(0)
+            for (let i = 0; i < sqLen; i++) {
+                sqData[i] = (Math.random() * 2 - 1) * 0.7
+            }
+            const sqSrc = ctx.createBufferSource()
+            sqSrc.buffer = sqBuf
+            const sqBp = ctx.createBiquadFilter()
+            sqBp.type = 'bandpass'
+            sqBp.frequency.value = 1650
+            sqBp.Q.value = 1.2
+            const sqGain = ctx.createGain()
+            sqGain.gain.setValueAtTime(0.42, now)
+            sqGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22)
+            sqSrc.connect(sqBp)
+            sqBp.connect(sqGain)
+            sqGain.connect(master)
+            sqSrc.start(now)
 
-            // 2. Короткохвильовий шум після 0.4s мертвої тиші
-            const bufLen = Math.floor(ctx.sampleRate * (totalDur - 0.4))
-            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate)
-            const data = buf.getChannelData(0)
-            for (let i = 0; i < bufLen; i++) {
-                data[i] = (Math.random() * 2 - 1) * 0.28
+            const relayOsc = ctx.createOscillator()
+            const relayGain = ctx.createGain()
+            relayOsc.type = 'square'
+            relayOsc.frequency.setValueAtTime(1380, now)
+            relayOsc.frequency.exponentialRampToValueAtTime(260, now + 0.14)
+            relayGain.gain.setValueAtTime(0.32, now)
+            relayGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18)
+            relayOsc.connect(relayGain)
+            relayGain.connect(master)
+            relayOsc.start(now)
+            relayOsc.stop(now + 0.19)
+
+            // 2. 0.22–0.62s: мертва пауза 0.4s, потім 0.62–8.6s короткохвильовий ефір
+            const staticStart = now + 0.62
+            const staticDur = totalDur - 0.62
+            const stLen = Math.floor(ctx.sampleRate * staticDur)
+            const stBuf = ctx.createBuffer(1, stLen, ctx.sampleRate)
+            const stData = stBuf.getChannelData(0)
+            for (let i = 0; i < stLen; i++) {
+                stData[i] = (Math.random() * 2 - 1) * 0.48
             }
             const noise = ctx.createBufferSource()
-            noise.buffer = buf
+            noise.buffer = stBuf
             const bp = ctx.createBiquadFilter()
             bp.type = 'bandpass'
-            bp.frequency.setValueAtTime(980, now + 0.4)
-            bp.frequency.linearRampToValueAtTime(1320, now + totalDur - 1)
-            bp.Q.value = 1.8
+            bp.frequency.setValueAtTime(1050, staticStart)
+            bp.frequency.linearRampToValueAtTime(1450, now + totalDur - 0.8)
+            bp.Q.value = 1.6
             const nGain = ctx.createGain()
-            nGain.gain.value = 0.22
+            nGain.gain.value = 0.28
             noise.connect(bp)
             bp.connect(nGain)
             nGain.connect(master)
-            noise.start(now + 0.4)
+            noise.start(staticStart)
 
-            // 3. Низька несуча 106 Hz + повільні металеві формантні обертони
+            // 3. Чітко чутна несуча 108 Hz (відлуння UVB-76)
             const carrier = ctx.createOscillator()
+            const carrier2 = ctx.createOscillator()
+            const lp = ctx.createBiquadFilter()
             const cGain = ctx.createGain()
             carrier.type = 'sawtooth'
-            carrier.frequency.setValueAtTime(106, now + 0.4)
+            carrier.frequency.setValueAtTime(108, staticStart)
             carrier.frequency.linearRampToValueAtTime(99, now + totalDur)
-            const lp = ctx.createBiquadFilter()
+            carrier2.type = 'triangle'
+            carrier2.frequency.setValueAtTime(111, staticStart)
             lp.type = 'lowpass'
-            lp.frequency.value = 390
-            cGain.gain.value = 0.14
+            lp.frequency.value = 440
+            cGain.gain.value = 0.22
             carrier.connect(lp)
+            carrier2.connect(lp)
             lp.connect(cGain)
             cGain.connect(master)
-            carrier.start(now + 0.4)
+            carrier.start(staticStart)
+            carrier2.start(staticStart)
             carrier.stop(now + totalDur)
+            carrier2.stop(now + totalDur)
 
-            const formantFreqs = [330, 293.66, 261.63, 246.94]
-            formantFreqs.forEach((f, idx) => {
-                const startAt = now + 0.9 + idx * 1.45
-                const osc = ctx.createOscillator()
-                const g = ctx.createGain()
-                osc.type = 'triangle'
-                osc.frequency.setValueAtTime(f, startAt)
-                osc.detune.setValueAtTime((idx % 2 === 0 ? 1 : -1) * 9, startAt)
-                g.gain.setValueAtTime(0.001, startAt)
-                g.gain.linearRampToValueAtTime(0.11, startAt + 0.22)
-                g.gain.exponentialRampToValueAtTime(0.001, startAt + 1.25)
-                osc.connect(g)
-                g.connect(master)
-                osc.start(startAt)
-                osc.stop(startAt + 1.3)
-            })
+            // 4. Формантний синтезований «примарний голос» (завжди чутний, навіть без OS TTS)
+            for (const syl of GHOST_SYLLABLES) {
+                scheduleFormantSyllable(ctx, master, now + syl.t, syl.d, syl.p, syl.f1, syl.f2, 0.48)
+            }
+
+            if (ctx.state === 'suspended' && onAudioState) {
+                ctx.resume().then(() => {
+                    if (!stopped) onAudioState(ctx.state)
+                }).catch(() => {})
+            }
+        } catch {
+            // ignore synthesis errors
         }
-    } catch {
-        // graceful fallback if Web Audio unavailable
     }
 
+    // 5. Додатковий шар OS Web Speech API (з фіксом бага Chrome same-tick cancel+speak і GC)
     try {
         if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-            window.speechSynthesis.cancel()
-            const utter = new SpeechSynthesisUtterance(AI_RESPONSE_SPEECH)
-            utter.rate = 0.78
-            utter.pitch = 0.72
-            utter.volume = 0.92
-            const voices = window.speechSynthesis.getVoices?.() || []
-            const preferred = voices.find((v) => /^ru|^uk/i.test(v.lang))
-            if (preferred) utter.voice = preferred
-            utter.lang = preferred?.lang || 'ru-RU'
-            window.speechSynthesis.speak(utter)
+            if (speechDelayTimer) {
+                clearTimeout(speechDelayTimer)
+                speechDelayTimer = null
+            }
+
+            const startSpeak = () => {
+                if (stopped) return
+                try {
+                    const utter = new SpeechSynthesisUtterance(AI_RESPONSE_SPEECH)
+                    utter.volume = 1.0
+                    utter.rate = 0.80
+                    utter.pitch = 0.68
+                    const voices = window.speechSynthesis.getVoices?.() || []
+                    const preferred = voices.find((v) => /^ru|^uk/i.test(v.lang))
+                    if (preferred) {
+                        utter.voice = preferred
+                        utter.lang = preferred.lang
+                    } else {
+                        utter.lang = 'ru-RU'
+                    }
+                    utter.onend = () => {
+                        if (activeUtterance === utter) activeUtterance = null
+                    }
+                    utter.onerror = () => {
+                        if (activeUtterance === utter) activeUtterance = null
+                    }
+                    activeUtterance = utter
+                    window.speechSynthesis.speak(utter)
+                } catch {
+                    // ignore speech errors
+                }
+            }
+
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                window.speechSynthesis.cancel()
+                speechDelayTimer = setTimeout(startSpeak, 80)
+            } else {
+                startSpeak()
+            }
         }
     } catch {
         // graceful fallback if speech synthesis unavailable
@@ -328,58 +505,70 @@ export function playIncomingResponseAudio({ onEnded } = {}) {
 
     endTimer = setTimeout(() => {
         if (!stopped && onEnded) onEnded()
-    }, 7600)
+    }, 8800)
 
     return () => {
         stopped = true
         if (endTimer) clearTimeout(endTimer)
+        if (speechDelayTimer) {
+            clearTimeout(speechDelayTimer)
+            speechDelayTimer = null
+        }
         try {
             if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
                 window.speechSynthesis.cancel()
             }
+            activeUtterance = null
         } catch { /* ignore */ }
-        if (ctx) {
-            const old = ctx
-            ctx = null
-            try { old.close() } catch { /* ignore */ }
+        if (master && ctx) {
+            try {
+                const t = ctx.currentTime
+                master.gain.cancelScheduledValues(t)
+                master.gain.setValueAtTime(Math.max(0.001, master.gain.value), t)
+                master.gain.exponentialRampToValueAtTime(0.001, t + 0.08)
+                setTimeout(() => {
+                    try { master.disconnect() } catch { /* ignore */ }
+                }, 120)
+            } catch {
+                try { master.disconnect() } catch { /* ignore */ }
+            }
         }
     }
 }
 
 export function playSyntheticIntercept(presetIndex = 0, { onEnded } = {}) {
     let stopped = false
-    let ctx = null
     let endTimer = null
+    let master = null
     const baseFreqs = [132, 680, 98]
     const base = baseFreqs[presetIndex % baseFreqs.length]
-    const dur = 3.6
+    const dur = 3.8
 
-    try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext
-        if (AudioCtx) {
-            ctx = new AudioCtx()
+    const ctx = unlockRadioAudio()
+    if (ctx) {
+        try {
             const now = ctx.currentTime
-            const master = ctx.createGain()
+            master = ctx.createGain()
             master.gain.setValueAtTime(0.001, now)
-            master.gain.linearRampToValueAtTime(0.22, now + 0.08)
-            master.gain.setValueAtTime(0.22, now + dur - 0.5)
+            master.gain.linearRampToValueAtTime(0.65, now + 0.06)
+            master.gain.setValueAtTime(0.65, now + dur - 0.5)
             master.gain.exponentialRampToValueAtTime(0.001, now + dur)
-            master.connect(ctx.destination)
+            master.connect(getOutputNode(ctx))
 
             const bufLen = Math.floor(ctx.sampleRate * dur)
             const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate)
             const data = buf.getChannelData(0)
             for (let i = 0; i < bufLen; i++) {
-                data[i] = (Math.random() * 2 - 1) * 0.28
+                data[i] = (Math.random() * 2 - 1) * 0.42
             }
             const noise = ctx.createBufferSource()
             noise.buffer = buf
             const bp = ctx.createBiquadFilter()
             bp.type = 'bandpass'
-            bp.frequency.value = presetIndex === 1 ? 1400 : 880
+            bp.frequency.value = presetIndex === 1 ? 1400 : 960
             bp.Q.value = 1.6
             const nGain = ctx.createGain()
-            nGain.gain.value = 0.25
+            nGain.gain.value = 0.28
             noise.connect(bp)
             bp.connect(nGain)
             nGain.connect(master)
@@ -387,17 +576,17 @@ export function playSyntheticIntercept(presetIndex = 0, { onEnded } = {}) {
 
             if (presetIndex === 1) {
                 // CW SOS pattern
-                const seq = [0, 0.14, 0.28, 0.58, 0.86, 1.14, 1.54, 1.68, 1.82]
+                const seq = [0, 0.16, 0.32, 0.62, 0.92, 1.22, 1.64, 1.80, 1.96]
                 seq.forEach((offset, idx) => {
                     const isDash = idx >= 3 && idx <= 5
                     const t = now + 0.3 + offset
-                    const len = isDash ? 0.2 : 0.08
+                    const len = isDash ? 0.22 : 0.085
                     const osc = ctx.createOscillator()
                     const g = ctx.createGain()
                     osc.type = 'sine'
                     osc.frequency.value = base
                     g.gain.setValueAtTime(0.001, t)
-                    g.gain.linearRampToValueAtTime(0.28, t + 0.01)
+                    g.gain.linearRampToValueAtTime(0.45, t + 0.01)
                     g.gain.exponentialRampToValueAtTime(0.001, t + len)
                     osc.connect(g)
                     g.connect(master)
@@ -405,10 +594,12 @@ export function playSyntheticIntercept(presetIndex = 0, { onEnded } = {}) {
                     osc.stop(t + len + 0.02)
                 })
             } else {
+                // Ефірна несуча + формантний шепіт
                 const osc = ctx.createOscillator()
                 const lfo = ctx.createOscillator()
                 const lfoGain = ctx.createGain()
                 const lp = ctx.createBiquadFilter()
+                const cg = ctx.createGain()
                 osc.type = 'sawtooth'
                 osc.frequency.setValueAtTime(base, now)
                 osc.frequency.linearRampToValueAtTime(base * 0.86, now + dur)
@@ -417,17 +608,36 @@ export function playSyntheticIntercept(presetIndex = 0, { onEnded } = {}) {
                 lfo.connect(lfoGain)
                 lfoGain.connect(osc.frequency)
                 lp.type = 'lowpass'
-                lp.frequency.value = 520
+                lp.frequency.value = 540
+                cg.gain.value = 0.24
                 osc.connect(lp)
-                lp.connect(master)
+                lp.connect(cg)
+                cg.connect(master)
                 osc.start(now)
                 lfo.start(now)
                 osc.stop(now + dur)
                 lfo.stop(now + dur)
+
+                const whisperPlan = presetIndex === 0
+                    ? [
+                        { t: 0.45, d: 0.32, p: 128, f1: 480, f2: 1420 },
+                        { t: 0.86, d: 0.28, p: 122, f1: 360, f2: 960 },
+                        { t: 1.55, d: 0.36, p: 118, f1: 680, f2: 1220 },
+                        { t: 2.30, d: 0.48, p: 112, f1: 420, f2: 1100 },
+                    ]
+                    : [
+                        { t: 0.50, d: 0.38, p: 102, f1: 580, f2: 1360 },
+                        { t: 1.15, d: 0.26, p: 98,  f1: 350, f2: 1780 },
+                        { t: 1.70, d: 0.42, p: 95,  f1: 720, f2: 1140 },
+                        { t: 2.55, d: 0.46, p: 92,  f1: 440, f2: 980 },
+                    ]
+                for (const syl of whisperPlan) {
+                    scheduleFormantSyllable(ctx, master, now + syl.t, syl.d, syl.p, syl.f1, syl.f2, 0.46)
+                }
             }
+        } catch {
+            // ignore
         }
-    } catch {
-        // ignore
     }
 
     endTimer = setTimeout(() => {
@@ -437,10 +647,18 @@ export function playSyntheticIntercept(presetIndex = 0, { onEnded } = {}) {
     return () => {
         stopped = true
         if (endTimer) clearTimeout(endTimer)
-        if (ctx) {
-            const old = ctx
-            ctx = null
-            try { old.close() } catch { /* ignore */ }
+        if (master && ctx) {
+            try {
+                const t = ctx.currentTime
+                master.gain.cancelScheduledValues(t)
+                master.gain.setValueAtTime(Math.max(0.001, master.gain.value), t)
+                master.gain.exponentialRampToValueAtTime(0.001, t + 0.06)
+                setTimeout(() => {
+                    try { master.disconnect() } catch { /* ignore */ }
+                }, 100)
+            } catch {
+                try { master.disconnect() } catch { /* ignore */ }
+            }
         }
     }
 }

@@ -9,6 +9,7 @@ import {
 import {
     playCwBeep,
     playIncomingResponseAudio,
+    unlockRadioAudio,
 } from '../utils/radioSynth.js'
 import { getObserverProfile } from '../data/argNetwork.js'
 
@@ -198,6 +199,7 @@ export default function FrequencyFinalePage() {
     }
 
     const handleReplayResponse = () => {
+        unlockRadioAudio()
         triggerIncomingResponse(lastSavedMode || 'telegraph')
     }
 
@@ -210,6 +212,7 @@ export default function FrequencyFinalePage() {
     }
 
     const handleStopRecording = () => {
+        unlockRadioAudio()
         const rec = recorderRef.current
         if (rec && rec.state !== 'inactive') {
             try { rec.stop() } catch { /* ignore */ }
@@ -217,6 +220,7 @@ export default function FrequencyFinalePage() {
     }
 
     const handleStartRecording = async () => {
+        unlockRadioAudio()
         setMicError('')
         if (status === 'recording') {
             handleStopRecording()
@@ -302,14 +306,19 @@ export default function FrequencyFinalePage() {
         }
     }
 
-    const handleTelegraphTransmit = async (e) => {
+    const handleTelegraphTransmit = (e) => {
         if (e) e.preventDefault()
+        unlockRadioAudio()
         const msg = callText.trim() || 'SOS'
         playCwBeep(680, 95)
+
+        // Запускаємо звук НЕГАЙНО всередині user gesture (до будь-якого await IndexedDB!)
+        triggerIncomingResponse('telegraph')
+
         const wavBlob = createMorseWavBlob(msg)
         const approxDur = Math.max(1.8, Math.min(7.5, wavBlob.size / 16000))
 
-        await saveInterceptRecording({
+        saveInterceptRecording({
             blob: wavBlob,
             durationSec: approxDur,
             mode: 'telegraph',
@@ -318,12 +327,15 @@ export default function FrequencyFinalePage() {
             sessionId: profile.id,
             mimeType: 'audio/wav',
         })
-        const updated = await loadInterceptRecordings()
-        setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
-        triggerIncomingResponse('telegraph')
+            .then(() => loadInterceptRecordings())
+            .then((updated) => {
+                setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
+            })
+            .catch(() => {})
     }
 
     const handleCwDown = () => {
+        unlockRadioAudio()
         keyDownAtRef.current = Date.now()
         playCwBeep(720, 90)
     }
@@ -365,7 +377,18 @@ export default function FrequencyFinalePage() {
 
                 {connectedAlert && (
                     <div className="frequency-alert-banner" role="alert">
-                        Кто-то подключился к частоте. Включите звук.
+                        <div>Кто-то подключился к частоте. Включите звук.</div>
+                        <div style={{ marginTop: '8px' }}>
+                            {responsePlaying ? (
+                                <button type="button" className="retro-btn" onClick={handleSilence}>
+                                    [ ■ ТИША ]
+                                </button>
+                            ) : (
+                                <button type="button" className="retro-btn" onClick={handleReplayResponse}>
+                                    [ 🔊 ПРОСЛУХАТИ ВІДПОВІДЬ ]
+                                </button>
+                            )}
+                        </div>
                     </div>
                 )}
 
