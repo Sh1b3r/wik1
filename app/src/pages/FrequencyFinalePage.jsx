@@ -378,14 +378,13 @@ export default function FrequencyFinalePage() {
                 {connectedAlert && (
                     <div className="frequency-alert-banner" role="alert">
                         <div>Кто-то подключился к частоте. Включите звук.</div>
-                        <div style={{ marginTop: '8px' }}>
-                            {responsePlaying ? (
+                        <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                            <button type="button" className="retro-btn" onClick={handleReplayResponse}>
+                                [ 🔊 Включить звук ]
+                            </button>
+                            {responsePlaying && (
                                 <button type="button" className="retro-btn" onClick={handleSilence}>
-                                    [ ■ ТИША ]
-                                </button>
-                            ) : (
-                                <button type="button" className="retro-btn" onClick={handleReplayResponse}>
-                                    [ 🔊 ПРОСЛУХАТИ ВІДПОВІДЬ ]
+                                    [ ■ Выключить звук ]
                                 </button>
                             )}
                         </div>
@@ -405,12 +404,12 @@ export default function FrequencyFinalePage() {
                         </button>
                         {responsePlaying && (
                             <button type="button" className="retro-btn" onClick={handleSilence}>
-                                [ ■ ТИША ]
+                                [ ■ Выключить звук ]
                             </button>
                         )}
                         {connectedAlert && !responsePlaying && (
                             <button type="button" className="retro-btn" onClick={handleReplayResponse}>
-                                [ 🔊 ПОВТОРИТИ ВІДПОВІДЬ ]
+                                [ 🔊 Включить звук ]
                             </button>
                         )}
                     </div>

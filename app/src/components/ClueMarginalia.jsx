@@ -123,16 +123,17 @@ function ClueChipItem({ clue }) {
                     type="button"
                     className="clue-chip"
                     onClick={() => setInputOpen((v) => !v)}
-                    title="•••"
+                    title="Натисніть, щоб ввести розшифрований текст"
                 >
                     <span className="clue-chip-text">{displayText || activeFrag.encoded}</span>
                     <span className="chip-pips" aria-hidden="true">{pips}</span>
                 </button>
-                <span className="clue-self-sig" title="∅">{selfSig}</span>
+                <span className="clue-self-sig" title="Підпис шифру (закодований ним самим)">{selfSig}</span>
                 <Link
                     to={`/terminal?input=${encodeURIComponent(activeFrag.encoded)}`}
                     className="chip-send-link"
-                    aria-label="→"
+                    title="Відкрити у Дешифраторі"
+                    aria-label="Відкрити у Дешифраторі"
                 >
                     [⧉]
                 </Link>
@@ -142,7 +143,7 @@ function ClueChipItem({ clue }) {
                     <input
                         type="text"
                         className="retro-input clue-inline-input"
-                        placeholder="…"
+                        placeholder="Введіть розшифрований текст…"
                         value={guess}
                         onChange={(e) => {
                             setGuess(e.target.value)
@@ -150,8 +151,12 @@ function ClueChipItem({ clue }) {
                         }}
                         autoComplete="off"
                     />
-                    <button type="submit" className="retro-btn">[ ↵ ]</button>
-                    {mismatch && <span className="decryptor-error-quiet">≠</span>}
+                    <button type="submit" className="retro-btn">[ Перевірити ↵ ]</button>
+                    {mismatch && (
+                        <span className="decryptor-error-quiet">
+                            Не збігається — спробуйте Дешифратор [⧉]
+                        </span>
+                    )}
                 </form>
             )}
         </div>

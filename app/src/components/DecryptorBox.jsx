@@ -34,14 +34,18 @@ export default function DecryptorBox({ config, onUnlocked }) {
     return (
         <div className="decryptor-inline-bar">
             <form className="decryptor-inline-form" onSubmit={handleSubmit}>
-                <Link to="/terminal" className="decryptor-sig-emblem" aria-label="→">
+                <Link
+                    to="/terminal"
+                    className="decryptor-sig-emblem"
+                    title="Підпис шифру — відкрити Дешифратор"
+                >
                     {selfEncodedSig}
                 </Link>
                 <input
                     id={`rev-key-${config.slug}`}
                     type="text"
                     className="retro-input decryptor-input"
-                    placeholder="…"
+                    placeholder="Введіть знайдене слово…"
                     value={keyInput}
                     onChange={(e) => {
                         setKeyInput(e.target.value)
@@ -49,8 +53,9 @@ export default function DecryptorBox({ config, onUnlocked }) {
                     }}
                     autoComplete="off"
                 />
-                <button type="submit" className="retro-btn">[ ↵ ]</button>
-                {mismatch && <span className="decryptor-error-quiet">≠</span>}
+                <button type="submit" className="retro-btn">[ Відкрити ↵ ]</button>
+                <Link to="/terminal" className="decryptor-help-link">[ Дешифратор ]</Link>
+                {mismatch && <span className="decryptor-error-quiet">Не підійшло</span>}
             </form>
             {rewardMsg && <div className="decryptor-reward-quiet">{rewardMsg}</div>}
         </div>

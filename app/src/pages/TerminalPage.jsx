@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
     AFFINE_VALID_A,
     MACHINE_CIPHERS,
+    autoScanCipherCandidates,
     decryptTextBySpec,
     encryptTextBySpec,
     getMachineCipherMeta,
@@ -49,19 +50,22 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
     const [inputText, setInputText] = useState(initialInput)
     const [stages, setStages] = useState(() => [makeStage('base64', 'decode')])
     const [copied, setCopied] = useState(false)
+    const [showGuide, setShowGuide] = useState(true)
+    const [scanResults, setScanResults] = useState(null)
 
     const [overrideInput, setOverrideInput] = useState('')
     const [overrideErr, setOverrideErr] = useState(false)
     const [, forceRefresh] = useState(0)
 
     useEffect(() => {
-        document.title = activeTab === 'sec00' ? '/sec-00/' : '// 1998'
+        document.title = activeTab === 'sec00' ? '/sec-00/' : '// Дешифратор 1998'
     }, [activeTab])
 
     useEffect(() => {
         const qInput = searchParams.get('input')
         if (qInput !== null) {
             setInputText(qInput)
+            setScanResults(null)
             setActiveTab('workbench')
         }
     }, [searchParams])
@@ -130,6 +134,20 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
         setStages((prev) => (prev.length <= 1 ? prev : prev.slice(0, -1)))
     }
 
+    const handleAutoScan = () => {
+        const candidates = autoScanCipherCandidates(inputText, 4)
+        setScanResults(candidates)
+    }
+
+    const applyCandidate = (cand) => {
+        setStages([{
+            id: `scan-${Date.now()}`,
+            cipherType: cand.cipherType,
+            dir: 'decode',
+            param: cand.param ?? '',
+        }])
+    }
+
     const handleSendToSearch = () => {
         const q = outputText.trim()
         if (!q) return
@@ -171,7 +189,37 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
     return (
         <main className="mw-content-container">
             <div className="content terminal-page cipher-machine-shell">
-                <h1 className="cipher-machine-title">// 1998</h1>
+                <div className="frequency-header-row">
+                    <h1 className="cipher-machine-title">// Дешифратор 1998</h1>
+                    <button
+                        type="button"
+                        className="retro-btn"
+                        onClick={() => setShowGuide((v) => !v)}
+                    >
+                        {showGuide ? '[ − Сховати інструкцію ]' : '[ ? Як розшифровувати ]'}
+                    </button>
+                </div>
+
+                {showGuide && (
+                    <div className="machine-guide-box">
+                        <ol className="machine-guide-list">
+                            <li>
+                                Відкрийте будь-яку читабельну статтю (з головної або «Усі статті») — внизу абзаців є{' '}
+                                <em>виділені курсивом слова</em> та моноширинні чипи (кнопка <code>[⧉]</code> одразу переносить шифр сюди).
+                            </li>
+                            <li>
+                                Вставте шифротекст у поле <strong>Вхід</strong>, підберіть шифр і параметри (<code>−</code>/<code>+</code>) або натисніть{' '}
+                                <strong>[ ⚡ Автопідбір ]</strong>, поки шкала <strong>Сигнал</strong> не заповниться (<code>▮▮▮▮▮</code>).
+                            </li>
+                            <li>
+                                Введіть знайдене слово у поле внизу зашифрованої статті, щоб відкрити її (спільні слова відкривають одразу кілька статей по всьому архіву).
+                            </li>
+                            <li>
+                                Розшифрувавши заголовок сайту на заблокованій сторінці, натисніть <strong>[ ⌕ Шукати у Вікі ]</strong> — так відкриваються приховані записи (<code>№ -0.00</code> .. <code>№ 4625.RX</code>) і частота <code>0000.00 kHz</code>.
+                            </li>
+                        </ol>
+                    </div>
+                )}
 
                 <div className="terminal-tabs">
                     <button
@@ -179,21 +227,21 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                         className={activeTab === 'workbench' ? 'retro-btn active' : 'retro-btn'}
                         onClick={withFriction('terminal-tab-workbench', () => setActiveTab('workbench'), { group: 'terminal-tabs', groupLimit: 1 })}
                     >
-                        [ I ]
+                        [ I · Дешифратор ]
                     </button>
                     <button
                         type="button"
                         className={activeTab === 'map' ? 'retro-btn active' : 'retro-btn'}
                         onClick={withFriction('terminal-tab-map', () => setActiveTab('map'), { group: 'terminal-tabs', groupLimit: 1 })}
                     >
-                        [ II · {collectedKeys.length}/{SECTOR_KEYS.length} ]
+                        [ II · Сектори ({collectedKeys.length}/{SECTOR_KEYS.length}) ]
                     </button>
                     <button
                         type="button"
                         className={activeTab === 'sec00' ? 'retro-btn active' : 'retro-btn'}
                         onClick={withFriction('terminal-tab-sec00', () => setActiveTab('sec00'), { group: 'terminal-tabs', groupLimit: 1 })}
                     >
-                        [ III · 00 {finaleOpen ? '★' : ''} ]
+                        [ III · /sec-00/ {finaleOpen ? '★' : ''} ]
                     </button>
                 </div>
 
@@ -201,13 +249,17 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                     <fieldset className="sec00-fieldset cipher-machine-rack">
                         <legend className="sec00-legend">0x00 · I/O</legend>
 
+                        <label className="terminal-field-label" htmlFor="terminal-input">Вхід:</label>
                         <textarea
                             id="terminal-input"
                             className="retro-input terminal-textarea"
                             rows={3}
                             value={inputText}
-                            onChange={(e) => setInputText(e.target.value)}
-                            placeholder=">"
+                            onChange={(e) => {
+                                setInputText(e.target.value)
+                                if (scanResults) setScanResults(null)
+                            }}
+                            placeholder="Вставте шифротекст сюди..."
                         />
 
                         <div className="cipher-stage-list">
@@ -221,9 +273,9 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                             type="button"
                                             className="retro-btn cipher-dir-btn"
                                             onClick={() => updateStage(idx, { dir: st.dir === 'decode' ? 'encode' : 'decode' })}
-                                            aria-label="↕"
+                                            aria-label="Напрямок"
                                         >
-                                            {st.dir === 'decode' ? '↓' : '↑'}
+                                            {st.dir === 'decode' ? '↓ Декод' : '↑ Код'}
                                         </button>
                                         <select
                                             className="retro-input cipher-stage-select"
@@ -308,7 +360,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                                 className="retro-input cipher-param-input"
                                                 value={st.param}
                                                 onChange={(e) => updateStage(idx, { param: e.target.value })}
-                                                placeholder="∅"
+                                                placeholder="слово..."
                                                 autoComplete="off"
                                             />
                                         )}
@@ -321,10 +373,18 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                             <button
                                 type="button"
                                 className="retro-btn"
+                                onClick={handleAutoScan}
+                                disabled={!inputText.trim()}
+                            >
+                                [ ⚡ Автопідбір ]
+                            </button>
+                            <button
+                                type="button"
+                                className="retro-btn"
                                 onClick={withFriction('terminal-add-stage', addStage, { group: 'terminal-actions', groupLimit: 1, maxClicks: 4 })}
                                 disabled={stages.length >= 3}
                             >
-                                [ + ]
+                                [ + Крок ]
                             </button>
                             <button
                                 type="button"
@@ -332,31 +392,62 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                 onClick={removeStage}
                                 disabled={stages.length <= 1}
                             >
-                                [ − ]
+                                [ − Крок ]
                             </button>
                             <button
                                 type="button"
                                 className="retro-btn"
-                                onClick={withFriction('terminal-clear', () => setInputText(''), { group: 'terminal-actions', groupLimit: 1, maxClicks: 10 })}
+                                onClick={withFriction('terminal-clear', () => { setInputText(''); setScanResults(null) }, { group: 'terminal-actions', groupLimit: 1, maxClicks: 10 })}
                             >
-                                [ ∅ ]
+                                [ Очистити ]
                             </button>
-                            <div className={`resonance-meter resonance-lv-${resonance}`} aria-label={`${resonance}/5`}>
+                            <div className={`resonance-meter resonance-lv-${resonance}`} aria-label={`Сигнал ${resonance}/5`}>
+                                <span className="res-label">Сигнал:</span>{' '}
                                 {[1, 2, 3, 4, 5].map((n) => (
                                     <span key={n} className={n <= resonance ? 'res-bar on' : 'res-bar'}>
                                         {n <= resonance ? '▮' : '▯'}
                                     </span>
                                 ))}
+                                {resonance >= 4 && <span className="res-match"> ЗБІГ</span>}
                             </div>
                         </div>
 
+                        {scanResults !== null && (
+                            <div className="autoscan-panel">
+                                <div className="autoscan-title">Найбільш читабельні варіанти:</div>
+                                {scanResults.length === 0 ? (
+                                    <div className="autoscan-empty">
+                                        Автоматичних збігів не знайдено — можливо, потрібен текстовий ключ або 2-й крок.
+                                    </div>
+                                ) : (
+                                    scanResults.map((cand, i) => (
+                                        <div key={`${cand.cipherType}-${cand.param}-${i}`} className="autoscan-row">
+                                            <span className="clue-self-sig">{cand.selfLabel}</span>
+                                            <span className="autoscan-score">
+                                                {'▮'.repeat(cand.score)}{'▯'.repeat(5 - cand.score)}
+                                            </span>
+                                            <span className="autoscan-preview">{cand.decoded.slice(0, 80)}</span>
+                                            <button
+                                                type="button"
+                                                className="retro-btn"
+                                                onClick={() => applyCandidate(cand)}
+                                            >
+                                                [ Застосувати ]
+                                            </button>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        )}
+
+                        <label className="terminal-field-label" htmlFor="terminal-output">Результат:</label>
                         <textarea
                             id="terminal-output"
                             className="retro-input terminal-textarea terminal-output"
                             rows={3}
                             readOnly
                             value={outputText}
-                            placeholder="…"
+                            placeholder="Тут з'явиться розшифрований текст..."
                         />
 
                         <div className="terminal-btn-row cipher-output-actions">
@@ -365,18 +456,16 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                 className="retro-btn"
                                 onClick={handleSendToSearch}
                                 disabled={!outputText.trim()}
-                                aria-label="⌕"
                             >
-                                [ ⌕ ]
+                                [ ⌕ Шукати у Вікі ]
                             </button>
                             <button
                                 type="button"
                                 className="retro-btn"
                                 onClick={handleCopyOutput}
                                 disabled={!outputText}
-                                aria-label="⎘"
                             >
-                                {copied ? '[ ✓ ]' : '[ ⎘ ]'}
+                                {copied ? '[ ✓ Скопійовано ]' : '[ ⎘ Копіювати ]'}
                             </button>
                         </div>
                     </fieldset>
@@ -412,22 +501,22 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                         <fieldset className="sec00-fieldset">
                             <legend className="sec00-legend">/sec-00/</legend>
                             <p className="cipher-machine-count">
-                                <b>{collectedKeys.length} / {SECTOR_KEYS.length}</b>
+                                Зібрано секторів: <b>{collectedKeys.length} / {SECTOR_KEYS.length}</b>
                             </p>
                             <form className="decryptor-inline-form" onSubmit={handleOverride}>
                                 <input
                                     id="omega-input"
                                     type="text"
                                     className="retro-input decryptor-input"
-                                    placeholder="…"
+                                    placeholder="Код доступу..."
                                     value={overrideInput}
                                     onChange={(e) => {
                                         setOverrideInput(e.target.value)
                                         if (overrideErr) setOverrideErr(false)
                                     }}
                                 />
-                                <button type="submit" className="retro-btn">[ ↵ ]</button>
-                                {overrideErr && <span className="decryptor-error-quiet">≠</span>}
+                                <button type="submit" className="retro-btn">[ Відкрити ↵ ]</button>
+                                {overrideErr && <span className="decryptor-error-quiet">Не підійшло</span>}
                             </form>
                         </fieldset>
                     )

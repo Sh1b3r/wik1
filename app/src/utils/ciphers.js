@@ -1456,3 +1456,54 @@ export function segmentsToRawText(segments) {
 export function encryptSegments(segments, cipherType, cipherParam = null) {
     return [encryptTextBySpec(segmentsToRawText(segments), cipherType, cipherParam)]
 }
+
+export function autoScanCipherCandidates(ciphertext, limit = 4) {
+    const raw = String(ciphertext || '').trim()
+    if (!raw) return []
+
+    const normInput = raw.toLowerCase().replace(/\s+/g, ' ')
+    const seen = new Set()
+    const results = []
+
+    const tryCandidate = (cipherType, param) => {
+        let decoded = ''
+        try {
+            decoded = String(decryptTextBySpec(raw, cipherType, param) || '').trim()
+        } catch {
+            return
+        }
+        if (!decoded || decoded.length < 2) return
+        const normOut = decoded.toLowerCase().replace(/\s+/g, ' ')
+        if (normOut === normInput || seen.has(normOut)) return
+
+        const score = scoreReadability(decoded)
+        if (score <= 0) return
+
+        seen.add(normOut)
+        results.push({
+            cipherType,
+            param: param ?? null,
+            selfLabel: getSelfEncodedCipherName(cipherType, param),
+            decoded,
+            score,
+        })
+    }
+
+    for (const c of MACHINE_CIPHERS) {
+        if (c.paramKind === 'none') {
+            tryCandidate(c.id, null)
+        }
+    }
+    for (let shift = 1; shift <= 32; shift++) {
+        tryCandidate('caesar', shift)
+    }
+    for (let rails = 2; rails <= 6; rails++) {
+        tryCandidate('railfence', rails)
+    }
+    for (let cols = 2; cols <= 6; cols++) {
+        tryCandidate('scytale', cols)
+    }
+
+    results.sort((a, b) => b.score - a.score || b.decoded.length - a.decoded.length)
+    return results.slice(0, limit)
+}
