@@ -1490,16 +1490,18 @@ export function encryptSegments(segments, cipherType, cipherParam = null) {
 
 export function autoScanCipherCandidates(ciphertext, limit = 5, { bonusScorer = null } = {}) {
     const raw = String(ciphertext || '').trim()
+    const rawExact = String(ciphertext || '').replace(/[\r\n]+/g, '')
     if (!raw) return []
 
     const normInput = raw.toLowerCase().replace(/\s+/g, ' ')
     const seen = new Set()
     const results = []
 
-    const tryCandidate = (cipherType, param) => {
+    const tryCandidate = (cipherType, param, srcOverride = null) => {
+        const src = srcOverride !== null ? srcOverride : raw
         let decoded = ''
         try {
-            decoded = String(decryptTextBySpec(raw, cipherType, param) || '').trim()
+            decoded = String(decryptTextBySpec(src, cipherType, param) || '').trim()
         } catch {
             return
         }
@@ -1512,7 +1514,8 @@ export function autoScanCipherCandidates(ciphertext, limit = 5, { bonusScorer = 
         if (score <= 0 && bonus <= 0) return
 
         const prefBonus = PREFERRED_AUTO_CIPHERS.has(cipherType) ? 3 : 0
-        const rankScore = score * 10 + bonus + prefBonus
+        const exactEncBonus = bonus >= 20 && (cipherType === 'base64' || cipherType === 'base32' || cipherType === 'hex' || cipherType === 'binary' || cipherType === 'morse') ? 22 : 0
+        const rankScore = score * 10 + bonus + prefBonus + exactEncBonus
         const meta = getMachineCipherMeta(cipherType)
 
         seen.add(normOut)
@@ -1536,10 +1539,12 @@ export function autoScanCipherCandidates(ciphertext, limit = 5, { bonusScorer = 
         tryCandidate('caesar', shift)
     }
     for (let rails = 2; rails <= 7; rails++) {
-        tryCandidate('railfence', rails)
+        tryCandidate('railfence', rails, rawExact)
+        if (rawExact !== raw) tryCandidate('railfence', rails, raw)
     }
     for (let cols = 2; cols <= 7; cols++) {
-        tryCandidate('scytale', cols)
+        tryCandidate('scytale', cols, rawExact)
+        if (rawExact !== raw) tryCandidate('scytale', cols, raw)
     }
     if (/^(?:(?:0x)?[0-9a-f]{2}\s+)+(?:0x)?[0-9a-f]{2}$/i.test(raw)) {
         for (const key of ['98', '77', '42', '13', '00', '46', '25', '86', '99']) {

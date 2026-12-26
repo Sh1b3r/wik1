@@ -4,25 +4,49 @@ import {
     PREEXISTING_INTERCEPTS,
     clearInterceptRecordings,
     deleteInterceptRecording,
+    getPreferredAudioLang,
     loadInterceptRecordings,
+    setPreferredAudioLang,
 } from '../utils/voiceArchive.js'
+import {
+    fetchSharedIntercepts,
+    isSharedInterceptsEnabled,
+} from '../utils/sharedIntercepts.js'
+import { getObserverProfile } from '../data/argNetwork.js'
 import { playSyntheticIntercept } from '../utils/radioSynth.js'
-import { getDetectedLocaleCode } from '../utils/localeDrift.js'
 
 export default function InterceptedRecordingsPanel() {
-    const [audioLang, setAudioLang] = useState(() => (getDetectedLocaleCode() === 'en' ? 'en' : 'ru'))
+    const profile = getObserverProfile()
+    const [audioLang, setAudioLang] = useState(() => getPreferredAudioLang())
     const [recordings, setRecordings] = useState([])
+    const [sharedItems, setSharedItems] = useState([])
     const [audioUrls, setAudioUrls] = useState({})
     const [playingId, setPlayingId] = useState(null)
     const stopRef = useRef(null)
 
-    const refreshList = async () => {
-        const list = await loadInterceptRecordings()
-        setRecordings(list)
+    const changeLang = (nextLang) => {
+        setAudioLang(nextLang)
+        setPreferredAudioLang(nextLang)
+    }
+
+    const refreshAll = async () => {
+        const [localList, remoteList] = await Promise.all([
+            loadInterceptRecordings(),
+            isSharedInterceptsEnabled() ? fetchSharedIntercepts(15) : Promise.resolve([]),
+        ])
+        setRecordings(localList)
+        // Дедуплікуємо спільні записи, якщо це той самий голос цієї сесії
+        const localFingerprints = new Set(
+            localList.map((r) => `${r.sessionId}|${r.mode}|${Math.round((r.durationSec || 0) * 2)}`)
+        )
+        const dedupedShared = remoteList.filter(
+            (r) => !localFingerprints.has(`${r.sessionId}|${r.mode}|${Math.round((r.durationSec || 0) * 2)}`)
+        )
+        setSharedItems(dedupedShared)
     }
 
     useEffect(() => {
-        refreshList()
+        refreshAll()
     }, [])
 
     useEffect(() => {
@@ -91,22 +115,34 @@ export default function InterceptedRecordingsPanel() {
         setRecordings([])
     }
 
+    const totalDynamic = recordings.length + sharedItems.length
+
     return (
         <section className="intercepts-panel" aria-label="Перехоплені записи">
             <div className="intercepts-header-row">
-                <span className="intercepts-kicker">0000.00 kHz // ЗАГАЛЬНОЕФІРНИЙ РЕЄСТР</span>
+                <span className="intercepts-kicker">
+                    0000.00 kHz // ЗАГАЛЬНОЕФІРНИЙ РЕЄСТР
+                    {isSharedInterceptsEnabled() ? ' · СПІЛЬНИЙ ЕФІР' : ''}
+                </span>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     <button
                         type="button"
+                        className={audioLang === 'uk' ? 'retro-btn active' : 'retro-btn'}
+                        onClick={() => changeLang('uk')}
+                    >
+                        [ UA ]
+                    </button>
+                    <button
+                        type="button"
                         className={audioLang === 'ru' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={() => setAudioLang('ru')}
+                        onClick={() => changeLang('ru')}
                     >
                         [ RU ]
                     </button>
                     <button
                         type="button"
                         className={audioLang === 'en' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={() => setAudioLang('en')}
+                        onClick={() => changeLang('en')}
                     >
                         [ EN ]
                     </button>
@@ -119,7 +155,7 @@ export default function InterceptedRecordingsPanel() {
             {recordings.length > 0 && (
                 <div className="intercepts-list">
                     {recordings.map((rec, idx) => {
-                        const num = String(PREEXISTING_INTERCEPTS.length + recordings.length - idx).padStart(2, '0')
+                        const num = String(PREEXISTING_INTERCEPTS.length + totalDynamic - idx).padStart(2, '0')
                         const url = audioUrls[rec.id]
                         return (
                             <article key={rec.id} className="intercept-card user-capture">
@@ -158,11 +194,50 @@ export default function InterceptedRecordingsPanel() {
                 </div>
             )}
 
+            {sharedItems.length > 0 && (
+                <div className="intercepts-list">
+                    {sharedItems.map((rec, idx) => {
+                        const num = String(PREEXISTING_INTERCEPTS.length + sharedItems.length - idx).padStart(2, '0')
+                        const isForeign = rec.sessionId && rec.sessionId !== profile.id
+                        return (
+                            <article key={rec.id} className="intercept-card">
+                                <div className="intercept-meta-row">
+                                    <strong>ПЕРЕХОПЛЕННЯ #{num}</strong>
+                                    <span>{rec.frequency}</span>
+                                    <span>{rec.mode === 'voice' ? 'LIVE VOICE' : 'CW'}</span>
+                                    <span>{rec.durationSec.toFixed(1)}s</span>
+                                    <span className="intercept-stamp">
+                                        {isForeign ? 'ЧУЖИЙ ЕФІР // ' : ''}
+                                        {rec.sessionId}
+                                    </span>
+                                </div>
+                                {rec.callText && (
+                                    <p className="intercept-transcript">«{rec.callText}»</p>
+                                )}
+                                <audio controls preload="metadata" src={rec.audioUrl} className="intercept-audio" />
+                            </article>
+                        )
+                    })}
+                </div>
+            )}
+
             <div className="intercepts-list">
                 {PREEXISTING_INTERCEPTS.map((item) => {
-                    const dur = audioLang === 'en' ? item.durationSecEn : item.durationSecRu
-                    const transcript = audioLang === 'en' ? item.transcriptEn : item.transcriptRu
-                    const path = audioLang === 'en' ? item.audioPathEn : item.audioPathRu
+                    const dur = audioLang === 'en'
+                        ? item.durationSecEn
+                        : audioLang === 'uk'
+                            ? item.durationSecUk
+                            : item.durationSecRu
+                    const transcript = audioLang === 'en'
+                        ? item.transcriptEn
+                        : audioLang === 'uk'
+                            ? item.transcriptUk
+                            : item.transcriptRu
+                    const path = audioLang === 'en'
+                        ? item.audioPathEn
+                        : audioLang === 'uk'
+                            ? item.audioPathUk
+                            : item.audioPathRu
                     return (
                         <article key={item.id} className="intercept-card">
                             <div className="intercept-meta-row">
@@ -173,23 +248,13 @@ export default function InterceptedRecordingsPanel() {
                                 <span className="intercept-stamp">{item.stamp}</span>
                             </div>
                             <p className="intercept-transcript">{transcript}</p>
-                            {path ? (
-                                <audio
-                                    key={`${item.id}-${audioLang}`}
-                                    controls
-                                    preload="metadata"
-                                    src={`${import.meta.env.BASE_URL}${path}`}
-                                    className="intercept-audio"
-                                />
-                            ) : (
-                                <button
-                                    type="button"
-                                    className="retro-btn"
-                                    onClick={() => toggleSynthetic(item.id, item.presetIndex)}
-                                >
-                                    {playingId === item.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ ]'}
-                                </button>
-                            )}
+                            <audio
+                                key={`${item.id}-${audioLang}`}
+                                controls
+                                preload="metadata"
+                                src={`${import.meta.env.BASE_URL}${path}`}
+                                className="intercept-audio"
+                            />
                         </article>
                     )
                 })}

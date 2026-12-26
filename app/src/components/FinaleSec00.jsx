@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { NumbersStationSynth } from '../utils/radioSynth.js'
 import {
     getClearArchiveMode,
@@ -7,6 +7,7 @@ import {
     getCollectedSectorKeys,
     getObserverProfile,
     getUnlockedArticles,
+    resetAllArgProgress,
     ENCRYPTED_ARTICLES,
     SECTOR_KEYS,
 } from '../data/argNetwork.js'
@@ -23,9 +24,11 @@ const TRANSMISSION_LINES = [
 ]
 
 export default function FinaleSec00() {
+    const navigate = useNavigate()
     const [playing, setPlaying] = useState(false)
     const [lineIndex, setLineIndex] = useState(0)
     const [clearMode, setClearMode] = useState(() => getClearArchiveMode())
+    const [confirmReset, setConfirmReset] = useState(false)
     const canvasRef = useRef(null)
     const synthRef = useRef(null)
 
@@ -245,15 +248,48 @@ export default function FinaleSec00() {
                     Відкриває всі {ENCRYPTED_ARTICLES.length} зашифрованих сторінок у чистому вигляді
                     (їх завжди можна знову зашифрувати).
                 </p>
-                <button
-                    type="button"
-                    className="retro-btn"
-                    onClick={handleToggleClearMode}
-                >
-                    {clearMode
-                        ? '[ ✓ РЕЖИМ ЧИСТОГО ЧИТАННЯ УВІМКНЕНО — ВИМКНУТИ ]'
-                        : '[ УВІМКНУТИ РЕЖИМ ЧИСТОГО ЧИТАННЯ ]'}
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                    <button
+                        type="button"
+                        className="retro-btn"
+                        onClick={handleToggleClearMode}
+                    >
+                        {clearMode
+                            ? '[ ✓ РЕЖИМ ЧИСТОГО ЧИТАННЯ УВІМКНЕНО — ВИМКНУТИ ]'
+                            : '[ УВІМКНУТИ РЕЖИМ ЧИСТОГО ЧИТАННЯ ]'}
+                    </button>
+                    {!confirmReset ? (
+                        <button
+                            type="button"
+                            className="retro-btn"
+                            onClick={() => setConfirmReset(true)}
+                        >
+                            [ ↺ СКИНУТИ ПРОГРЕС ARG ]
+                        </button>
+                    ) : (
+                        <>
+                            <button
+                                type="button"
+                                className="retro-btn"
+                                style={{ color: '#ba0000', fontWeight: 'bold' }}
+                                onClick={() => {
+                                    resetAllArgProgress()
+                                    navigate('/')
+                                    window.location.reload()
+                                }}
+                            >
+                                [ ⚠ ПІДТВЕРДИТИ СКИДАННЯ ]
+                            </button>
+                            <button
+                                type="button"
+                                className="retro-btn"
+                                onClick={() => setConfirmReset(false)}
+                            >
+                                [ Скасувати ]
+                            </button>
+                        </>
+                    )}
+                </div>
             </fieldset>
         </div>
     )

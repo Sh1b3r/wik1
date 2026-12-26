@@ -4,9 +4,13 @@ import {
     PREEXISTING_INTERCEPTS,
     createIncomingResponseWavBlob,
     createMorseWavBlob,
+    getPreferredAudioLang,
     loadInterceptRecordings,
     saveInterceptRecording,
+    setPreferredAudioLang,
 } from '../utils/voiceArchive.js'
+import { applyLiveShortwaveFilter } from '../utils/radioFilter.js'
+import { uploadSharedIntercept } from '../utils/sharedIntercepts.js'
 import {
     playCwBeep,
     unlockRadioAudio,
@@ -18,12 +22,17 @@ import {
     isFinaleUnlocked,
     tryOmegaOverride,
 } from '../data/argNetwork.js'
-import { getDetectedLocaleCode } from '../utils/localeDrift.js'
 
 const FREQUENCY_LABEL = '0000.00 kHz'
 const MAX_RECORD_MS = 15000
 
 const RESPONSE_LINES_BY_LANG = {
+    uk: [
+        { delay: 300, text: '[00:01] Сигнал прийнято. Вхідне підключення на частоті 0000.00 kHz…' },
+        { delay: 2200, text: '[00:03] «Алло… ти мене чуєш? Якщо ти дійшов сюди — значить, архів знову когось дочекався.»' },
+        { delay: 6200, text: '[00:07] «Я не знаю, хто це створив. Тут немає жодного автора — тут лишаються тільки голоси тих, хто раніше виходив на цю хвилю.»' },
+        { delay: 11200, text: '[00:12] «Твій запис уже в "Перехоплених". Послухай інших… і зрозумієш, чому він відповідає чужими голосами.»' },
+    ],
     ru: [
         { delay: 300, text: '[00:01] Сигнал принят. Входящее подключение на частоте 0000.00 kHz…' },
         { delay: 2200, text: '[00:03] «Алло… ты меня слышишь? Если ты дошёл сюда — значит, архив снова кого-то дождался.»' },
@@ -65,9 +74,9 @@ export default function FrequencyFinalePage() {
     const [responsePlaying, setResponsePlaying] = useState(false)
     const [interceptCount, setInterceptCount] = useState(PREEXISTING_INTERCEPTS.length)
     const [lastSavedMode, setLastSavedMode] = useState(null)
-    const [audioLang, setAudioLang] = useState(() => (getDetectedLocaleCode() === 'en' ? 'en' : 'ru'))
+    const [audioLang, setAudioLang] = useState(() => getPreferredAudioLang())
     const [responseWavUrl, setResponseWavUrl] = useState(() => {
-        const initLang = getDetectedLocaleCode() === 'en' ? 'en' : 'ru'
+        const initLang = getPreferredAudioLang()
         return `${import.meta.env.BASE_URL}audio/response-0000-${initLang}.mp3`
     })
     const [lastSavedAudioUrl, setLastSavedAudioUrl] = useState('')
@@ -248,6 +257,7 @@ export default function FrequencyFinalePage() {
     const switchAudioLang = (nextLang) => {
         if (nextLang === audioLang) return
         setAudioLang(nextLang)
+        setPreferredAudioLang(nextLang)
         fallbackBlobUrlRef.current = ''
         const nextUrl = `${import.meta.env.BASE_URL}audio/response-0000-${nextLang}.mp3`
         setResponseWavUrl(nextUrl)
@@ -401,7 +411,7 @@ export default function FrequencyFinalePage() {
                 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition
                 if (SpeechRec) {
                     const sr = new SpeechRec()
-                    sr.lang = audioLang === 'en' ? 'en-US' : 'ru-RU'
+                    sr.lang = audioLang === 'en' ? 'en-US' : audioLang === 'ru' ? 'ru-RU' : 'uk-UA'
                     sr.interimResults = true
                     sr.continuous = true
                     sr.onresult = (ev) => {
@@ -446,15 +456,19 @@ export default function FrequencyFinalePage() {
                     return
                 }
 
-                const blob = new Blob(capturedChunks, { type: finalMime })
-                if (blob.size < 256) {
+                const rawBlob = new Blob(capturedChunks, { type: finalMime })
+                if (rawBlob.size < 256) {
                     setStatus('idle')
                     setMicError('Запис вийшов порожнім — утримуйте запис щонайменше 1 секунду і скажіть щось у мікрофон.')
                     return
                 }
 
+                // Проганяємо живий голос через короткохвильовий SSB-фільтр прямо в браузері
+                const filteredBlob = await applyLiveShortwaveFilter(rawBlob)
+                const savedMime = filteredBlob.type || finalMime
+
                 try {
-                    setLastSavedAudioUrl(URL.createObjectURL(blob))
+                    setLastSavedAudioUrl(URL.createObjectURL(filteredBlob))
                 } catch { /* ignore */ }
                 setLastSavedTranscript(spokenText)
 
@@ -462,19 +476,30 @@ export default function FrequencyFinalePage() {
                 triggerIncomingResponse('voice')
 
                 saveInterceptRecording({
-                    blob,
+                    blob: filteredBlob,
                     durationSec: durSec,
                     mode: 'voice',
                     callText: spokenText,
                     frequency: FREQUENCY_LABEL,
                     sessionId: profile.id,
-                    mimeType: finalMime,
+                    mimeType: savedMime,
                 })
                     .then(() => loadInterceptRecordings())
                     .then((updated) => {
                         setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
                     })
                     .catch(() => {})
+
+                // Фоново відправляємо у спільний ефір (Supabase), якщо налаштовано
+                uploadSharedIntercept({
+                    blob: filteredBlob,
+                    durationSec: durSec,
+                    mode: 'voice',
+                    callText: spokenText,
+                    frequency: FREQUENCY_LABEL,
+                    sessionId: profile.id,
+                    lang: audioLang,
+                }).catch(() => {})
             }
 
             recorderRef.current = recorder
@@ -622,6 +647,13 @@ export default function FrequencyFinalePage() {
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
                         <button
                             type="button"
+                            className={audioLang === 'uk' ? 'retro-btn active' : 'retro-btn'}
+                            onClick={() => switchAudioLang('uk')}
+                        >
+                            [ UA ]
+                        </button>
+                        <button
+                            type="button"
                             className={audioLang === 'ru' ? 'retro-btn active' : 'retro-btn'}
                             onClick={() => switchAudioLang('ru')}
                         >
@@ -648,7 +680,7 @@ export default function FrequencyFinalePage() {
                     aria-label="Осцилограф частоти 0000.00 kHz"
                 />
 
-                {/* Реальний HTML5 MP3-плеєр відповіді (RU / EN нейроголоси) */}
+                {/* Реальний HTML5 MP3-плеєр відповіді (UA / RU / EN нейроголоси) */}
                 <div
                     className="frequency-alert-banner"
                     role="alert"
@@ -657,17 +689,34 @@ export default function FrequencyFinalePage() {
                     <div>
                         {audioLang === 'en'
                             ? 'Someone connected to the frequency. Turn on sound.'
-                            : 'Кто-то подключился к частоте. Включите звук.'}
+                            : audioLang === 'uk'
+                                ? 'Хтось підключився до частоти. Увімкніть звук.'
+                                : 'Кто-то подключился к частоте. Включите звук.'}
                     </div>
                     <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
                         <button type="button" className="retro-btn" onClick={handleReplayResponse}>
-                            {audioLang === 'en' ? '[ 🔊 Turn on sound ]' : '[ 🔊 Включить звук ]'}
+                            {audioLang === 'en'
+                                ? '[ 🔊 Turn on sound ]'
+                                : audioLang === 'uk'
+                                    ? '[ 🔊 Увімкнути звук ]'
+                                    : '[ 🔊 Включить звук ]'}
                         </button>
                         {responsePlaying && (
                             <button type="button" className="retro-btn" onClick={handleSilence}>
-                                {audioLang === 'en' ? '[ ■ Mute ]' : '[ ■ Выключить звук ]'}
+                                {audioLang === 'en'
+                                    ? '[ ■ Mute ]'
+                                    : audioLang === 'uk'
+                                        ? '[ ■ Вимкнути звук ]'
+                                        : '[ ■ Выключить звук ]'}
                             </button>
                         )}
+                        <button
+                            type="button"
+                            className={audioLang === 'uk' ? 'retro-btn active' : 'retro-btn'}
+                            onClick={() => switchAudioLang('uk')}
+                        >
+                            [ UA ]
+                        </button>
                         <button
                             type="button"
                             className={audioLang === 'ru' ? 'retro-btn active' : 'retro-btn'}
@@ -776,7 +825,7 @@ export default function FrequencyFinalePage() {
                         <div className="intercept-meta-row">
                             <strong>
                                 {lastSavedMode === 'voice'
-                                    ? 'Твій живий голос збережено в «Перехоплених записах»'
+                                    ? 'Твій живий голос (крізь ефір 0000.00 kHz) збережено в «Перехоплених записах»'
                                     : 'Твоя телеграма збережена'}
                             </strong>
                             <span>{FREQUENCY_LABEL}</span>

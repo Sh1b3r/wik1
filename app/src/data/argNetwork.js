@@ -338,6 +338,25 @@ export function getEscalationNotice(act, profileId, keysCount, unlockedCount) {
     return `Усі 7 ключів зафіксовано (${profileId}). Вузол /sec-00/ і частота 0000.00 kHz відкриті.`
 }
 
+export function resetAllArgProgress() {
+    if (typeof window === 'undefined') return
+    const keys = [
+        UNLOCKED_STORAGE_KEY,
+        CLEAR_MODE_KEY,
+        FINALE_OVERRIDE_KEY,
+        'wiki_arg_clue_progress_v1',
+        'wiki_arg_inline_chips_v1',
+        'wiki_discovered_archives',
+    ]
+    for (const k of keys) {
+        try {
+            window.localStorage.removeItem(k)
+        } catch {
+            // ignore storage errors
+        }
+    }
+}
+
 export function getObserverProfile() {
     if (typeof window === 'undefined') {
         return { id: 'OBS-1998-0000', startedAt: '1998-11-22T00:00:00Z' }

@@ -5,7 +5,32 @@ const DB_NAME = 'wiki_intercepts_db'
 const DB_VERSION = 1
 const STORE_NAME = 'recordings'
 const META_KEY = 'wiki_intercepts_meta_v1'
+const AUDIO_LANG_KEY = 'wiki_arg_audio_lang_v1'
 const MAX_LOCAL_ITEMS = 20
+
+export function getPreferredAudioLang() {
+    if (typeof window === 'undefined') return 'uk'
+    try {
+        const saved = window.localStorage.getItem(AUDIO_LANG_KEY)
+        if (saved === 'uk' || saved === 'ru' || saved === 'en') return saved
+        const nav = (window.navigator?.language || 'uk').toLowerCase()
+        if (nav.startsWith('en')) return 'en'
+        if (nav.startsWith('ru')) return 'ru'
+        return 'uk'
+    } catch {
+        return 'uk'
+    }
+}
+
+export function setPreferredAudioLang(lang) {
+    if (typeof window === 'undefined') return
+    if (lang !== 'uk' && lang !== 'ru' && lang !== 'en') return
+    try {
+        window.localStorage.setItem(AUDIO_LANG_KEY, lang)
+    } catch {
+        // ignore storage failures
+    }
+}
 
 const MORSE_TABLE = {
     A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.',
@@ -25,11 +50,14 @@ export const PREEXISTING_INTERCEPTS = [
         stamp: '00:61 // 1998',
         frequency: '0000.00 kHz',
         mode: 'VOICE',
+        durationSecUk: 10.3,
         durationSecRu: 9.3,
         durationSecEn: 8.3,
         presetIndex: 0,
+        audioPathUk: 'audio/intercept-01-uk.mp3',
         audioPathRu: 'audio/intercept-01-ru.mp3',
         audioPathEn: 'audio/intercept-01-en.mp3',
+        transcriptUk: '«Хто-небудь на зв’язку? Алло! Я не знаю, хто відкрив цю сторінку. Тут лише перешкоди й…»',
         transcriptRu: '«Кто-нибудь на связи? Алло! Я не знаю, кто открыл эту страницу… здесь только помехи и…»',
         transcriptEn: '“Is anyone on this channel? Hello? I don’t know who opened this page… there’s only static and…”',
     },
@@ -39,11 +67,14 @@ export const PREEXISTING_INTERCEPTS = [
         stamp: '32.13.1999',
         frequency: '4625.00 kHz',
         mode: 'CW+VOICE',
+        durationSecUk: 11.2,
         durationSecRu: 8.8,
         durationSecEn: 10.7,
         presetIndex: 1,
+        audioPathUk: 'audio/intercept-02-uk.mp3',
         audioPathRu: 'audio/intercept-02-ru.mp3',
         audioPathEn: 'audio/intercept-02-en.mp3',
+        transcriptUk: '... --- ... / «Нуль. Нуль. Нуль. Автора немає. Продовжуйте читати.»',
         transcriptRu: '... --- ... / «Ноль. Ноль. Ноль. Автора нет. Продолжайте читать.»',
         transcriptEn: '... --- ... / “Zero. Zero. Zero. No creator found. Keep reading.”',
     },
@@ -53,11 +84,14 @@ export const PREEXISTING_INTERCEPTS = [
         stamp: '4625.000 // ∞',
         frequency: '0000.00 kHz',
         mode: 'VOICE',
-        durationSecRu: 8.2,
+        durationSecUk: 8.6,
+        durationSecRu: 8.4,
         durationSecEn: 8.1,
         presetIndex: 2,
+        audioPathUk: 'audio/intercept-03-uk.mp3',
         audioPathRu: 'audio/intercept-03-ru.mp3',
         audioPathEn: 'audio/intercept-03-en.mp3',
+        transcriptUk: '«Я думала, це звичайна вікіпедія. Але коли я натиснула передати, відповідь уже чекала всередині.»',
         transcriptRu: '«Я думала, это обычная википедия. Но когда я нажала «передать», ответ уже ждал внутри.»',
         transcriptEn: '“I thought it was just an ordinary wiki. When I pressed transmit, the reply was already waiting inside.”',
     },

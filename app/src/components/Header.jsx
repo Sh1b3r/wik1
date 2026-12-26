@@ -191,7 +191,7 @@ export default function Header() {
                 </Link>
                 <span className="retro-pipe">|</span>
                 <a
-                    href="#/"
+                    href="/"
                     id="random"
                     title="Випадкова стаття"
                     onClick={withFriction(

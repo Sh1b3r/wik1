@@ -157,7 +157,7 @@ export default function Footer() {
                         )
                     }
                     return (
-                        <ScrambleLink key={label} href="#/" mode="sustain" onClick={(e) => e.preventDefault()}>
+                        <ScrambleLink key={label} href="/" mode="sustain" onClick={(e) => e.preventDefault()}>
                             {label}
                         </ScrambleLink>
                     )
