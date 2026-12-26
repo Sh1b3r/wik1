@@ -1,0 +1,446 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import {
+    PREEXISTING_INTERCEPTS,
+    createMorseWavBlob,
+    loadInterceptRecordings,
+    saveInterceptRecording,
+} from '../utils/voiceArchive.js'
+import {
+    playCwBeep,
+    playIncomingResponseAudio,
+} from '../utils/radioSynth.js'
+import { getObserverProfile } from '../data/argNetwork.js'
+
+const FREQUENCY_LABEL = '0000.00 kHz'
+const MAX_RECORD_MS = 15000
+
+const RESPONSE_LINES = [
+    { delay: 400, text: '[00:00.4] … пауза на вибірці …' },
+    { delay: 1800, text: '[00:01.8] Частота 0000.00 kHz відкрита. Але тут нікого немає — окрім тебе.' },
+    { delay: 4100, text: '[00:04.1] Цей архів ніхто не починав. Кожен голос до тебе теж кликав на допомогу.' },
+    { delay: 6900, text: '[00:06.9] Твій запис уже збережено в перехоплених фрагментах. Ти на цій частоті не сам.' },
+]
+
+function pickBestAudioMime() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return ''
+    const candidates = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/ogg;codecs=opus',
+        'audio/mp4',
+    ]
+    for (const mime of candidates) {
+        try {
+            if (MediaRecorder.isTypeSupported(mime)) return mime
+        } catch { /* ignore */ }
+    }
+    return ''
+}
+
+export default function FrequencyFinalePage() {
+    const profile = getObserverProfile()
+    const [status, setStatus] = useState('idle') // idle | recording | connected
+    const [elapsedSec, setElapsedSec] = useState(0)
+    const [micError, setMicError] = useState('')
+    const [callText, setCallText] = useState('')
+    const [connectedAlert, setConnectedAlert] = useState(false)
+    const [logLines, setLogLines] = useState([])
+    const [responsePlaying, setResponsePlaying] = useState(false)
+    const [interceptCount, setInterceptCount] = useState(PREEXISTING_INTERCEPTS.length)
+    const [lastSavedMode, setLastSavedMode] = useState(null)
+
+    const canvasRef = useRef(null)
+    const rafRef = useRef(null)
+    const recorderRef = useRef(null)
+    const streamRef = useRef(null)
+    const chunksRef = useRef([])
+    const recordStartRef = useRef(0)
+    const tickTimerRef = useRef(null)
+    const autoStopTimerRef = useRef(null)
+    const micAudioCtxRef = useRef(null)
+    const analyserRef = useRef(null)
+    const responseStopRef = useRef(null)
+    const lineTimersRef = useRef([])
+    const keyDownAtRef = useRef(0)
+
+    useEffect(() => {
+        document.title = '0000.00 kHz — USB RX/TX'
+        loadInterceptRecordings().then((list) => {
+            setInterceptCount(PREEXISTING_INTERCEPTS.length + list.length)
+        })
+    }, [])
+
+    const stopLineTimers = () => {
+        lineTimersRef.current.forEach((t) => clearTimeout(t))
+        lineTimersRef.current = []
+    }
+
+    const stopMicResources = () => {
+        if (tickTimerRef.current) {
+            clearInterval(tickTimerRef.current)
+            tickTimerRef.current = null
+        }
+        if (autoStopTimerRef.current) {
+            clearTimeout(autoStopTimerRef.current)
+            autoStopTimerRef.current = null
+        }
+        if (streamRef.current) {
+            streamRef.current.getTracks().forEach((tr) => {
+                try { tr.stop() } catch { /* ignore */ }
+            })
+            streamRef.current = null
+        }
+        if (micAudioCtxRef.current) {
+            const old = micAudioCtxRef.current
+            micAudioCtxRef.current = null
+            analyserRef.current = null
+            try { old.close() } catch { /* ignore */ }
+        }
+    }
+
+    useEffect(() => {
+        const canvas = canvasRef.current
+        if (!canvas) return
+        const ctx2d = canvas.getContext('2d')
+        if (!ctx2d) return
+
+        let phase = 0
+        const dataBuf = new Uint8Array(128)
+
+        const draw = () => {
+            rafRef.current = requestAnimationFrame(draw)
+            const w = canvas.width
+            const h = canvas.height
+            ctx2d.fillStyle = '#060c07'
+            ctx2d.fillRect(0, 0, w, h)
+
+            ctx2d.strokeStyle = '#152e18'
+            ctx2d.lineWidth = 1
+            ctx2d.beginPath()
+            ctx2d.moveTo(0, h / 2)
+            ctx2d.lineTo(w, h / 2)
+            ctx2d.stroke()
+
+            if (analyserRef.current && status === 'recording') {
+                analyserRef.current.getByteTimeDomainData(dataBuf)
+                ctx2d.strokeStyle = '#ff6b57'
+                ctx2d.lineWidth = 2
+                ctx2d.beginPath()
+                const step = w / dataBuf.length
+                for (let i = 0; i < dataBuf.length; i++) {
+                    const y = (dataBuf[i] / 128) * (h / 2)
+                    if (i === 0) ctx2d.moveTo(0, y)
+                    else ctx2d.lineTo(i * step, y)
+                }
+                ctx2d.stroke()
+                return
+            }
+
+            phase += status === 'connected' ? 0.14 : 0.045
+            ctx2d.strokeStyle = status === 'connected' ? '#58ff82' : '#2f8a46'
+            ctx2d.lineWidth = status === 'connected' ? 2 : 1.5
+            ctx2d.beginPath()
+            for (let x = 0; x < w; x += 2) {
+                const amp = status === 'connected' ? 24 : 7
+                const noise = (Math.random() - 0.5) * (status === 'connected' ? 14 : 5)
+                const wave = Math.sin(x * 0.035 + phase) * amp * Math.sin(x * 0.008 + phase * 0.35)
+                const y = h / 2 + wave + noise
+                if (x === 0) ctx2d.moveTo(x, y)
+                else ctx2d.lineTo(x, y)
+            }
+            ctx2d.stroke()
+        }
+
+        draw()
+        return () => {
+            if (rafRef.current) cancelAnimationFrame(rafRef.current)
+        }
+    }, [status])
+
+    useEffect(() => {
+        return () => {
+            stopLineTimers()
+            stopMicResources()
+            if (responseStopRef.current) {
+                responseStopRef.current()
+                responseStopRef.current = null
+            }
+        }
+    }, [])
+
+    const triggerIncomingResponse = (modeLabel) => {
+        stopLineTimers()
+        if (responseStopRef.current) {
+            responseStopRef.current()
+            responseStopRef.current = null
+        }
+
+        setStatus('connected')
+        setConnectedAlert(true)
+        setLastSavedMode(modeLabel)
+        setLogLines([])
+        setResponsePlaying(true)
+
+        RESPONSE_LINES.forEach(({ delay, text }) => {
+            const t = setTimeout(() => {
+                setLogLines((prev) => [...prev, text])
+            }, delay)
+            lineTimersRef.current.push(t)
+        })
+
+        responseStopRef.current = playIncomingResponseAudio({
+            onEnded: () => {
+                setResponsePlaying(false)
+                responseStopRef.current = null
+            },
+        })
+    }
+
+    const handleReplayResponse = () => {
+        triggerIncomingResponse(lastSavedMode || 'telegraph')
+    }
+
+    const handleSilence = () => {
+        if (responseStopRef.current) {
+            responseStopRef.current()
+            responseStopRef.current = null
+        }
+        setResponsePlaying(false)
+    }
+
+    const handleStopRecording = () => {
+        const rec = recorderRef.current
+        if (rec && rec.state !== 'inactive') {
+            try { rec.stop() } catch { /* ignore */ }
+        }
+    }
+
+    const handleStartRecording = async () => {
+        setMicError('')
+        if (status === 'recording') {
+            handleStopRecording()
+            return
+        }
+
+        if (
+            typeof navigator === 'undefined' ||
+            !navigator.mediaDevices?.getUserMedia ||
+            typeof MediaRecorder === 'undefined'
+        ) {
+            setMicError('Мікрофон недоступний — активний телеграфний канал (CW / текст).')
+            return
+        }
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+            streamRef.current = stream
+            chunksRef.current = []
+
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext
+                if (AudioCtx) {
+                    const aCtx = new AudioCtx()
+                    const src = aCtx.createMediaStreamSource(stream)
+                    const analyser = aCtx.createAnalyser()
+                    analyser.fftSize = 256
+                    src.connect(analyser)
+                    micAudioCtxRef.current = aCtx
+                    analyserRef.current = analyser
+                }
+            } catch { /* ignore visualizer errors */ }
+
+            const mimeType = pickBestAudioMime()
+            const recorder = mimeType
+                ? new MediaRecorder(stream, { mimeType })
+                : new MediaRecorder(stream)
+
+            recorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) chunksRef.current.push(ev.data)
+            }
+
+            recorder.onstop = async () => {
+                const durSec = Math.max(0.5, (Date.now() - recordStartRef.current) / 1000)
+                const finalMime = recorder.mimeType || mimeType || 'audio/webm'
+                const blob = chunksRef.current.length > 0
+                    ? new Blob(chunksRef.current, { type: finalMime })
+                    : createMorseWavBlob('SOS')
+                stopMicResources()
+                recorderRef.current = null
+                setElapsedSec(0)
+
+                await saveInterceptRecording({
+                    blob,
+                    durationSec: durSec,
+                    mode: 'voice',
+                    callText: callText.trim() || 'голосовий виклик',
+                    frequency: FREQUENCY_LABEL,
+                    sessionId: profile.id,
+                    mimeType: finalMime,
+                })
+                const updated = await loadInterceptRecordings()
+                setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
+                triggerIncomingResponse('voice')
+            }
+
+            recorderRef.current = recorder
+            recordStartRef.current = Date.now()
+            setElapsedSec(0)
+            setStatus('recording')
+            recorder.start()
+
+            tickTimerRef.current = setInterval(() => {
+                setElapsedSec((Date.now() - recordStartRef.current) / 1000)
+            }, 100)
+            autoStopTimerRef.current = setTimeout(() => {
+                handleStopRecording()
+            }, MAX_RECORD_MS)
+        } catch {
+            stopMicResources()
+            setStatus('idle')
+            setMicError('Мікрофон недоступний — активний телеграфний канал (CW / текст).')
+        }
+    }
+
+    const handleTelegraphTransmit = async (e) => {
+        if (e) e.preventDefault()
+        const msg = callText.trim() || 'SOS'
+        playCwBeep(680, 95)
+        const wavBlob = createMorseWavBlob(msg)
+        const approxDur = Math.max(1.8, Math.min(7.5, wavBlob.size / 16000))
+
+        await saveInterceptRecording({
+            blob: wavBlob,
+            durationSec: approxDur,
+            mode: 'telegraph',
+            callText: msg,
+            frequency: FREQUENCY_LABEL,
+            sessionId: profile.id,
+            mimeType: 'audio/wav',
+        })
+        const updated = await loadInterceptRecordings()
+        setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
+        triggerIncomingResponse('telegraph')
+    }
+
+    const handleCwDown = () => {
+        keyDownAtRef.current = Date.now()
+        playCwBeep(720, 90)
+    }
+
+    const handleCwUp = () => {
+        if (!keyDownAtRef.current) return
+        const held = Date.now() - keyDownAtRef.current
+        keyDownAtRef.current = 0
+        const sym = held >= 180 ? '-' : '.'
+        setCallText((prev) => `${prev}${sym}`)
+    }
+
+    const statusLabel = status === 'recording'
+        ? `● ЗАПИС ЕФІРУ (${elapsedSec.toFixed(1)}s)`
+        : status === 'connected'
+            ? "● З'ЄДНАННЯ ВСТАНОВЛЕНО"
+            : '○ ОЧІКУВАННЯ СИГНАЛУ'
+
+    return (
+        <main className="mw-content-container">
+            <div className="content frequency-terminal">
+                <div className="frequency-header-row">
+                    <div>
+                        <h1 className="frequency-title">{FREQUENCY_LABEL}</h1>
+                        <div className="frequency-sub">USB · RX / TX · {profile.id}</div>
+                    </div>
+                    <span className={`frequency-status-lamp status-${status}`}>
+                        {statusLabel}
+                    </span>
+                </div>
+
+                <canvas
+                    ref={canvasRef}
+                    width={760}
+                    height={130}
+                    className="frequency-oscilloscope"
+                    aria-label="Осцилограф частоти 0000.00 kHz"
+                />
+
+                {connectedAlert && (
+                    <div className="frequency-alert-banner" role="alert">
+                        Кто-то подключился к частоте. Включите звук.
+                    </div>
+                )}
+
+                <fieldset className="sec00-fieldset frequency-panel">
+                    <legend className="sec00-legend">TX // Передача виклику</legend>
+
+                    <div className="frequency-controls-row">
+                        <button
+                            type="button"
+                            className={status === 'recording' ? 'retro-btn frequency-rec-active' : 'retro-btn'}
+                            onClick={handleStartRecording}
+                        >
+                            {status === 'recording' ? '[ ■ ПЕРЕДАТИ В ЕФІР ]' : '[ ● ЗАПИСАТИ ГОЛОС ]'}
+                        </button>
+                        {responsePlaying && (
+                            <button type="button" className="retro-btn" onClick={handleSilence}>
+                                [ ■ ТИША ]
+                            </button>
+                        )}
+                        {connectedAlert && !responsePlaying && (
+                            <button type="button" className="retro-btn" onClick={handleReplayResponse}>
+                                [ 🔊 ПОВТОРИТИ ВІДПОВІДЬ ]
+                            </button>
+                        )}
+                    </div>
+
+                    {micError && (
+                        <div className="frequency-mic-fallback" role="status">
+                            {micError}
+                        </div>
+                    )}
+
+                    <form className="frequency-cw-row" onSubmit={handleTelegraphTransmit}>
+                        <input
+                            type="text"
+                            className="retro-input frequency-input"
+                            placeholder="SOS / виклик на допомогу..."
+                            value={callText}
+                            onChange={(e) => setCallText(e.target.value)}
+                            autoComplete="off"
+                        />
+                        <button
+                            type="button"
+                            className="retro-btn frequency-cw-key"
+                            onMouseDown={handleCwDown}
+                            onMouseUp={handleCwUp}
+                            onMouseLeave={() => { keyDownAtRef.current = 0 }}
+                            onTouchStart={(e) => { e.preventDefault(); handleCwDown() }}
+                            onTouchEnd={(e) => { e.preventDefault(); handleCwUp() }}
+                        >
+                            [ · — КЛЮЧ CW ]
+                        </button>
+                        <button type="submit" className="retro-btn">
+                            [ ⌁ ПЕРЕДАТИ СИГНАЛ ]
+                        </button>
+                    </form>
+                </fieldset>
+
+                {logLines.length > 0 && (
+                    <pre className="frequency-log" aria-live="polite">
+                        {logLines.join('\n')}
+                    </pre>
+                )}
+
+                <div className="frequency-links-row">
+                    <Link to="/article/entry-intercepts" className="frequency-intercepts-link">
+                        → Запис № 4625.RX: Перехоплені записи ({interceptCount})
+                    </Link>
+                    <div className="frequency-nav-back">
+                        <Link to="/sec-00">/sec-00/</Link>
+                        {' · '}
+                        <Link to="/">Головна</Link>
+                    </div>
+                </div>
+            </div>
+        </main>
+    )
+}

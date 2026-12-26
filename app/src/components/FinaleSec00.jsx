@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { NumbersStationSynth } from '../utils/radioSynth.js'
 import {
     getClearArchiveMode,
@@ -148,8 +149,21 @@ export default function FinaleSec00() {
                             <td>0.2K</td>
                             <td>Перемикач чистого читання</td>
                         </tr>
+                        <tr>
+                            <td>
+                                <Link to="/article/entry-intercepts"><code>INTERCEPTS_4625.LOG</code></Link>
+                            </td>
+                            <td>00:61</td>
+                            <td>∞</td>
+                            <td>Перехоплені записи частоти 0000.00 kHz</td>
+                        </tr>
                     </tbody>
                 </table>
+                <div style={{ marginTop: '12px' }}>
+                    <Link to="/frequency" className="retro-btn" style={{ display: 'inline-block', textDecoration: 'none' }}>
+                        [ ⌁ ВІДКРИТИ ЧАСТОТУ 0000.00 kHz (ТЕЛЕГРАФ / РАДІО) ]
+                    </Link>
+                </div>
             </fieldset>
 
             {/* 2. Live Web Audio Numbers Station */}

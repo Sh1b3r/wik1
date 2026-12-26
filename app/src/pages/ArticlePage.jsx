@@ -30,6 +30,7 @@ import CipherText from '../components/CipherText.jsx'
 import DecryptorBox from '../components/DecryptorBox.jsx'
 import ClueMarginalia from '../components/ClueMarginalia.jsx'
 import ScrambleLink from '../components/ScrambleLink.jsx'
+import InterceptedRecordingsPanel from '../components/InterceptedRecordingsPanel.jsx'
 import { assetUrl, isArchivalImageAllowed } from '../utils/asset.js'
 
 const SpeederViewer = lazy(() => import('../components/SpeederViewer.jsx'))
@@ -327,6 +328,10 @@ export default function ArticlePage() {
                             <SpeederViewer height="380px" />
                         </Suspense>
                     </div>
+                )}
+
+                {article.slug === 'entry-intercepts' && (
+                    <InterceptedRecordingsPanel />
                 )}
 
                 {related.length > 0 && (

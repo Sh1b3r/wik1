@@ -1,0 +1,158 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import {
+    PREEXISTING_INTERCEPTS,
+    clearInterceptRecordings,
+    loadInterceptRecordings,
+} from '../utils/voiceArchive.js'
+import { playSyntheticIntercept } from '../utils/radioSynth.js'
+
+export default function InterceptedRecordingsPanel() {
+    const [recordings, setRecordings] = useState([])
+    const [audioUrls, setAudioUrls] = useState({})
+    const [playingId, setPlayingId] = useState(null)
+    const stopRef = useRef(null)
+
+    const refreshList = async () => {
+        const list = await loadInterceptRecordings()
+        setRecordings(list)
+    }
+
+    useEffect(() => {
+        refreshList()
+    }, [])
+
+    useEffect(() => {
+        const nextUrls = {}
+        for (const item of recordings) {
+            if (item.blob instanceof Blob) {
+                try {
+                    nextUrls[item.id] = URL.createObjectURL(item.blob)
+                } catch {
+                    // ignore
+                }
+            }
+        }
+        setAudioUrls(nextUrls)
+        return () => {
+            Object.values(nextUrls).forEach((url) => {
+                try { URL.revokeObjectURL(url) } catch { /* ignore */ }
+            })
+        }
+    }, [recordings])
+
+    useEffect(() => {
+        return () => {
+            if (stopRef.current) {
+                stopRef.current()
+                stopRef.current = null
+            }
+        }
+    }, [])
+
+    const toggleSynthetic = (id, presetIndex) => {
+        if (stopRef.current) {
+            stopRef.current()
+            stopRef.current = null
+        }
+        if (playingId === id) {
+            setPlayingId(null)
+            return
+        }
+        setPlayingId(id)
+        stopRef.current = playSyntheticIntercept(presetIndex, {
+            onEnded: () => {
+                setPlayingId(null)
+                stopRef.current = null
+            },
+        })
+    }
+
+    const handleClear = async () => {
+        if (stopRef.current) {
+            stopRef.current()
+            stopRef.current = null
+        }
+        setPlayingId(null)
+        await clearInterceptRecordings()
+        setRecordings([])
+    }
+
+    return (
+        <section className="intercepts-panel" aria-label="Перехоплені записи">
+            <div className="intercepts-header-row">
+                <span className="intercepts-kicker">0000.00 kHz // ЗАГАЛЬНОЕФІРНИЙ РЕЄСТР</span>
+                <Link to="/frequency" className="retro-btn intercepts-freq-link">
+                    [ ⌁ ВІДКРИТИ ЧАСТОТУ ]
+                </Link>
+            </div>
+
+            {recordings.length > 0 && (
+                <div className="intercepts-list">
+                    {recordings.map((rec, idx) => {
+                        const num = String(PREEXISTING_INTERCEPTS.length + recordings.length - idx).padStart(2, '0')
+                        const url = audioUrls[rec.id]
+                        return (
+                            <article key={rec.id} className="intercept-card user-capture">
+                                <div className="intercept-meta-row">
+                                    <strong>ПЕРЕХОПЛЕННЯ #{num}</strong>
+                                    <span>{rec.frequency || '0000.00 kHz'}</span>
+                                    <span>{rec.mode === 'voice' ? 'VOICE' : 'CW'}</span>
+                                    <span>{rec.durationSec ? `${rec.durationSec.toFixed(1)}s` : '—'}</span>
+                                    <span className="intercept-stamp">00:61 // {rec.sessionId || 'СЕСІЯ'}</span>
+                                </div>
+                                {rec.callText && (
+                                    <p className="intercept-transcript">«{rec.callText}»</p>
+                                )}
+                                {url ? (
+                                    <audio controls preload="metadata" src={url} className="intercept-audio" />
+                                ) : (
+                                    <button
+                                        type="button"
+                                        className="retro-btn"
+                                        onClick={() => toggleSynthetic(rec.id, rec.mode === 'voice' ? 0 : 1)}
+                                    >
+                                        {playingId === rec.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ СИГНАЛ ]'}
+                                    </button>
+                                )}
+                            </article>
+                        )
+                    })}
+                </div>
+            )}
+
+            <div className="intercepts-list">
+                {PREEXISTING_INTERCEPTS.map((item) => (
+                    <article key={item.id} className="intercept-card">
+                        <div className="intercept-meta-row">
+                            <strong>{item.code}</strong>
+                            <span>{item.frequency}</span>
+                            <span>{item.mode}</span>
+                            <span>{item.durationSec.toFixed(1)}s</span>
+                            <span className="intercept-stamp">{item.stamp}</span>
+                        </div>
+                        <p className="intercept-transcript">{item.transcript}</p>
+                        <button
+                            type="button"
+                            className="retro-btn"
+                            onClick={() => toggleSynthetic(item.id, item.presetIndex)}
+                        >
+                            {playingId === item.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ ]'}
+                        </button>
+                    </article>
+                ))}
+            </div>
+
+            {recordings.length > 0 && (
+                <div className="intercepts-footer-note">
+                    <span>
+                        У цьому реєстрі зафіксовано ваш голос серед інших викликів. Ви не самі на частоті.
+                    </span>
+                    <button type="button" className="quiet-link-btn" onClick={handleClear}>
+                        [ ∅ очистити локальні записи ]
+                    </button>
+                </div>
+            )}
+        </section>
+    )
+}

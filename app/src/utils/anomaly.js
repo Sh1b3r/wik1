@@ -23,9 +23,16 @@ export const HIDDEN_DISCOVERY_CODES = {
     'entry-32-13': '32.13',
     'entry-nan-0': 'NaN.0',
     'entry-404-999': '404.999',
+    'entry-intercepts': '4625.RX',
 }
 
 export const SECRET_SEARCH_KEYWORDS = {
+    'перехваченные записи': 'entry-intercepts',
+    'перехоплені записи': 'entry-intercepts',
+    'перехват': 'entry-intercepts',
+    '4625.rx': 'entry-intercepts',
+    intercepts: 'entry-intercepts',
+    'записи': 'entry-intercepts',
     'вікіпедія -0.00': 'entry--0.00',
     'vikipediya -0.00': 'entry--0.00',
     'vikipediya-0.00': 'entry--0.00',

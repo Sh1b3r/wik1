@@ -43,10 +43,22 @@ export default function SearchForm({ open, onNavigate }) {
         navigate(`/article/${slug}`)
     }
 
+    const FREQUENCY_TRIGGERS = ['0000 khz', '0000.00', 'частота', 'телеграф', 'frequency', 'sos']
+
     const submit = () => {
         const value = query.trim()
         if (!value) {
             setError('Введіть текст для пошуку!')
+            return
+        }
+
+        const lowerVal = value.toLowerCase()
+        if (FREQUENCY_TRIGGERS.some((kw) => lowerVal === kw || lowerVal.includes(kw))) {
+            setQuery('')
+            setError('')
+            setDropdownOpen(false)
+            if (onNavigate) onNavigate()
+            navigate('/frequency')
             return
         }
 
