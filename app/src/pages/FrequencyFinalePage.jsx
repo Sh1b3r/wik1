@@ -183,7 +183,7 @@ export default function FrequencyFinalePage() {
         return () => {
             if (rafRef.current) cancelAnimationFrame(rafRef.current)
         }
-    }, [status])
+    }, [status, finaleOpen])
 
     useEffect(() => {
         return () => {
