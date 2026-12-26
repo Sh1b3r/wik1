@@ -5,12 +5,13 @@ import {
     MACHINE_CIPHERS,
     autoScanCipherCandidates,
     decryptTextBySpec,
+    detectCipherFormatHint,
     encryptTextBySpec,
     getMachineCipherMeta,
     getSelfEncodedCipherName,
     scoreReadability,
 } from '../utils/ciphers.js'
-import { findSecretSearchMatch, searchArticles } from '../data/catalog.js'
+import { findExactArticleMatch, searchArticles } from '../data/catalog.js'
 import {
     SECTOR_KEYS,
     getCollectedSectorKeys,
@@ -78,7 +79,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                 defaultParam: c.defaultParam,
                 min: c.min,
                 max: c.max,
-                label: `${String(idx + 1).padStart(2, '0')} · ${getSelfEncodedCipherName(c.id, c.defaultParam)}`,
+                label: `${String(idx + 1).padStart(2, '0')} · ${c.name} [${getSelfEncodedCipherName(c.id, c.defaultParam)}]`,
             })),
         []
     )
@@ -104,6 +105,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
     }, [inputText, stages])
 
     const resonance = useMemo(() => scoreReadability(outputText), [outputText])
+    const formatHint = useMemo(() => detectCipherFormatHint(inputText), [inputText])
 
     const collectedKeys = getCollectedSectorKeys()
     const collectedKeyIds = new Set(collectedKeys.map((k) => k.id))
@@ -151,9 +153,9 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
     const handleSendToSearch = () => {
         const q = outputText.trim()
         if (!q) return
-        const secretSlug = findSecretSearchMatch(q)
-        if (secretSlug) {
-            navigate(`/article/${secretSlug}`)
+        const exactSlug = findExactArticleMatch(q)
+        if (exactSlug) {
+            navigate(`/article/${exactSlug}`)
             return
         }
         const matches = searchArticles(q)
@@ -212,10 +214,11 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                 <strong>[ ⚡ Автопідбір ]</strong>, поки шкала <strong>Сигнал</strong> не заповниться (<code>▮▮▮▮▮</code>).
                             </li>
                             <li>
-                                Введіть знайдене слово у поле внизу зашифрованої статті, щоб відкрити її (спільні слова відкривають одразу кілька статей по всьому архіву).
+                                Розшифрувавши назву статті (наприклад, <code>ROHONC CODEX</code>), натисніть{' '}
+                                <strong>[ ⌕ Шукати у Вікі ]</strong> — відкриється потрібна зашифрована сторінка.
                             </li>
                             <li>
-                                Розшифрувавши заголовок сайту на заблокованій сторінці, натисніть <strong>[ ⌕ Шукати у Вікі ]</strong> — так відкриваються приховані записи (<code>№ -0.00</code> .. <code>№ 4625.RX</code>) і частота <code>0000.00 kHz</code>.
+                                Введіть знайдене слово (наприклад, <code>дзеркало</code>) у поле <strong>внизу зашифрованої статті</strong> та натисніть <strong>[ Відкрити ↵ ]</strong>.
                             </li>
                         </ol>
                     </div>
@@ -261,6 +264,11 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                             }}
                             placeholder="Вставте шифротекст сюди..."
                         />
+                        {formatHint && (
+                            <div className="frequency-sub" style={{ fontSize: '0.8rem', color: '#333' }}>
+                                Підказка формату: {formatHint}
+                            </div>
+                        )}
 
                         <div className="cipher-stage-list">
                             {stages.map((st, idx) => {
@@ -292,6 +300,9 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
 
                                         {meta?.paramKind === 'number' && (
                                             <div className="cipher-dial-group">
+                                                <span className="res-label">
+                                                    {st.cipherType === 'caesar' ? 'Зсув:' : st.cipherType === 'railfence' ? 'Рельси:' : 'Стовпці:'}
+                                                </span>
                                                 <button
                                                     type="button"
                                                     className="retro-btn cipher-dial-btn"
@@ -320,6 +331,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
 
                                         {meta?.paramKind === 'affine' && affineVals && (
                                             <div className="cipher-dial-group">
+                                                <span className="res-label">a:</span>
                                                 <button
                                                     type="button"
                                                     className="retro-btn cipher-dial-btn"
@@ -355,14 +367,17 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                         )}
 
                                         {meta?.paramKind === 'text' && (
-                                            <input
-                                                type="text"
-                                                className="retro-input cipher-param-input"
-                                                value={st.param}
-                                                onChange={(e) => updateStage(idx, { param: e.target.value })}
-                                                placeholder="слово..."
-                                                autoComplete="off"
-                                            />
+                                            <div className="cipher-dial-group">
+                                                <span className="res-label">Ключ:</span>
+                                                <input
+                                                    type="text"
+                                                    className="retro-input cipher-param-input"
+                                                    value={st.param}
+                                                    onChange={(e) => updateStage(idx, { param: e.target.value })}
+                                                    placeholder="слово..."
+                                                    autoComplete="off"
+                                                />
+                                            </div>
                                         )}
                                     </div>
                                 )

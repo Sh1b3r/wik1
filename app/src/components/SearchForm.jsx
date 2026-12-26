@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { searchArticles, findSecretSearchMatch, getCategoryMeta } from '../data/catalog.js'
+import { searchArticles, findExactArticleMatch, getCategoryMeta } from '../data/catalog.js'
 import { searchPlaceholders } from '../data/fun.js'
 import { pick } from '../utils/random.js'
 import { pickDriftedUiText } from '../utils/localeDrift.js'
@@ -62,18 +62,13 @@ export default function SearchForm({ open, onNavigate }) {
             return
         }
 
-        const secretSlug = findSecretSearchMatch(value)
-        if (secretSlug) {
-            goToSlug(secretSlug)
+        const exactSlug = findExactArticleMatch(value)
+        if (exactSlug) {
+            goToSlug(exactSlug)
             return
         }
 
         const matches = searchArticles(value)
-        if (matches.length === 1 || (matches.length > 0 && matches[0].id.toLowerCase() === value.toLowerCase())) {
-            goToSlug(matches[0].slug)
-            return
-        }
-
         if (matches.length > 0) {
             const encoded = encodeURIComponent(value)
             setQuery('')

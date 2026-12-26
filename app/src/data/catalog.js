@@ -92,6 +92,10 @@ export function searchArticles(query, { category = 'all', limit = null } = {}) {
     const normalized = rawNorm
         .replace(/^(?:вікіпедія|vikipediya|wikipedia)[\s·—–|:-]*/i, '')
         .trim() || rawNorm
+    const querySpaced = normalized.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+    const queryCompact = normalized.replace(/[^a-z0-9а-яіїєґ]/g, '')
+    const tokens = querySpaced.split(' ').filter((t) => t.length >= 2)
+
     let pool = category && category !== 'all'
         ? ARTICLE_INDEX.filter((item) => item.category === category)
         : ARTICLE_INDEX
@@ -106,15 +110,39 @@ export function searchArticles(query, { category = 'all', limit = null } = {}) {
         const idL = item.id.toLowerCase()
         const titleL = item.title.toLowerCase()
         const slugL = item.slug.toLowerCase()
+        const slugSpaced = slugL.replace(/-/g, ' ')
+        const slugCompact = slugL.replace(/[^a-z0-9]/g, '')
+        const idCompact = idL.replace(/[^a-z0-9а-яіїєґ]/g, '')
         const cardL = item.cardName.toLowerCase()
 
-        if (idL === normalized || titleL === normalized || slugL === normalized) score += 100
-        if (idL.startsWith(normalized) || titleL.startsWith(normalized)) score += 45
+        if (
+            idL === normalized ||
+            titleL === normalized ||
+            slugL === normalized ||
+            slugSpaced === querySpaced ||
+            (queryCompact.length >= 3 && (slugCompact === queryCompact || idCompact === queryCompact))
+        ) {
+            score += 120
+        }
+        if (
+            idL.startsWith(normalized) ||
+            titleL.startsWith(normalized) ||
+            slugSpaced.startsWith(querySpaced)
+        ) {
+            score += 45
+        }
+        if (slugSpaced.includes(querySpaced) || slugL.includes(normalized)) score += 35
         if (idL.includes(normalized)) score += 30
         if (titleL.includes(normalized)) score += 25
         if (cardL.includes(normalized)) score += 15
-        if (slugL.includes(normalized)) score += 12
         if (item.searchText.includes(normalized)) score += 5
+
+        if (tokens.length >= 2) {
+            const haystack = `${slugSpaced} ${idL} ${titleL} ${cardL} ${item.searchText}`
+            if (tokens.every((tok) => haystack.includes(tok))) {
+                score += 25
+            }
+        }
 
         if (score > 0) {
             scored.push({ item, score })
@@ -124,6 +152,43 @@ export function searchArticles(query, { category = 'all', limit = null } = {}) {
     scored.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id, 'uk'))
     const results = scored.map((entry) => entry.item)
     return limit ? results.slice(0, limit) : results
+}
+
+export function findExactArticleMatch(query) {
+    const secret = findSecretSearchMatch(query)
+    if (secret) return secret
+
+    const rawNorm = (query || '').trim().toLowerCase()
+    const normalized = rawNorm
+        .replace(/^(?:вікіпедія|vikipediya|wikipedia)[\s·—–|:-]*/i, '')
+        .trim() || rawNorm
+    if (!normalized) return null
+
+    const querySpaced = normalized.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+    const queryCompact = normalized.replace(/[^a-z0-9а-яіїєґ]/g, '')
+
+    for (const item of ARTICLE_INDEX) {
+        const idL = item.id.toLowerCase()
+        const titleL = item.title.toLowerCase()
+        const slugL = item.slug.toLowerCase()
+        const slugSpaced = slugL.replace(/-/g, ' ')
+        const slugCompact = slugL.replace(/[^a-z0-9]/g, '')
+        const idCompact = idL.replace(/[^a-z0-9а-яіїєґ]/g, '')
+
+        if (
+            idL === normalized ||
+            titleL === normalized ||
+            slugL === normalized ||
+            slugSpaced === querySpaced ||
+            (queryCompact.length >= 3 && (slugCompact === queryCompact || idCompact === queryCompact))
+        ) {
+            return item.slug
+        }
+    }
+
+    const matches = searchArticles(query)
+    if (matches.length === 1) return matches[0].slug
+    return null
 }
 
 export function getRelatedArticles(article, count = 4) {

@@ -1239,39 +1239,39 @@ export function enigmaM3(text, rotorOrder = ['IV', 'II', 'I'], rings = [18, 6, 7
 // =========================================================================
 
 export const MACHINE_CIPHERS = [
-    { id: 'atbash', paramKind: 'none', defaultParam: null, selfSource: 'ATBASH' },
-    { id: 'caesar', paramKind: 'number', defaultParam: 3, min: 1, max: 32, selfSource: 'CAESAR' },
-    { id: 'cyrillic-rot16', paramKind: 'none', defaultParam: null, selfSource: 'ЗСУВ16' },
-    { id: 'vigenere', paramKind: 'text', defaultParam: 'ПРОМІНЬ', selfSource: 'VIGENERE' },
-    { id: 'beaufort', paramKind: 'text', defaultParam: 'ХВИЛЯ', selfSource: 'BEAUFORT' },
-    { id: 'autokey', paramKind: 'text', defaultParam: 'ЗВУК', selfSource: 'AUTOKEY' },
-    { id: 'affine', paramKind: 'affine', defaultParam: '5,8', selfSource: 'AFFINE' },
-    { id: 'rot13', paramKind: 'none', defaultParam: null, selfSource: 'ROT13' },
-    { id: 'rot47', paramKind: 'none', defaultParam: null, selfSource: 'ROT47' },
-    { id: 'base64', paramKind: 'none', defaultParam: null, selfSource: 'BASE64' },
-    { id: 'base32', paramKind: 'none', defaultParam: null, selfSource: 'BASE32' },
-    { id: 'hex', paramKind: 'none', defaultParam: null, selfSource: 'HEX' },
-    { id: 'binary', paramKind: 'none', defaultParam: null, selfSource: 'BIN' },
-    { id: 'octal', paramKind: 'none', defaultParam: null, selfSource: 'OCT' },
-    { id: 'xor-hex', paramKind: 'text', defaultParam: '98', selfSource: 'XOR' },
-    { id: 'morse', paramKind: 'none', defaultParam: null, selfSource: 'MORSE' },
-    { id: 'bacon', paramKind: 'none', defaultParam: null, selfSource: 'BACON' },
-    { id: 'railfence', paramKind: 'number', defaultParam: 3, min: 2, max: 9, selfSource: 'RAILFENCE' },
-    { id: 'columnar', paramKind: 'text', defaultParam: 'АРХІВ', selfSource: 'COLUMNAR' },
-    { id: 'scytale', paramKind: 'number', defaultParam: 4, min: 2, max: 9, selfSource: 'SCYTALE' },
-    { id: 'playfair', paramKind: 'text', defaultParam: 'CIPHER', selfSource: 'PLAYFAIR' },
-    { id: 'polybius', paramKind: 'none', defaultParam: null, selfSource: 'POLYBIUS' },
-    { id: 'polybius-uk', paramKind: 'none', defaultParam: null, selfSource: 'ПОЛІБІЙ' },
-    { id: 'tapcode', paramKind: 'none', defaultParam: null, selfSource: 'TAP' },
-    { id: 'a1z26', paramKind: 'none', defaultParam: null, selfSource: 'A1Z26' },
-    { id: 'cyrillic-num', paramKind: 'none', defaultParam: null, selfSource: 'АБВ33' },
-    { id: 'braille', paramKind: 'none', defaultParam: null, selfSource: 'BRAILLE' },
-    { id: 'nato', paramKind: 'none', defaultParam: null, selfSource: 'NATO' },
-    { id: 'reverse', paramKind: 'none', defaultParam: null, selfSource: 'REVERSE' },
-    { id: 'word-reverse', paramKind: 'none', defaultParam: null, selfSource: 'MIRROR' },
-    { id: 'keyboard-uk', paramKind: 'none', defaultParam: null, selfSource: 'QWERTY' },
-    { id: 'glagolitic', paramKind: 'none', defaultParam: null, selfSource: 'ГЛАГОЛИЦЯ' },
-    { id: 'runes', paramKind: 'none', defaultParam: null, selfSource: 'RUNES' },
+    { id: 'atbash', name: 'Атбаш (дзеркало)', paramKind: 'none', defaultParam: null, selfSource: 'ATBASH' },
+    { id: 'caesar', name: 'Цезар (зсув ±N)', paramKind: 'number', defaultParam: 3, min: 1, max: 32, selfSource: 'CAESAR' },
+    { id: 'cyrillic-rot16', name: 'Кирилиця +16', paramKind: 'none', defaultParam: null, selfSource: 'ЗСУВ16' },
+    { id: 'vigenere', name: 'Віженер (слово)', paramKind: 'text', defaultParam: 'ПРОМІНЬ', selfSource: 'VIGENERE' },
+    { id: 'beaufort', name: 'Бофор (слово)', paramKind: 'text', defaultParam: 'ХВИЛЯ', selfSource: 'BEAUFORT' },
+    { id: 'autokey', name: 'Автоключ (слово)', paramKind: 'text', defaultParam: 'ЗВУК', selfSource: 'AUTOKEY' },
+    { id: 'affine', name: 'Афінний (a, b)', paramKind: 'affine', defaultParam: '5,8', selfSource: 'AFFINE' },
+    { id: 'rot13', name: 'ROT13 (Latin)', paramKind: 'none', defaultParam: null, selfSource: 'ROT13' },
+    { id: 'rot47', name: 'ROT47 (ASCII)', paramKind: 'none', defaultParam: null, selfSource: 'ROT47' },
+    { id: 'base64', name: 'Base64', paramKind: 'none', defaultParam: null, selfSource: 'BASE64' },
+    { id: 'base32', name: 'Base32', paramKind: 'none', defaultParam: null, selfSource: 'BASE32' },
+    { id: 'hex', name: 'HEX (байти)', paramKind: 'none', defaultParam: null, selfSource: 'HEX' },
+    { id: 'binary', name: 'Binary (0/1)', paramKind: 'none', defaultParam: null, selfSource: 'BIN' },
+    { id: 'octal', name: 'Octal (8-річн.)', paramKind: 'none', defaultParam: null, selfSource: 'OCT' },
+    { id: 'xor-hex', name: 'XOR-HEX (ключ)', paramKind: 'text', defaultParam: '98', selfSource: 'XOR' },
+    { id: 'morse', name: 'Морзе (· —)', paramKind: 'none', defaultParam: null, selfSource: 'MORSE' },
+    { id: 'bacon', name: 'Бекон (A/B)', paramKind: 'none', defaultParam: null, selfSource: 'BACON' },
+    { id: 'railfence', name: 'Рельси (Rail Fence)', paramKind: 'number', defaultParam: 3, min: 2, max: 9, selfSource: 'RAILFENCE' },
+    { id: 'columnar', name: 'Стовпці (слово)', paramKind: 'text', defaultParam: 'АРХІВ', selfSource: 'COLUMNAR' },
+    { id: 'scytale', name: 'Скитала (N)', paramKind: 'number', defaultParam: 4, min: 2, max: 9, selfSource: 'SCYTALE' },
+    { id: 'playfair', name: 'Плейфер (слово)', paramKind: 'text', defaultParam: 'CIPHER', selfSource: 'PLAYFAIR' },
+    { id: 'polybius', name: 'Полібій (11–55)', paramKind: 'none', defaultParam: null, selfSource: 'POLYBIUS' },
+    { id: 'polybius-uk', name: 'Полібій-УКР (11–66)', paramKind: 'none', defaultParam: null, selfSource: 'ПОЛІБІЙ' },
+    { id: 'tapcode', name: 'Tap Code (крапки)', paramKind: 'none', defaultParam: null, selfSource: 'TAP' },
+    { id: 'a1z26', name: 'A1Z26 (1-26)', paramKind: 'none', defaultParam: null, selfSource: 'A1Z26' },
+    { id: 'cyrillic-num', name: 'АБВ-33 (01.33)', paramKind: 'none', defaultParam: null, selfSource: 'АБВ33' },
+    { id: 'braille', name: 'Брайль', paramKind: 'none', defaultParam: null, selfSource: 'BRAILLE' },
+    { id: 'nato', name: 'НАТО (Alpha/Bravo)', paramKind: 'none', defaultParam: null, selfSource: 'NATO' },
+    { id: 'reverse', name: 'Реверс (задом наперед)', paramKind: 'none', defaultParam: null, selfSource: 'REVERSE' },
+    { id: 'word-reverse', name: 'Реверс слів', paramKind: 'none', defaultParam: null, selfSource: 'MIRROR' },
+    { id: 'keyboard-uk', name: 'Клавіатура QWERTY↔ЙЦУКЕН', paramKind: 'none', defaultParam: null, selfSource: 'QWERTY' },
+    { id: 'glagolitic', name: 'Глаголиця', paramKind: 'none', defaultParam: null, selfSource: 'ГЛАГОЛИЦЯ' },
+    { id: 'runes', name: 'Руни', paramKind: 'none', defaultParam: null, selfSource: 'RUNES' },
 ]
 
 const MACHINE_CIPHER_MAP = Object.fromEntries(MACHINE_CIPHERS.map((c) => [c.id, c]))
@@ -1506,4 +1506,61 @@ export function autoScanCipherCandidates(ciphertext, limit = 4) {
 
     results.sort((a, b) => b.score - a.score || b.decoded.length - a.decoded.length)
     return results.slice(0, limit)
+}
+
+export function detectCipherFormatHint(ciphertext) {
+    const s = String(ciphertext || '').trim()
+    if (!s) return ''
+
+    if (/^[01\s]+$/.test(s) && s.replace(/\s+/g, '').length >= 8) {
+        return 'Схоже на Binary (№13 — виберіть 13 · Binary)'
+    }
+    if (/[.\s]+\|/.test(s) && /^[.\s|/]+$/.test(s)) {
+        return 'Схоже на Tap Code (№24)'
+    }
+    if (/^[.\-\s/]+$/.test(s)) {
+        return 'Схоже на Морзе (№16) або Tap Code (№24)'
+    }
+    if (/^(?:[AB]{5}[\s/]*)+$/i.test(s) && s.replace(/[\s/]/g, '').length >= 10) {
+        return 'Схоже на Бекон (№17)'
+    }
+    if (/[⠁-⣿]/.test(s)) {
+        return 'Схоже на Брайль (№27)'
+    }
+    if (/[Ⰰ-ⱟ]/.test(s)) {
+        return 'Схоже на Глаголицю (№32)'
+    }
+    if (/[ᚠ-ᛰ]/.test(s)) {
+        return 'Схоже на Руни (№33)'
+    }
+    if (/\b(ALPHA|BRAVO|CHARLIE|DELTA|ECHO|FOXTROT|OSCAR|ROMEO|SIERRA|TANGO|HOTEL)\b/i.test(s)) {
+        return 'Схоже на НАТО (№28)'
+    }
+    if (/^(?:[1-6]{2}[\s/]*)+$/.test(s) && s.replace(/[\s/]/g, '').length >= 4) {
+        return s.includes('6')
+            ? 'Схоже на Полібій-УКР (№23)'
+            : 'Схоже на Полібій (№22 або №23)'
+    }
+    if (/^\d{2}(?:\.\d{2})+/.test(s)) {
+        return 'Схоже на АБВ-33 (№26)'
+    }
+    if (/^\d{1,2}(?:-\d{1,2})+/.test(s)) {
+        return 'Схоже на A1Z26 (№25)'
+    }
+    if (/^(?:[0-3][0-7]{2}\s+)+[0-3][0-7]{2}$/.test(s)) {
+        return 'Схоже на Octal (№14)'
+    }
+    if (/^(?:(?:0x)?[0-9A-Fa-f]{2}\s+)+(?:0x)?[0-9A-Fa-f]{2}$/.test(s)) {
+        return 'Схоже на HEX (№12) або XOR-HEX (№15)'
+    }
+    if (/^[A-Z2-7]+=*$/.test(s) && s.length >= 8 && (s.length % 8 === 0 || /[2-7]/.test(s))) {
+        return 'Схоже на Base32 (№11) або Base64 (№10)'
+    }
+    if (/^[A-Za-z0-9+/]+=*$/.test(s) && s.length >= 8 && (s.endsWith('=') || /[a-z]/.test(s))) {
+        return 'Схоже на Base64 (№10)'
+    }
+    if (/[!-}]{4,}/.test(s) && /[`~^{}|\\<>]/.test(s)) {
+        return 'Схоже на ROT47 (№09)'
+    }
+    return 'Літерний шифр — спробуйте Атбаш (№01), Цезар (№02, крутіть зсув), Реверс (№29), ROT13 (№08) або Рельси (№18)'
 }
