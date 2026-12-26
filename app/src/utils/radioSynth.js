@@ -733,3 +733,70 @@ export function playSyntheticIntercept(presetIndex = 0, { onEnded } = {}) {
         }
     }
 }
+
+export function playUnlockRelaySound() {
+    try {
+        const ctx = unlockRadioAudio()
+        if (!ctx) return
+        const dest = getOutputNode(ctx)
+        const now = ctx.currentTime
+
+        // Тихе клацання механічного реле + двотоновий сигнал фіксації
+        const clickBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.018), ctx.sampleRate)
+        const cd = clickBuf.getChannelData(0)
+        for (let i = 0; i < cd.length; i++) {
+            cd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (cd.length * 0.25))
+        }
+        const clickSrc = ctx.createBufferSource()
+        clickSrc.buffer = clickBuf
+        const cg = ctx.createGain()
+        cg.gain.value = 0.16
+        clickSrc.connect(cg)
+        cg.connect(dest)
+        clickSrc.start(now)
+
+        const notes = [
+            { f: 440, t: 0.03, d: 0.08 },
+            { f: 660, t: 0.10, d: 0.14 },
+        ]
+        for (const n of notes) {
+            const osc = ctx.createOscillator()
+            const g = ctx.createGain()
+            osc.type = 'triangle'
+            osc.frequency.setValueAtTime(n.f, now + n.t)
+            g.gain.setValueAtTime(0.001, now + n.t)
+            g.gain.linearRampToValueAtTime(0.11, now + n.t + 0.012)
+            g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d)
+            osc.connect(g)
+            g.connect(dest)
+            osc.start(now + n.t)
+            osc.stop(now + n.t + n.d + 0.02)
+        }
+    } catch {
+        // ignore audio errors
+    }
+}
+
+export function playHiddenEntryPulse() {
+    try {
+        if (!isAudioUnlocked()) return
+        const ctx = sharedAudioCtx
+        if (!ctx) return
+        const dest = getOutputNode(ctx)
+        const now = ctx.currentTime
+        const osc = ctx.createOscillator()
+        const g = ctx.createGain()
+        osc.type = 'sine'
+        osc.frequency.setValueAtTime(110, now)
+        osc.frequency.exponentialRampToValueAtTime(98, now + 0.28)
+        g.gain.setValueAtTime(0.001, now)
+        g.gain.linearRampToValueAtTime(0.1, now + 0.04)
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.3)
+        osc.connect(g)
+        g.connect(dest)
+        osc.start(now)
+        osc.stop(now + 0.32)
+    } catch {
+        // ignore audio errors
+    }
+}

@@ -154,6 +154,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'oumuamua',
         clueCipher: 'base64',
         rewardKey: { id: 'KEY-01', sector: 'SEC-01', token: 'VELA-79', label: 'Космос і час' },
+        customClueNote: {
+            before: 'У вересні 1979 року супутниковий датчик над Індійським океаном зафіксував подвійний ',
+            after: ' — офіційного пояснення не дали, але сам запис у базі досі лишається під цим словом.',
+        },
+        customInTextSeam: {
+            before: 'У звіті про «Інцидент Вела» 22 вересня 1979 року оптики супутника зареєстрували подвійний ',
+            after: ', який ніхто не підтвердив і не спростував — так само без підпису висить і ця примітка.',
+        },
     },
     {
         slug: 'upsweep-sound',
@@ -177,6 +185,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'upsweep-sound',
         clueCipher: 'base32',
         rewardKey: { id: 'KEY-02', sector: 'SEC-02', token: 'VOSTOK-15', label: 'Океан і Земля' },
+        customClueNote: {
+            before: 'Під чотирма кілометрами антарктичного льоду вода озера Восток лишалася відрізаною 15 мільйонів років — одна товста ',
+            after: ' утримує й цей закритий запис.',
+        },
+        customInTextSeam: {
+            before: 'Коли бур підійшов до води під станцією Восток, у журналі замість координат надрукували єдине слово — ',
+            after: ', наче саме лід охороняє те, що не мало бути прочитаним.',
+        },
     },
     {
         slug: 'rohonc-codex',
@@ -200,6 +216,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'rohonc-codex',
         clueCipher: 'rot13',
         rewardKey: { id: 'KEY-03', sector: 'SEC-03', token: 'KRYPTOS-K4', label: 'Шифри й книги' },
+        customClueNote: {
+            before: 'У нерозв’язаній четвертій частині «Kryptos» Джим Сенборн розкрив координати площі, де стоїть знаменитий годинник світу — це місто ',
+            after: '.',
+        },
+        customInTextSeam: {
+            before: 'Поміж літерами 64–69 четвертої панелі «Kryptos» раптом проступило слово ',
+            after: ', хоча решта таблиці біля двору Ленглі й досі мовчить.',
+        },
     },
     {
         slug: 'flannan-isles',
@@ -223,6 +247,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'flannan-isles',
         clueCipher: 'braille',
         rewardKey: { id: 'KEY-04', sector: 'SEC-04', token: 'TAMAM-48', label: 'Зникнення' },
+        customClueNote: {
+            before: 'У потайній кишені невідомого з пляжу Сомертон (1948) лежав вирваний клаптик «Рубайят» зі словами ',
+            after: ' — «закінчено», хоча сам випадок так і не закрили.',
+        },
+        customInTextSeam: {
+            before: 'Хімічний тест паперу зі справи «Людини з Сомертона» нічого не дав — лише надруковане ',
+            after: ', вирізане з останньої сторінки книги.',
+        },
     },
     {
         slug: 'uvb76',
@@ -246,6 +278,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'uvb76',
         clueCipher: 'octal',
         rewardKey: { id: 'KEY-05', sector: 'SEC-05', token: 'CICADA-3301', label: 'Радіо та інтернет' },
+        customClueNote: {
+            before: 'Послання 2012 року з підписом простого числа 3301 кликало тих, хто вміє читати між байтами: символ квесту — ',
+            after: '.',
+        },
+        customInTextSeam: {
+            before: 'У метаданих однієї зі сторінок Liber Primus замість підпису автора залишилася позначка ',
+            after: ', як і в порожніх рядках цього архіву.',
+        },
     },
     {
         slug: 'derinkuyu',
@@ -269,6 +309,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'derinkuyu',
         clueCipher: 'nato',
         rewardKey: { id: 'KEY-06', sector: 'SEC-06', token: 'PIRI-1513', label: 'Артефакти' },
+        customClueNote: {
+            before: 'У Стамбулі 1929 року на шкірі газелі знайшли фрагмент 1513 року — зведена османським адміралом ',
+            after: ', на якій переплелися береги, давніші за всі відомі копії.',
+        },
+        customInTextSeam: {
+            before: 'Адмірал Пірі Рейс прямо написав на берегах, що його ',
+            after: ' складена з двадцяти втрачених джерел — жодного з яких більше не існує.',
+        },
     },
     {
         slug: 'taos-hum',
@@ -292,6 +340,14 @@ const CURATED_FLAGSHIPS = [
         clueSourceSlug: 'taos-hum',
         clueCipher: 'reverse',
         rewardKey: { id: 'KEY-07', sector: 'SEC-07', token: 'V1-SHADOW', label: 'Біологія і розум' },
+        customClueNote: {
+            before: 'При пошкодженні первинної зорової кори людина щиро переконана, що нічого не бачить, але точно оминає перешкоди — рухом керує невидима ',
+            after: ' образу.',
+        },
+        customInTextSeam: {
+            before: 'У дослідах зі сліпозором мозок реагував на форму швидше за свідоме «я» — так само поводиться й сама ',
+            after: ' цього дзеркала, коли ви переходите між сторінками.',
+        },
     },
 ]
 
@@ -369,6 +425,36 @@ const NOTE_TEMPLATES = [
         word,
         after: ` без зовнішнього запиту.`,
     }),
+    (title, word) => ({
+        before: `Мікрофільм «${title}» обривається на півслові, але останнім розбірливим знаком лишається `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Два архіви сперечаються про дату «${title}», проте в обох на першому полі стоїть `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Коли прибирають усе підтверджене зі статті «${title}», незмінною залишається лише `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Пізніша копія «${title}» містить дивний дубль абзацу, у якому повторено `,
+        word,
+        after: ` там, де мав бути підпис.`,
+    }),
+    (title, word) => ({
+        before: `У каталозі 1998 року напроти «${title}» замість прізвища укладача надруковано `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Ніхто не визнав авторства примітки до «${title}», але саме слово `,
+        word,
+        after: ` проходить через усі три версії файлу.`,
+    }),
 ]
 
 const IN_TEXT_SEAM_TEMPLATES = [
@@ -396,6 +482,41 @@ const IN_TEXT_SEAM_TEMPLATES = [
         before: `У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «${title}» і коротке `,
         word,
         after: ` у кінці рядка.`,
+    }),
+    (title, word) => ({
+        before: `Старий індекс не пояснює зв'язку між цим явищем і «${title}», але в перехресному полі обох карток записано `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `При порівнянні довжини речень із «${title}» збігаються не факти, а сама пауза перед словом `,
+        word,
+        after: ` — ніби обидві нотатки перечитувалися в одну хвилину.`,
+    }),
+    (title, word) => ({
+        before: `Бібліографічний слід веде до «${title}», де в аналогічній невідміченій правці стоїть `,
+        word,
+        after: ` без дати й номера тому.`,
+    }),
+    (title, word) => ({
+        before: `У резервній чернетці, яку забули вилучити після переіндексації, поруч із посиланням на «${title}» знайшлося коротке `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Коли цей текст згортають до частотного словника, найвищу несподівану вагу, як і в «${title}», має `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Жоден каталог не цитує цю історію поруч із «${title}», проте на контрольному розвороті хтось вписав `,
+        word,
+        after: ` прямо поверх стертого поля.`,
+    }),
+    (title, word) => ({
+        before: `У ранній копії сторінки «${title}» зникли всі імена дослідників, але залізно залишилося слово `,
+        word,
+        after: ` у третьому рядку знизу.`,
     }),
 ]
 
@@ -915,10 +1036,17 @@ for (let i = 0; i < encryptedEntries.length; i++) {
     const targetTitle = targetArt ? targetArt.id : entry.slug
     const { clueChain, clueNote } = buildClueChain(entry, targetTitle, keyTranslations.uk)
     entry.clueChain = clueChain
-    entry.clueNote = { ...clueNote, translations: keyTranslations }
+    const finalClueNote = entry.customClueNote
+        ? { before: entry.customClueNote.before, word: keyTranslations.uk, after: entry.customClueNote.after }
+        : clueNote
+    entry.clueNote = { ...finalClueNote, translations: keyTranslations }
 
     const seamTmpl = IN_TEXT_SEAM_TEMPLATES[hashSlug(`${entry.slug}:seam`) % IN_TEXT_SEAM_TEMPLATES.length]
-    entry.inTextSeam = seamTmpl(targetTitle, keyTranslations.uk)
+    entry.inTextSeam = entry.customInTextSeam
+        ? { before: entry.customInTextSeam.before, word: keyTranslations.uk, after: entry.customInTextSeam.after }
+        : seamTmpl(targetTitle, keyTranslations.uk)
+    delete entry.customClueNote
+    delete entry.customInTextSeam
     delete entry.keyWord
 }
 

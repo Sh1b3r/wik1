@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
     AFFINE_VALID_A,
     MACHINE_CIPHERS,
@@ -11,14 +11,14 @@ import {
     getSelfEncodedCipherName,
     scoreReadability,
 } from '../utils/ciphers.js'
-import { findExactArticleMatch, searchArticles } from '../data/catalog.js'
+import { findExactArticleMatch, getIndexEntry, searchArticles } from '../data/catalog.js'
 import {
     SECTOR_KEYS,
+    getArchiveProgression,
     getCollectedSectorKeys,
     isFinaleUnlocked,
     tryOmegaOverride,
 } from '../data/argNetwork.js'
-import { withFriction } from '../utils/friction.js'
 import FinaleSec00 from '../components/FinaleSec00.jsx'
 
 const ROMAN_STAGES = ['I', 'II', 'III']
@@ -110,6 +110,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
     const collectedKeys = getCollectedSectorKeys()
     const collectedKeyIds = new Set(collectedKeys.map((k) => k.id))
     const finaleOpen = isFinaleUnlocked()
+    const progression = getArchiveProgression()
 
     const updateStage = (idx, patch) => {
         setStages((prev) =>
@@ -254,21 +255,21 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                     <button
                         type="button"
                         className={activeTab === 'workbench' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={withFriction('terminal-tab-workbench', () => setActiveTab('workbench'), { group: 'terminal-tabs', groupLimit: 1 })}
+                        onClick={() => setActiveTab('workbench')}
                     >
                         [ I · Дешифратор ]
                     </button>
                     <button
                         type="button"
                         className={activeTab === 'map' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={withFriction('terminal-tab-map', () => setActiveTab('map'), { group: 'terminal-tabs', groupLimit: 1 })}
+                        onClick={() => setActiveTab('map')}
                     >
                         [ II · Сектори ({collectedKeys.length}/{SECTOR_KEYS.length}) ]
                     </button>
                     <button
                         type="button"
                         className={activeTab === 'sec00' ? 'retro-btn active' : 'retro-btn'}
-                        onClick={withFriction('terminal-tab-sec00', () => setActiveTab('sec00'), { group: 'terminal-tabs', groupLimit: 1 })}
+                        onClick={() => setActiveTab('sec00')}
                     >
                         [ III · /sec-00/ {finaleOpen ? '★' : ''} ]
                     </button>
@@ -422,7 +423,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                             <button
                                 type="button"
                                 className="retro-btn"
-                                onClick={withFriction('terminal-add-stage', addStage, { group: 'terminal-actions', groupLimit: 1, maxClicks: 4 })}
+                                onClick={addStage}
                                 disabled={stages.length >= 3}
                             >
                                 [ + Крок ]
@@ -438,7 +439,7 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                             <button
                                 type="button"
                                 className="retro-btn"
-                                onClick={withFriction('terminal-clear', () => { setInputText(''); setScanResults(null) }, { group: 'terminal-actions', groupLimit: 1, maxClicks: 10 })}
+                                onClick={() => { setInputText(''); setScanResults(null) }}
                             >
                                 [ Очистити ]
                             </button>
@@ -517,23 +518,61 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                 {activeTab === 'map' && (
                     <fieldset className="sec00-fieldset">
                         <legend className="sec00-legend">
-                            {collectedKeys.length} / {SECTOR_KEYS.length}
+                            Карта розслідування · {collectedKeys.length} / {SECTOR_KEYS.length}
                         </legend>
+                        <p className="sector-board-intro">
+                            Щоб відкрити <code>/sec-00/</code> та частоту <code>0000.00 kHz</code>, достатньо зібрати{' '}
+                            <strong>7 ключів секторів</strong> (по одному в кожному розділі). Решта зашифрованих статей — додаткові гілки й чорні фрагменти архіву.
+                        </p>
                         <div className="sector-keys-grid">
-                            {SECTOR_KEYS.map((sk) => {
-                                const has = collectedKeyIds.has(sk.id)
+                            {progression.sectors.map((sec) => {
+                                const has = collectedKeyIds.has(sec.keyId)
+                                const anchorEntry = getIndexEntry(sec.anchorSlug)
+                                const midEntry = getIndexEntry(sec.entrySlug)
+                                const keyEntry = getIndexEntry(sec.keystoneSlug)
                                 return (
-                                    <div key={sk.id} className={has ? 'sector-key-card unlocked' : 'sector-key-card'}>
+                                    <div key={sec.keyId} className={has ? 'sector-key-card unlocked' : 'sector-key-card'}>
                                         <div className="sector-key-head">
-                                            <strong>{sk.id}</strong>
+                                            <strong>{sec.keyId} · {sec.label}</strong>
                                         </div>
                                         <div className="sector-key-token">
-                                            {has ? `✓ ${sk.token}` : '[ ??? ]'}
+                                            {has ? `✓ ${sec.token}` : '[ ??? ]'}
+                                        </div>
+                                        <div className="sector-step-row">
+                                            {has ? (
+                                                <>
+                                                    ✓ Ключ зафіксовано:{' '}
+                                                    <Link to={`/article/${sec.keystoneSlug}`}>
+                                                        {keyEntry?.id || sec.keystoneSlug}
+                                                    </Link>
+                                                </>
+                                            ) : sec.entryUnlocked ? (
+                                                <>
+                                                    ◐ Гілку відкрито — шукай підказку у{' '}
+                                                    <Link to={`/article/${sec.entrySlug}`}>
+                                                        {midEntry?.id || sec.entrySlug}
+                                                    </Link>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    ○ Почати зі статті:{' '}
+                                                    <Link to={`/article/${sec.anchorSlug}`}>
+                                                        {anchorEntry?.id || sec.anchorSlug}
+                                                    </Link>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 )
                             })}
                         </div>
+                        {finaleOpen && (
+                            <div style={{ marginTop: '12px' }}>
+                                <Link to="/frequency" className="retro-btn" style={{ display: 'inline-block', textDecoration: 'none' }}>
+                                    [ ⌁ ПЕРЕЙТИ НА ЧАСТОТУ 0000.00 kHz ]
+                                </Link>
+                            </div>
+                        )}
                     </fieldset>
                 )}
 

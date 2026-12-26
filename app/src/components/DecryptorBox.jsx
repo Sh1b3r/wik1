@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { tryUnlockArticle } from '../data/argNetwork.js'
 import { getSelfEncodedCipherName } from '../utils/ciphers.js'
-import { shouldResistClick } from '../utils/friction.js'
 
 export default function DecryptorBox({ config, onUnlocked }) {
     const [keyInput, setKeyInput] = useState('')
@@ -13,9 +12,6 @@ export default function DecryptorBox({ config, onUnlocked }) {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        if (shouldResistClick(`decryptor-submit-${config.slug}`, { maxClicks: 3 })) {
-            return
-        }
         const result = tryUnlockArticle(config.slug, keyInput)
         if (!result.ok) {
             setMismatch(true)

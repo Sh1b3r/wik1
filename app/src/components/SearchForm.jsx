@@ -4,7 +4,6 @@ import { searchArticles, findExactArticleMatch, getCategoryMeta } from '../data/
 import { searchPlaceholders } from '../data/fun.js'
 import { pick } from '../utils/random.js'
 import { pickDriftedUiText } from '../utils/localeDrift.js'
-import { withFriction } from '../utils/friction.js'
 
 export default function SearchForm({ open, onNavigate }) {
     const [query, setQuery] = useState('')
@@ -43,7 +42,6 @@ export default function SearchForm({ open, onNavigate }) {
         navigate(`/article/${slug}`)
     }
 
-    const EXACT_FREQUENCY_TRIGGERS = ['частота', 'телеграф', 'frequency', 'sos']
     const SUBSTRING_FREQUENCY_TRIGGERS = ['0000 khz', '0000.00', '0000.00 khz']
 
     const submit = () => {
@@ -54,10 +52,7 @@ export default function SearchForm({ open, onNavigate }) {
         }
 
         const lowerVal = value.toLowerCase().replace(/\s+/g, ' ')
-        if (
-            EXACT_FREQUENCY_TRIGGERS.includes(lowerVal) ||
-            SUBSTRING_FREQUENCY_TRIGGERS.some((kw) => lowerVal.includes(kw))
-        ) {
+        if (SUBSTRING_FREQUENCY_TRIGGERS.some((kw) => lowerVal.includes(kw))) {
             setQuery('')
             setError('')
             setDropdownOpen(false)
@@ -115,7 +110,7 @@ export default function SearchForm({ open, onNavigate }) {
                 className="retro-btn search-go-btn"
                 id="search-button"
                 aria-label="Пошук"
-                onClick={withFriction('search-submit', submit, { maxClicks: 8 })}
+                onClick={submit}
             >
                 Знайти
             </button>

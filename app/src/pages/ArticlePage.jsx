@@ -7,9 +7,12 @@ import {
     getRelatedArticles,
 } from '../data/catalog.js'
 import {
+    getArchiveProgression,
     getEncryptedConfig,
     getCluesHostedInArticle,
     getEmbeddedSeamsForArticle,
+    getEscalationNotice,
+    getObserverProfile,
     isArticleUnlocked,
     getClearArchiveMode,
     pickBlockCipher,
@@ -19,12 +22,12 @@ import { encryptSegments, encryptTextBySpec } from '../utils/ciphers.js'
 import { mistakes } from '../data/fun.js'
 import { pick } from '../utils/random.js'
 import { recordDiscoveredArchive, resolveArchiveSlug } from '../utils/anomaly.js'
+import { playHiddenEntryPulse, playUnlockRelaySound } from '../utils/radioSynth.js'
 import {
     localizeKeyWord,
     pickDriftedUiText,
     pickArticleDriftFragment,
 } from '../utils/localeDrift.js'
-import { withFriction } from '../utils/friction.js'
 import RichText from '../components/RichText.jsx'
 import CipherText from '../components/CipherText.jsx'
 import DecryptorBox from '../components/DecryptorBox.jsx'
@@ -79,6 +82,7 @@ export default function ArticlePage() {
                 }
                 if (loaded?.hidden) {
                     recordDiscoveredArchive(loaded.slug)
+                    playHiddenEntryPulse()
                 }
             })
             .catch(() => {
@@ -148,6 +152,17 @@ export default function ArticlePage() {
         () => (article ? getCategoryMeta(article.category) : null),
         [article]
     )
+
+    const progression = useMemo(() => getArchiveProgression(), [unlockVersion, slug])
+    const escalationNote = useMemo(() => {
+        if (progression.act < 2 || !article || article.hidden) return null
+        return getEscalationNotice(
+            progression.act,
+            getObserverProfile().id,
+            progression.keysCount,
+            progression.unlockedCount
+        )
+    }, [progression, article])
 
     if (!indexEntry && !loading) {
         return (
@@ -271,6 +286,7 @@ export default function ArticlePage() {
                         key={encryptedConfig.slug}
                         config={encryptedConfig}
                         onUnlocked={(rewardKey, clusterPeers) => {
+                            playUnlockRelaySound()
                             if (rewardKey) setRewardToast(rewardKey)
                             if (Array.isArray(clusterPeers) && clusterPeers.length > 0) {
                                 setUnlockedPeers(clusterPeers)
@@ -278,6 +294,20 @@ export default function ArticlePage() {
                             setUnlockVersion((v) => v + 1)
                         }}
                     />
+                )}
+
+                {encryptedConfig && isUnlocked && rewardToast && (
+                    <div className="keystone-stamp-banner" role="status">
+                        <span>
+                            ★ ЗАФІКСОВАНО КЛЮЧ СЕКТОРА: <strong>{rewardToast.id} // {rewardToast.token}</strong>{' '}
+                            ({progression.keysCount}/{progression.totalKeys})
+                        </span>
+                        <Link to={progression.keysCount >= progression.totalKeys ? '/sec-00' : '/terminal'} className="keystone-stamp-link">
+                            {progression.keysCount >= progression.totalKeys
+                                ? '[ → ВІДКРИТИ /sec-00/ ]'
+                                : '[ → Карта секторів ]'}
+                        </Link>
+                    </div>
                 )}
 
                 {encryptedConfig && isUnlocked && unlockedPeers.length > 0 && (
@@ -296,19 +326,18 @@ export default function ArticlePage() {
 
                 {encryptedConfig && isUnlocked && (
                     <div className="quiet-raw-toggle-row">
-                        {rewardToast && (
-                            <span className="decryptor-reward-quiet">
-                                Зафіксовано фрагмент: {rewardToast.id} // {rewardToast.token}
-                            </span>
-                        )}
                         <button
                             type="button"
                             className="quiet-link-btn"
-                            onClick={withFriction('article-raw-toggle', () => setShowCipherRaw((v) => !v), { maxClicks: 10 })}
+                            onClick={() => setShowCipherRaw((v) => !v)}
                         >
                             {showCipherRaw ? '[ читати ]' : '[ оригінал ]'}
                         </button>
                     </div>
+                )}
+
+                {!displayEncrypted && escalationNote && (
+                    <div className="archive-escalation-note">{escalationNote}</div>
                 )}
 
                 {!displayEncrypted && cluesHosted.length > 0 && (

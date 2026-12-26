@@ -11,6 +11,11 @@ import {
     retroBadgePool,
     randomHitCounter,
 } from '../data/fun.js'
+import {
+    getArchiveProgression,
+    getEscalationNotice,
+    getObserverProfile,
+} from '../data/argNetwork.js'
 import { MutatingText, RouletteNumber } from './MutatingSlot.jsx'
 import ScrambleLink from './ScrambleLink.jsx'
 
@@ -37,6 +42,10 @@ export default function Footer() {
     const [edited, setEdited] = useState(createEditedState)
     const [hitCount, setHitCount] = useState(() => randomHitCounter())
     const [visitorLabel, setVisitorLabel] = useState(() => pickDriftedUiText('footerVisitor', { driftChance: 0.22 }))
+    const [escalationLine, setEscalationLine] = useState(() => {
+        const p = getArchiveProgression()
+        return getEscalationNotice(p.act, getObserverProfile().id, p.keysCount, p.unlockedCount)
+    })
     const [animFlags, setAnimFlags] = useState(() => ({
         text: pickMinoritySet(FOOTER_TEXT_KEYS, { rate: 0.3 }),
         nums: pickMinoritySet(FOOTER_NUM_KEYS, { rate: 0.28 }),
@@ -45,6 +54,8 @@ export default function Footer() {
     useEffect(() => {
         setEdited(createEditedState())
         setHitCount(randomHitCounter())
+        const p = getArchiveProgression()
+        setEscalationLine(getEscalationNotice(p.act, getObserverProfile().id, p.keysCount, p.unlockedCount))
     }, [location.pathname])
 
     useEffect(() => {
@@ -59,13 +70,15 @@ export default function Footer() {
                 setVisitorLabel(pickDriftedUiText('footerVisitor', { driftChance: 0.4 }))
             }
             setEdited((prev) => {
+                const p = getArchiveProgression()
+                setEscalationLine(getEscalationNotice(p.act, getObserverProfile().id, p.keysCount, p.unlockedCount))
                 const keys = ['hour', 'minute', 'day', 'month', 'year', 'parsoid']
                 const toMutate = Math.random() < 0.5 ? 1 : 2
                 const next = { ...prev }
                 for (let k = 0; k < toMutate; k++) {
                     const field = pick(keys)
-                    if (field === 'hour') next.hour = String(randomInt(49))
-                    else if (field === 'minute') next.minute = String(randomInt(99)).padStart(2, '0')
+                    if (field === 'hour') next.hour = p.act >= 3 && Math.random() < 0.35 ? '00' : String(randomInt(49))
+                    else if (field === 'minute') next.minute = p.act >= 3 && Math.random() < 0.35 ? '61' : String(randomInt(99)).padStart(2, '0')
                     else if (field === 'day') next.day = String(randomInt(365))
                     else if (field === 'month') next.month = pick(months)
                     else if (field === 'year') next.year = String(randomInt(3000))
@@ -106,6 +119,9 @@ export default function Footer() {
                 . Сторінку було відрендерено за допомогою{' '}
                 <MutatingText value={edited.parsoid} animated={animFlags.text.has('parsoid')} className="parsoid" />.
             </p>
+            {escalationLine && (
+                <div className="footer-escalation-line">{escalationLine}</div>
+            )}
             <div className="retro-hit-row">
                 <MutatingText
                     value={visitorLabel}

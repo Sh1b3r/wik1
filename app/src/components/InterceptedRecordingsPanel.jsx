@@ -132,13 +132,22 @@ export default function InterceptedRecordingsPanel() {
                             <span className="intercept-stamp">{item.stamp}</span>
                         </div>
                         <p className="intercept-transcript">{item.transcript}</p>
-                        <button
-                            type="button"
-                            className="retro-btn"
-                            onClick={() => toggleSynthetic(item.id, item.presetIndex)}
-                        >
-                            {playingId === item.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ ]'}
-                        </button>
+                        {item.audioPath ? (
+                            <audio
+                                controls
+                                preload="metadata"
+                                src={`${import.meta.env.BASE_URL}${item.audioPath}`}
+                                className="intercept-audio"
+                            />
+                        ) : (
+                            <button
+                                type="button"
+                                className="retro-btn"
+                                onClick={() => toggleSynthetic(item.id, item.presetIndex)}
+                            >
+                                {playingId === item.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ ]'}
+                            </button>
+                        )}
                     </article>
                 ))}
             </div>

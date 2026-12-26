@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import WikiLink from './WikiLink.jsx'
 import { scrambleText, checkPrefersReducedMotion } from '../utils/anomaly.js'
+import { playUnlockRelaySound } from '../utils/radioSynth.js'
 import { getIndexEntry } from '../data/catalog.js'
 import {
     isArticleUnlocked,
@@ -120,6 +121,7 @@ function RedactedBar({ segment, unlockVersion = 0, onRedactionUnlock }) {
         setLocalUnlocked(true)
         setPopoverOpen(false)
         setGuess('')
+        playUnlockRelaySound()
         if (onRedactionUnlock) onRedactionUnlock(res)
     }
 
@@ -225,6 +227,7 @@ function CipherInline({ decoded, cipher }) {
         setPopoverOpen(false)
         setGuess('')
         saveSolvedInlineChip(cipher)
+        playUnlockRelaySound()
         animateTo(decoded)
     }
 

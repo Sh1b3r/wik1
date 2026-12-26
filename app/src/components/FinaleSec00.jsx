@@ -12,7 +12,6 @@ import {
 } from '../data/argNetwork.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
 import { getDetectedLocaleCode } from '../utils/localeDrift.js'
-import { withFriction } from '../utils/friction.js'
 import { HIDDEN_INDEX } from '../data/catalog.js'
 
 const TRANSMISSION_LINES = [
@@ -173,7 +172,7 @@ export default function FinaleSec00() {
                     <button
                         type="button"
                         className="retro-btn"
-                        onClick={withFriction('sec00-radio', toggleRadio, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
+                        onClick={toggleRadio}
                     >
                         {playing ? '[ ■ ЗУПИНИТИ ЕФІР 0000 кГц ]' : '[ ▶ УВІМКНУТИ ЕФІР 0000 кГц ]'}
                     </button>
@@ -232,7 +231,7 @@ export default function FinaleSec00() {
                     <button
                         type="button"
                         className="retro-btn"
-                        onClick={withFriction('sec00-cert', downloadCertificate, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
+                        onClick={downloadCertificate}
                     >
                         [ ЗБЕРЕГТИ ЗРІЗ (.TXT) ]
                     </button>
@@ -249,7 +248,7 @@ export default function FinaleSec00() {
                 <button
                     type="button"
                     className="retro-btn"
-                    onClick={withFriction('sec00-clear-mode', handleToggleClearMode, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
+                    onClick={handleToggleClearMode}
                 >
                     {clearMode
                         ? '[ ✓ РЕЖИМ ЧИСТОГО ЧИТАННЯ УВІМКНЕНО — ВИМКНУТИ ]'

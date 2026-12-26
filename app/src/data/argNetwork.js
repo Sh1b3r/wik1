@@ -283,6 +283,61 @@ export function isFinaleUnlocked() {
     return isFinaleOverrideActive() || getCollectedSectorKeys().length >= SECTOR_KEYS.length
 }
 
+export const SECTOR_SPINE = [
+    { keyId: 'KEY-01', sector: 'SEC-01', label: 'Космос і час', anchorSlug: 'fermi-paradox', entrySlug: 'oumuamua', keystoneSlug: 'vela-incident', token: 'VELA-79' },
+    { keyId: 'KEY-02', sector: 'SEC-02', label: 'Океан і Земля', anchorSlug: 'mariana-trench', entrySlug: 'upsweep-sound', keystoneSlug: 'lake-vostok', token: 'VOSTOK-15' },
+    { keyId: 'KEY-03', sector: 'SEC-03', label: 'Шифри й книги', anchorSlug: 'phaistos', entrySlug: 'rohonc-codex', keystoneSlug: 'kryptos', token: 'KRYPTOS-K4' },
+    { keyId: 'KEY-04', sector: 'SEC-04', label: 'Зникнення', anchorSlug: 'mary-celeste', entrySlug: 'flannan-isles', keystoneSlug: 'somerton-man', token: 'TAMAM-48' },
+    { keyId: 'KEY-05', sector: 'SEC-05', label: 'Радіо та інтернет', anchorSlug: 'conet-project', entrySlug: 'uvb76', keystoneSlug: 'cicada-3301', token: 'CICADA-3301' },
+    { keyId: 'KEY-06', sector: 'SEC-06', label: 'Артефакти', anchorSlug: 'gobekli-tepe', entrySlug: 'derinkuyu', keystoneSlug: 'piri-reis-map', token: 'PIRI-1513' },
+    { keyId: 'KEY-07', sector: 'SEC-07', label: 'Біологія і розум', anchorSlug: 'dancing-plague-1518', entrySlug: 'taos-hum', keystoneSlug: 'blindsight', token: 'V1-SHADOW' },
+]
+
+export function getArchiveProgression() {
+    const unlockedSet = new Set(getUnlockedArticles())
+    const keysCount = getCollectedSectorKeys().length
+    const unlockedCount = unlockedSet.size
+    const override = isFinaleOverrideActive()
+
+    let act = 0
+    if (override || keysCount >= SECTOR_KEYS.length) act = 4
+    else if (keysCount >= 5) act = 3
+    else if (keysCount >= 3) act = 2
+    else if (keysCount >= 1 || unlockedCount >= 2) act = 1
+
+    const sectors = SECTOR_SPINE.map((s) => ({
+        ...s,
+        entryUnlocked: unlockedSet.has(s.entrySlug),
+        keystoneUnlocked: unlockedSet.has(s.keystoneSlug),
+    }))
+    const nextRecommendedSector = sectors.find((s) => !s.keystoneUnlocked) || null
+
+    return {
+        keysCount,
+        totalKeys: SECTOR_KEYS.length,
+        unlockedCount,
+        totalEncrypted: ENCRYPTED_ARTICLES.length,
+        act,
+        override,
+        sectors,
+        nextRecommendedSector,
+    }
+}
+
+export function getEscalationNotice(act, profileId, keysCount, unlockedCount) {
+    if (act <= 0) return null
+    if (act === 1) {
+        return `Зріз ${profileId}: індекс помітив повторюване читання (відкрито ${unlockedCount}, ключів ${keysCount}/7).`
+    }
+    if (act === 2) {
+        return `Зауваження журналу для ${profileId}: свідки в цих статтях ніколи не існували — лишаються ще ${7 - keysCount} сектор(и).`
+    }
+    if (act === 3) {
+        return `Хвиля 0000.00 kHz реагує на сесію ${profileId} — залишився останній ривок (${keysCount}/7 ключів).`
+    }
+    return `Усі 7 ключів зафіксовано (${profileId}). Вузол /sec-00/ і частота 0000.00 kHz відкриті.`
+}
+
 export function getObserverProfile() {
     if (typeof window === 'undefined') {
         return { id: 'OBS-1998-0000', startedAt: '1998-11-22T00:00:00Z' }

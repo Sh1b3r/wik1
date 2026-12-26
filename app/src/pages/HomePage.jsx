@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ARTICLE_INDEX, HIDDEN_INDEX, CATEGORIES } from '../data/catalog.js'
+import { ARTICLE_INDEX, HIDDEN_INDEX, CATEGORIES, getIndexEntry } from '../data/catalog.js'
+import { getArchiveProgression } from '../data/argNetwork.js'
 import {
     months,
     weekdayArr,
@@ -54,24 +55,47 @@ export default function HomePage() {
         document.title = 'Вікіпедія'
     }, [])
 
-    const columns = useMemo(() => {
-        const selected = getRandomElementsWithMaxRepeat(
-            ARTICLE_INDEX,
-            LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT + BOTTOM_CARDS_LIMIT,
-            1
-        )
+    const progression = useMemo(() => getArchiveProgression(), [])
 
-        const bottom = selected.slice(LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT)
-        if (shouldTriggerAnomaly(0.1) && HIDDEN_INDEX.length > 0) {
+    const columns = useMemo(() => {
+        const picked = []
+        const usedSlugs = new Set()
+
+        const nextSec = progression.nextRecommendedSector || progression.sectors[0]
+        const anchorCard = nextSec ? getIndexEntry(nextSec.anchorSlug) : null
+        const entryCard = nextSec ? getIndexEntry(nextSec.entrySlug) : null
+
+        if (anchorCard) {
+            picked.push(anchorCard)
+            usedSlugs.add(anchorCard.slug)
+        }
+        if (entryCard && !usedSlugs.has(entryCard.slug)) {
+            picked.push(entryCard)
+            usedSlugs.add(entryCard.slug)
+        }
+
+        const pool = ARTICLE_INDEX.filter((a) => !usedSlugs.has(a.slug))
+        const need = Math.max(0, LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT + BOTTOM_CARDS_LIMIT - picked.length)
+        const fillers = getRandomElementsWithMaxRepeat(pool, need, 1)
+
+        // Ensure first left card is the readable anchor, first right card is the encrypted flagship
+        const left = [
+            ...(anchorCard ? [anchorCard] : []),
+            ...fillers.slice(0, LEFT_CARDS_LIMIT - (anchorCard ? 1 : 0)),
+        ]
+        const leftUsed = LEFT_CARDS_LIMIT - (anchorCard ? 1 : 0)
+        const right = [
+            ...(entryCard ? [entryCard] : []),
+            ...fillers.slice(leftUsed, leftUsed + RIGHT_CARDS_LIMIT - (entryCard ? 1 : 0)),
+        ]
+        const rightUsed = leftUsed + RIGHT_CARDS_LIMIT - (entryCard ? 1 : 0)
+        const bottom = fillers.slice(rightUsed, rightUsed + BOTTOM_CARDS_LIMIT)
+        if (bottom.length > 0 && shouldTriggerAnomaly(0.1) && HIDDEN_INDEX.length > 0) {
             bottom[0] = pick(HIDDEN_INDEX)
         }
 
-        return {
-            left: selected.slice(0, LEFT_CARDS_LIMIT),
-            right: selected.slice(LEFT_CARDS_LIMIT, LEFT_CARDS_LIMIT + RIGHT_CARDS_LIMIT),
-            bottom,
-        }
-    }, [])
+        return { left, right, bottom }
+    }, [progression])
 
     const [heroState, setHeroState] = useState(createInitialHeroState)
     const [animFlags, setAnimFlags] = useState(() => ({
@@ -164,6 +188,32 @@ export default function HomePage() {
                             з них активні останнього місяця
                         </p>
                     </div>
+                </div>
+                <div className="home-hook-bar">
+                    {progression.act >= 4 ? (
+                        <>
+                            Службова примітка індексу: усі 7 секторів розкрито — вузол{' '}
+                            <Link to="/sec-00">/sec-00/</Link> та частота{' '}
+                            <Link to="/frequency">0000.00 kHz</Link> активні.
+                        </>
+                    ) : progression.nextRecommendedSector ? (
+                        <>
+                            Службова примітка індексу: у статті «
+                            <Link to={`/article/${progression.nextRecommendedSector.entryUnlocked ? progression.nextRecommendedSector.entrySlug : progression.nextRecommendedSector.anchorSlug}`}>
+                                {getIndexEntry(progression.nextRecommendedSector.entryUnlocked ? progression.nextRecommendedSector.entrySlug : progression.nextRecommendedSector.anchorSlug)?.id || progression.nextRecommendedSector.anchorSlug}
+                            </Link>
+                            » зафіксовано сторонній фрагмент, відсутній у друкованому оригіналі.{' '}
+                            <Link to={`/article/${progression.nextRecommendedSector.entryUnlocked ? progression.nextRecommendedSector.entrySlug : progression.nextRecommendedSector.anchorSlug}`}>
+                                [ → Перевірити запис ]
+                            </Link>
+                            {progression.unlockedCount >= 1 && (
+                                <>
+                                    {' · '}
+                                    <Link to="/terminal">[ Карта секторів: {progression.keysCount}/7 ]</Link>
+                                </>
+                            )}
+                        </>
+                    ) : null}
                 </div>
             </div>
 

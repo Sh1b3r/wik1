@@ -4079,3 +4079,94 @@ footer p {
     overflow-wrap: anywhere;
     color: #000000;
 }
+
+/* ==========================================================================
+   7-АКТОВА ПРОГРЕСІЯ, КАРТА СЕКТОРІВ, ПЕРШИЙ ГАЧОК ТА ШЛЮЗ /frequency
+   ========================================================================== */
+
+.home-hook-bar {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #f2f2f2;
+    border: 1px solid #808080;
+    border-radius: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #000000;
+}
+
+.home-hook-bar a {
+    color: #0000ee;
+    text-decoration: underline;
+}
+
+.home-hook-bar a:visited {
+    color: #551a8b;
+}
+
+.keystone-stamp-banner {
+    margin: 14px 0 8px;
+    padding: 8px 12px;
+    background: #f2f2f2;
+    border: 2px solid #000000;
+    border-radius: 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+    color: #000000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.keystone-stamp-link {
+    color: #0000ee;
+    text-decoration: underline;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.archive-escalation-note {
+    margin-top: 12px;
+    padding: 5px 8px;
+    border-top: 1px dotted #808080;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: #333333;
+}
+
+.footer-escalation-line {
+    margin: 6px 0;
+    padding: 3px 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.76rem;
+    color: #222222;
+    border-top: 1px dotted #999999;
+}
+
+.sector-board-intro {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #000000;
+}
+
+.sector-step-row {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dotted #a0a0a0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: #111111;
+}
+
+.frequency-locked-box {
+    background: #f2f2f2;
+    border: 1px solid #808080;
+    border-radius: 0;
+    padding: 14px 16px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: #000000;
+}

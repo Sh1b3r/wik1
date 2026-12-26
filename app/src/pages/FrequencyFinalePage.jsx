@@ -9,10 +9,15 @@ import {
 } from '../utils/voiceArchive.js'
 import {
     playCwBeep,
-    speakIncomingResponse,
     unlockRadioAudio,
 } from '../utils/radioSynth.js'
-import { getObserverProfile } from '../data/argNetwork.js'
+import {
+    SECTOR_KEYS,
+    getCollectedSectorKeys,
+    getObserverProfile,
+    isFinaleUnlocked,
+    tryOmegaOverride,
+} from '../data/argNetwork.js'
 
 const FREQUENCY_LABEL = '0000.00 kHz'
 const MAX_RECORD_MS = 15000
@@ -51,8 +56,12 @@ export default function FrequencyFinalePage() {
     const [responsePlaying, setResponsePlaying] = useState(false)
     const [interceptCount, setInterceptCount] = useState(PREEXISTING_INTERCEPTS.length)
     const [lastSavedMode, setLastSavedMode] = useState(null)
-    const [responseWavUrl, setResponseWavUrl] = useState('')
+    const [responseWavUrl, setResponseWavUrl] = useState(`${import.meta.env.BASE_URL}audio/response-0000.wav`)
     const [lastSavedAudioUrl, setLastSavedAudioUrl] = useState('')
+    const [finaleOpen, setFinaleOpen] = useState(() => isFinaleUnlocked())
+    const [overrideInput, setOverrideInput] = useState('')
+    const [overrideErr, setOverrideErr] = useState(false)
+    const fallbackBlobUrlRef = useRef('')
 
     const responseAudioRef = useRef(null)
     const canvasRef = useRef(null)
@@ -74,13 +83,10 @@ export default function FrequencyFinalePage() {
         loadInterceptRecordings().then((list) => {
             setInterceptCount(PREEXISTING_INTERCEPTS.length + list.length)
         })
-
-        // Реальний WAV-файл відповіді для гарантованого відтворення через HTML5 <audio>
-        const blob = createIncomingResponseWavBlob()
-        const url = URL.createObjectURL(blob)
-        setResponseWavUrl(url)
         return () => {
-            try { URL.revokeObjectURL(url) } catch { /* ignore */ }
+            if (fallbackBlobUrlRef.current) {
+                try { URL.revokeObjectURL(fallbackBlobUrlRef.current) } catch { /* ignore */ }
+            }
         }
     }, [])
 
@@ -191,31 +197,38 @@ export default function FrequencyFinalePage() {
     }, [])
 
     const playResponseNow = () => {
-        if (speechStopRef.current) {
-            speechStopRef.current()
-            speechStopRef.current = null
-        }
-
         setResponsePlaying(true)
 
-        // 1. Гарантований HTML5 <audio> WAV-програвач
         const el = responseAudioRef.current
         if (el) {
             try {
                 el.currentTime = 0
-                el.volume = 0.9
+                el.volume = 0.92
                 const p = el.play()
                 if (p && typeof p.catch === 'function') p.catch(() => {})
             } catch { /* ignore */ }
         }
+    }
 
-        // 2. Озвучення тексту через Web Speech API (додатковий шар)
-        speechStopRef.current = speakIncomingResponse({
-            onEnded: () => {
-                setResponsePlaying(false)
-                speechStopRef.current = null
-            },
-        })
+    const handleResponseAudioError = () => {
+        if (fallbackBlobUrlRef.current) return
+        try {
+            const blob = createIncomingResponseWavBlob()
+            const url = URL.createObjectURL(blob)
+            fallbackBlobUrlRef.current = url
+            setResponseWavUrl(url)
+        } catch { /* ignore */ }
+    }
+
+    const handleOverrideSubmit = (e) => {
+        e.preventDefault()
+        if (tryOmegaOverride(overrideInput)) {
+            setOverrideErr(false)
+            setOverrideInput('')
+            setFinaleOpen(true)
+        } else {
+            setOverrideErr(true)
+        }
     }
 
     const triggerIncomingResponse = (modeLabel) => {
@@ -413,6 +426,56 @@ export default function FrequencyFinalePage() {
             ? "● З'ЄДНАННЯ ВСТАНОВЛЕНО"
             : '○ ОЧІКУВАННЯ СИГНАЛУ'
 
+    if (!finaleOpen) {
+        const collectedCount = getCollectedSectorKeys().length
+        return (
+            <main className="mw-content-container">
+                <div className="content frequency-terminal">
+                    <div className="frequency-header-row">
+                        <div>
+                            <h1 className="frequency-title">{FREQUENCY_LABEL} — НЕМАЄ НЕСУЧОЇ</h1>
+                            <div className="frequency-sub">USB · RX / TX · ЗАБЛОКОВАНО ({collectedCount} / {SECTOR_KEYS.length})</div>
+                        </div>
+                        <span className="frequency-status-lamp status-idle">○ НЕМАЄ СИГНАЛУ</span>
+                    </div>
+                    <div className="frequency-locked-box">
+                        <p style={{ marginTop: 0 }}>
+                            Частота <code>0000.00 kHz</code> не відповідає, доки не зібрано всі{' '}
+                            <strong>{SECTOR_KEYS.length} ключів секторів</strong> (зараз:{' '}
+                            <strong>{collectedCount} / {SECTOR_KEYS.length}</strong>).
+                        </p>
+                        <p>
+                            Відкрийте карту розслідування у{' '}
+                            <Link to="/terminal">Дешифраторі → [ II · Сектори ]</Link>, щоб побачити, які записи ведуть до ключів.
+                        </p>
+                        <form className="decryptor-inline-form" onSubmit={handleOverrideSubmit}>
+                            <input
+                                type="text"
+                                className="retro-input decryptor-input"
+                                placeholder="Або введіть код доступу…"
+                                value={overrideInput}
+                                onChange={(e) => {
+                                    setOverrideInput(e.target.value)
+                                    if (overrideErr) setOverrideErr(false)
+                                }}
+                                autoComplete="off"
+                            />
+                            <button type="submit" className="retro-btn">[ Підключитися ↵ ]</button>
+                            {overrideErr && <span className="decryptor-error-quiet">Немає несучої</span>}
+                        </form>
+                    </div>
+                    <div className="frequency-nav-back">
+                        <Link to="/terminal">Дешифратор</Link>
+                        {' · '}
+                        <Link to="/sec-00">/sec-00/</Link>
+                        {' · '}
+                        <Link to="/">Головна</Link>
+                    </div>
+                </div>
+            </main>
+        )
+    }
+
     return (
         <main className="mw-content-container">
             <div className="content frequency-terminal">
@@ -460,6 +523,7 @@ export default function FrequencyFinalePage() {
                             className="intercept-audio"
                             onPlay={() => setResponsePlaying(true)}
                             onEnded={() => setResponsePlaying(false)}
+                            onError={handleResponseAudioError}
                         />
                     </div>
                 </div>

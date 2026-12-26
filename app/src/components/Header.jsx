@@ -3,10 +3,12 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SearchForm from './SearchForm.jsx'
 import { ARTICLE_INDEX, HIDDEN_INDEX } from '../data/catalog.js'
 import {
+    getArchiveProgression,
     getEncryptedConfig,
     isArticleReadable,
     getEncodedSiteName,
     getHiddenDiscoveryPayload,
+    getObserverProfile,
 } from '../data/argNetwork.js'
 import {
     headerTaglines,
@@ -82,12 +84,25 @@ export default function Header() {
                 nums: pickMinoritySet(HEADER_NUM_KEYS, { rate: 0.28 }),
             })
             setBogus((prev) => {
+                const prog = getArchiveProgression()
+                const prof = getObserverProfile()
                 const next = { ...prev, archiveCount: randomSmallFakeCount() }
                 const count = Math.random() < 0.5 ? 1 : 2
                 for (let k = 0; k < count; k++) {
                     const field = pick(HEADER_TEXT_KEYS)
                     if (field === 'title') next.title = pick(wikiTitleVariants)
-                    else if (field === 'tagline') next.tagline = pick(headerTaglines)
+                    else if (field === 'tagline') {
+                        if (prog.act >= 1 && Math.random() < 0.45) {
+                            const whispers = prog.act >= 4
+                                ? [`/sec-00/ відкрито (${prof.id})`, '0000.00 kHz чекає на виклик', 'Свідків не існувало · 7/7']
+                                : prog.act >= 3
+                                    ? [`0000.00 kHz реагує (${prog.keysCount}/7)`, `Зріз ${prof.id}: лишився останній сектор`, 'Активна сесія: 1 людина']
+                                    : [`Зріз ${prof.id}: ${prog.keysCount}/7 ключів`, `Індекс утримує лише нерозгадане (${prog.keysCount}/7)`, 'Активна сесія: 1 людина']
+                            next.tagline = pick(whispers)
+                        } else {
+                            next.tagline = pick(headerTaglines)
+                        }
+                    }
                     else if (field === 'homeLabel') next.homeLabel = Math.random() < 0.35 ? pickDriftedUiText('navHome', { driftChance: 0.85 }) : pick(navVariants.home)
                     else if (field === 'decryptorLabel') next.decryptorLabel = Math.random() < 0.35 ? pickDriftedUiText('navTools', { driftChance: 0.85 }) : pick(navVariants.decryptor)
                     else if (field === 'randomLabel') next.randomLabel = Math.random() < 0.35 ? pickDriftedUiText('navRandom', { driftChance: 0.85 }) : pick(navVariants.random)
@@ -185,7 +200,7 @@ export default function Header() {
                             e.preventDefault()
                             goRandom()
                         },
-                        { alwaysPreventDefault: true }
+                        { alwaysPreventDefault: true, maxClicks: 2 }
                     )}
                 >
                     <MutatingText value={bogus.randomLabel} animated={animFlags.text.has('randomLabel')} />
