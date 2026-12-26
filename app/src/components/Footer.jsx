@@ -43,7 +43,7 @@ export default function Footer() {
         const next = dateClicks + 1
         if (next >= 3) {
             setDateClicks(0)
-            navigate('/article/archive-005')
+            navigate('/article/entry-32-13')
             return
         }
         setDateClicks(next)
@@ -77,14 +77,14 @@ export default function Footer() {
                         ))}
                     </span>
                 ))}
-                <Link to="/terminal" className="retro-badge-88 retro-badge-link">SEC-00<br />MIRROR 1998</Link>
+                <Link to="/terminal" className="retro-badge-88 retro-badge-link">MIRROR<br />1998</Link>
             </div>
             <div className="footer-a">
                 {footerLinks.map((label) => {
                     if (label === 'Статистика') {
                         return <Link key={label} to="/archive">{label}</Link>
                     }
-                    if (label === 'Індекс SEC-██') {
+                    if (label === '№ -0.00') {
                         return <Link key={label} to="/sec-00" className="footer-anomaly-link">{label}</Link>
                     }
                     return <a key={label} href="#/" onClick={(e) => e.preventDefault()}>{label}</a>

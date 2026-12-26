@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import RichText from './RichText.jsx'
-import { assetUrl } from '../utils/asset.js'
+import { assetUrl, isArchivalImageAllowed } from '../utils/asset.js'
 import { getEncryptedConfig, isArticleUnlocked, getClearArchiveMode } from '../data/argNetwork.js'
 import { encryptTextBySpec, segmentsToRawText } from '../utils/ciphers.js'
 
@@ -12,6 +12,8 @@ export default function WikiCard({ article, variant }) {
         ? encryptTextBySpec(segmentsToRawText(article.cardDescription).slice(0, 150), enc.cipherType, enc.cipherParam)
         : null
 
+    const showImage = isArchivalImageAllowed(article.cardImage)
+
     return (
         <div className={`grid-block-${variant}`} data-id={article.id}>
             <Link to={`/article/${article.slug}`}>{article.cardName}</Link>
@@ -19,7 +21,7 @@ export default function WikiCard({ article, variant }) {
                 <span className={isLocked ? 'block-desc encrypted-body-text' : 'block-desc'}>
                     {isLocked ? snippetText : <RichText segments={article.cardDescription} />}
                 </span>
-                {article.cardImage && (
+                {showImage && (
                     <img src={assetUrl(article.cardImage)} alt={article.cardName} className="block-img" />
                 )}
             </div>

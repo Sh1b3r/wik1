@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
     CATEGORIES,
-    HIDDEN_CATEGORY,
     HIDDEN_INDEX,
     searchArticles,
     getCategoryMeta,
@@ -30,7 +29,7 @@ export default function ArchivePage() {
     const [showDiscovered, setShowDiscovered] = useState(false)
 
     useEffect(() => {
-        document.title = 'Архів — Вікіпедія'
+        document.title = 'Покажчик статей — Вікіпедія'
         window.scrollTo(0, 0)
     }, [])
 
@@ -89,22 +88,22 @@ export default function ArchivePage() {
             <div className="content archive-page">
                 <div className="archive-header">
                     <div>
-                        <h1 title="Архів таємниць та аномалій">{fakeStats.heading}</h1>
+                        <h1 title="Покажчик статей">{fakeStats.heading}</h1>
                         <p className="archive-subtitle">
                             {currentCatMeta
-                                ? `${currentCatMeta.code} · ${currentCatMeta.name} — ${currentCatMeta.description}`
-                                : 'Повний каталог відомих нерозгаданих явищ, артефактів, шифрів, зникнень і прикордонних свідчень.'}
+                                ? `${currentCatMeta.name} — ${currentCatMeta.description}`
+                                : 'Алфавітний та тематичний перелік сторінок української Вікіпедії.'}
                         </p>
                     </div>
                     <div className="archive-stats-box">
-                        <div>Показано: <strong>{fakeStats.shown}</strong> із <strong>{fakeStats.total}</strong></div>
+                        <div>Сторінок: <strong>{fakeStats.shown}</strong> із <strong>{fakeStats.total}</strong></div>
                         <button
                             type="button"
                             className="archive-hidden-badge"
                             onClick={() => setShowDiscovered((v) => !v)}
-                            title="Приховані сектори"
+                            title="Невраховані сторінки"
                         >
-                            {HIDDEN_CATEGORY.code}: {discoveredEntries.length} / {fakeStats.hiddenDenominator}
+                            № -0.00: {discoveredEntries.length} / {fakeStats.hiddenDenominator}
                         </button>
                     </div>
                 </div>
@@ -112,7 +111,7 @@ export default function ArchivePage() {
                 {showDiscovered && (
                     <div className="archive-discovered-panel">
                         <div className="archive-discovered-title">
-                            Закритий сектор ({HIDDEN_CATEGORY.code}) — виявлені записи:
+                            Невраховані сторінки (поза алфавітним переліком):
                         </div>
                         {discoveredEntries.length === 0 ? (
                             <p className="archive-discovered-empty">
@@ -134,11 +133,11 @@ export default function ArchivePage() {
                     <input
                         type="text"
                         className="archive-filter-input retro-input"
-                        placeholder="Фільтр архіву..."
+                        placeholder="Пошук у переліку..."
                         value={localQuery}
                         onChange={handleQueryChange}
                     />
-                    <div className="archive-categories" role="tablist" aria-label="Категорії архіву">
+                    <div className="archive-categories" role="tablist" aria-label="Категорії">
                         <button
                             type="button"
                             role="tab"
@@ -157,7 +156,7 @@ export default function ArchivePage() {
                                 className={activeCat === cat.id ? 'archive-cat-pill active' : 'archive-cat-pill'}
                                 onClick={() => selectCategory(cat.id)}
                             >
-                                <span className="pill-code">{cat.code}</span> {cat.name} ({fakeStats.catCounts[idx]})
+                                {cat.name} ({fakeStats.catCounts[idx]})
                             </button>
                         ))}
                     </div>
@@ -165,7 +164,7 @@ export default function ArchivePage() {
 
                 {results.length === 0 ? (
                     <div className="archive-empty">
-                        За запитом «{localQuery}» записів не знайдено.
+                        За запитом «{localQuery}» сторінок не знайдено.
                     </div>
                 ) : (
                     <div className="archive-grid">
@@ -181,7 +180,6 @@ export default function ArchivePage() {
                             return (
                                 <article key={item.slug} className="archive-entry">
                                     <div className="archive-entry-meta">
-                                        <span className="archive-entry-code">{cat?.code || 'SEC'}</span>
                                         <span className="archive-entry-cat">{cat?.name || ''}</span>
                                     </div>
                                     <Link to={`/article/${item.slug}`} className="archive-entry-title">

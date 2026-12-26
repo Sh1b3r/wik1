@@ -14,8 +14,9 @@ import { getRandomElementsWithMaxRepeat, pick, randomInt } from '../utils/random
 import { shouldTriggerAnomaly, checkPrefersReducedMotion } from '../utils/anomaly.js'
 import WikiCard from '../components/WikiCard.jsx'
 
+// Симетрична сітка: рівна кількість карток у лівій та правій колонках
 const LEFT_CARDS_LIMIT = 5
-const RIGHT_CARDS_LIMIT = 6
+const RIGHT_CARDS_LIMIT = 5
 const BOTTOM_CARDS_LIMIT = 1
 
 export default function HomePage() {
@@ -89,18 +90,17 @@ export default function HomePage() {
                 </div>
             </div>
 
-            <nav className="home-categories-bar" aria-label="Розділи архіву">
+            <nav className="home-categories-bar" aria-label="Тематичні розділи">
                 <div className="home-categories-list">
                     {CATEGORIES.map((cat, idx) => (
                         <Link key={cat.id} to={`/archive?cat=${cat.id}`} className="home-category-chip">
-                            <span className="home-cat-code">{cat.code}</span>
                             <span>{cat.name}</span>
                             <span className="home-cat-count">({hero.catCounts[idx]})</span>
                         </Link>
                     ))}
                 </div>
                 <Link to="/archive" className="home-archive-all-link">
-                    Повний каталог архіву ({hero.totalArchiveLabel}) →
+                    Покажчик усіх статей ({hero.totalArchiveLabel}) →
                 </Link>
             </nav>
 

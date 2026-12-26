@@ -373,6 +373,8 @@ if (duplicates.length > 0) {
 // 3. Validate links, related slugs, and images
 const brokenLinks = []
 const brokenRelated = []
+const brokenRedactionKeys = []
+const standaloneRedactions = []
 const missingImages = []
 
 for (const article of allFullArticles) {
@@ -389,9 +391,15 @@ for (const article of allFullArticles) {
     }
     const scanSegments = (segments) => {
         if (!Array.isArray(segments)) return
+        if (segments.length === 1 && typeof segments[0] === 'object' && segments[0] !== null && 'r' in segments[0]) {
+            standaloneRedactions.push(article.slug)
+        }
         for (const seg of segments) {
             if (seg && typeof seg === 'object' && seg.to && !seenSlugs.has(seg.to)) {
                 brokenLinks.push(`${article.slug} -> to:${seg.to}`)
+            }
+            if (seg && typeof seg === 'object' && 'r' in seg && seg.keySlug && !seenSlugs.has(seg.keySlug)) {
+                brokenRedactionKeys.push(`${article.slug} -> keySlug:${seg.keySlug}`)
             }
         }
     }
@@ -405,8 +413,20 @@ for (const article of allFullArticles) {
 
 if (brokenLinks.length > 0) console.error('[ERROR] Broken { to } links:\n  ' + brokenLinks.join('\n  '))
 if (brokenRelated.length > 0) console.error('[ERROR] Broken related slugs:\n  ' + brokenRelated.join('\n  '))
+if (brokenRedactionKeys.length > 0) console.error('[ERROR] Broken { r, keySlug } refs:\n  ' + brokenRedactionKeys.join('\n  '))
+if (standaloneRedactions.length > 0) console.error('[ERROR] Standalone redaction paragraphs found in:\n  ' + standaloneRedactions.join('\n  '))
 if (missingImages.length > 0) console.error('[ERROR] Missing image files in app/public/:\n  ' + missingImages.join('\n  '))
-if (brokenLinks.length || brokenRelated.length || missingImages.length) process.exit(1)
+if (brokenLinks.length || brokenRelated.length || brokenRedactionKeys.length || standaloneRedactions.length || missingImages.length) process.exit(1)
+
+// 3b. Validate generated article lengths (midpoint target >= 1400 avg, >= 1100 min)
+const genPublic = allFullArticles.filter((a) => !a.hidden && a.source !== 'legacy')
+const genLen = (a) => (a.sections || []).reduce((acc, s) => acc + (s.paragraphs || []).reduce((pa, p) => pa + segmentsToPlainText(p).length, 0), 0)
+const genAvgLen = Math.round(genPublic.reduce((acc, a) => acc + genLen(a), 0) / genPublic.length)
+const shortGen = genPublic.filter((a) => genLen(a) < 1100)
+if (genAvgLen < 1400 || shortGen.length > 0) {
+    console.error(`[ERROR] Generated article length check failed: avg=${genAvgLen}, under1100=${shortGen.map((a) => a.slug).join(', ')}`)
+    process.exit(1)
+}
 
 const publicArticles = allFullArticles.filter((a) => !a.hidden)
 const hiddenArticles = allFullArticles.filter((a) => a.hidden)
@@ -612,5 +632,5 @@ export const HIDDEN_INDEX = ${JSON.stringify(hiddenArticles.map(toIndexEntry), n
 
 fs.writeFileSync(outIndexFile, indexFileContent, 'utf8')
 console.log(
-    `[OK] ${publicArticles.length} public articles, ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). 0 broken links, 0 duplicates, 0 cycles.`
+    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
 )

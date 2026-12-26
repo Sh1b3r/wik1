@@ -40,7 +40,7 @@ export default function Header() {
         const next = secretClicks + 1
         if (next >= 5) {
             setSecretClicks(0)
-            navigate('/article/archive-000')
+            navigate('/article/entry--0.00')
             return
         }
         setSecretClicks(next)
@@ -69,7 +69,7 @@ export default function Header() {
             <nav className="header-nav">
                 <Link to="/" title="Головна сторінка">{bogus.homeLabel}</Link>
                 <span className="retro-pipe">|</span>
-                <Link to="/archive" title="Архів">Архів ({bogus.archiveCount})</Link>
+                <Link to="/archive" title="Усі статті">Усі статті ({bogus.archiveCount})</Link>
                 <span className="retro-pipe">|</span>
                 <Link to="/terminal" title="Дешифратор">{bogus.decryptorLabel}</Link>
                 <span className="retro-pipe">|</span>

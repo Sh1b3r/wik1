@@ -15,7 +15,7 @@ export default function WikiLink({ to, children }) {
         const handleClick = (e) => {
             e.preventDefault()
             if (incrementRedLinkClicks(7)) {
-                navigate('/article/archive-001')
+                navigate('/article/entry-00-61')
                 return
             }
             setFlashing(true)

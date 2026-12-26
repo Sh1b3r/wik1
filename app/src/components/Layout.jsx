@@ -25,7 +25,7 @@ export default function Layout() {
             const matched = KONAMI_SEQUENCE.every((expected, idx) => next[idx] === expected)
             if (matched) {
                 bufferRef.current = []
-                navigate('/article/archive-002')
+                navigate('/article/entry-1986-inf')
             }
         }
 

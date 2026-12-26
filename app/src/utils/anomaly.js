@@ -2,21 +2,45 @@ const CIPHER_GLYPHS = '01░▒▓█#@$%&*+=?/:;~'
 const DISCOVERED_KEY = 'wiki_discovered_archives'
 const RED_LINK_CLICKS_KEY = 'wiki_red_link_clicks'
 
+// Сумісність зі старими посиланнями archive-00* -> нові символічні номери записів
+export const LEGACY_ARCHIVE_ALIASES = {
+    'archive-000': 'entry--0.00',
+    'archive-001': 'entry-00-61',
+    'archive-002': 'entry-1986-inf',
+    'archive-003': 'entry-4625-0',
+    'archive-004': 'entry--1-21',
+    'archive-005': 'entry-32-13',
+    'archive-006': 'entry-nan-0',
+    'archive-007': 'entry-404-999',
+}
+
 export const SECRET_SEARCH_KEYWORDS = {
-    parsoid: 'archive-006',
-    fnord: 'archive-006',
-    redacted: 'archive-006',
-    'спостерігач': 'archive-000',
-    '0000': 'archive-003',
-    'archive-000': 'archive-000',
-    'archive-001': 'archive-001',
-    'archive-002': 'archive-002',
-    'archive-003': 'archive-003',
-    'archive-004': 'archive-004',
-    'archive-005': 'archive-005',
-    'archive-006': 'archive-006',
-    'archive-007': 'archive-007',
-    '000': 'archive-000',
+    parsoid: 'entry-nan-0',
+    fnord: 'entry-nan-0',
+    redacted: 'entry-nan-0',
+    nan: 'entry-nan-0',
+    'спостерігач': 'entry--0.00',
+    '-0.00': 'entry--0.00',
+    '00:61': 'entry-00-61',
+    '32.13': 'entry-32-13',
+    '0000': 'entry-4625-0',
+    '4625.000': 'entry-4625-0',
+    '-1/21': 'entry--1-21',
+    '404.999': 'entry-404-999',
+    '000': 'entry--0.00',
+    'archive-000': 'entry--0.00',
+    'archive-001': 'entry-00-61',
+    'archive-002': 'entry-1986-inf',
+    'archive-003': 'entry-4625-0',
+    'archive-004': 'entry--1-21',
+    'archive-005': 'entry-32-13',
+    'archive-006': 'entry-nan-0',
+    'archive-007': 'entry-404-999',
+}
+
+export function resolveArchiveSlug(slug) {
+    if (!slug) return slug
+    return LEGACY_ARCHIVE_ALIASES[slug] || slug
 }
 
 export function scrambleText(text, revealRatio = 0) {

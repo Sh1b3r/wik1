@@ -2227,11 +2227,11 @@ footer {
 
 .encrypted-heading,
 .encrypted-body-text {
-    font-family: "Courier New", Courier, monospace;
-    letter-spacing: 0.02em;
-    color: #2b2b2b;
-    background: #f2f2ea;
-    padding: 2px 4px;
+    font-family: inherit;
+    letter-spacing: normal;
+    color: inherit;
+    background: transparent;
+    padding: 0;
 }
 
 /* Перехоплена маргіналія */
@@ -2532,4 +2532,206 @@ footer {
     color: #2b2b2b;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   PHASE 1: УНІФІКАЦІЯ, СИМЕТРІЯ, СТАРІННЯ, АРХІВНІ ФОТО ТА ЧОРНІ СМУГИ
+   ========================================================================== */
+
+:root {
+    --bg-page: #dfddd2;
+    --border-color: #969487;
+    --text-main: #181815;
+    --a-color: #0000cc;
+    --a-visited: #551a8b;
+    --a-red: #9e0b0f;
+    --surface: #fcfbf7;
+    --surface-muted: #eae8de;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    position: relative;
+}
+
+/* Легке старіння екрану/паперу (не заважає читанню і клікам) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9000;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(35, 30, 20, 0.018) 0px,
+            rgba(35, 30, 20, 0.018) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(ellipse at center, transparent 58%, rgba(40, 34, 22, 0.085) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        display: none;
+    }
+}
+
+/* Симетрична сітка головної сторінки (5 зліва / 5 справа) */
+.wiki-main-page-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .wiki-main-page-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Уніфікований вигляд карток та статей (без окремого бежевого фону для шифрів) */
+.main-card {
+    background-color: var(--surface);
+}
+
+.grid-block-left,
+.grid-block-right,
+.grid-block-bottom,
+.content,
+.archive-entry {
+    background-color: var(--surface);
+}
+
+/* Підзаголовок сторінки у стилі ранньої Вікіпедії */
+.wiki-site-sub {
+    font-size: 0.86rem;
+    color: #44423b;
+    font-style: italic;
+    margin-bottom: 6px;
+}
+
+.wiki-sub-cat {
+    font-style: normal;
+    color: #44423b;
+}
+
+/* Стандартизація зображень під архівний ранній веб */
+.block-img,
+.encyclopedia-card-image img,
+.wiki-thumb img {
+    filter: grayscale(78%) sepia(14%) contrast(1.08) brightness(0.96);
+    padding: 3px;
+    background: #f4f2e8;
+    border: 1px solid #8a887d;
+    border-radius: 0;
+    transition: filter 0.2s ease;
+}
+
+.block-img:hover,
+.encyclopedia-card-image img:hover,
+.wiki-thumb img:hover {
+    filter: grayscale(35%) sepia(8%) contrast(1.04) brightness(0.99);
+}
+
+.wiki-thumb {
+    margin: 0;
+    padding: 4px;
+    background: #f0eee5;
+    border: 1px solid #969487;
+    flex-shrink: 0;
+    max-width: 280px;
+}
+
+.wiki-thumb img {
+    display: block;
+    border: 1px solid #aaa89b;
+    padding: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+.wiki-thumb-caption {
+    font-size: 0.78rem;
+    color: #44423b;
+    padding: 4px 2px 1px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    .wiki-thumb {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+/* Звичайний список «Див. також» у стилі Вікіпедії */
+.wiki-see-also-section {
+    margin-top: 10px;
+}
+
+.wiki-see-also {
+    margin: 8px 0 4px 22px;
+    padding: 0;
+    list-style-type: disc;
+    line-height: 1.7;
+}
+
+.wiki-see-also li {
+    margin: 2px 0;
+}
+
+/* Суцільні чорні смуги цензури (вбудовані в абзаци) */
+.redacted-bar {
+    display: inline;
+    background-color: #0d0d0c;
+    color: #0d0d0c;
+    padding: 0 2px;
+    letter-spacing: -0.05em;
+    border-radius: 0;
+    user-select: none;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.92em;
+}
+
+.redacted-bar.permanent {
+    cursor: default;
+}
+
+.redacted-bar.locked {
+    cursor: help;
+}
+
+.redacted-bar.unlocked {
+    background-color: transparent;
+    color: var(--text-main);
+    letter-spacing: normal;
+    font-family: inherit;
+    font-size: inherit;
+    border-bottom: 1px dotted #555550;
+    user-select: text;
+    padding: 0;
+}
+
+.redacted-inline-note {
+    background-color: #f0eee5;
+    color: #33332d;
+    letter-spacing: normal;
+    font-size: 0.8em;
+    padding: 0 4px;
+    margin-left: 3px;
+    border: 1px dotted #888;
+}
+
+/* Тихі примітки під текстом — уніфікований паперовий тон */
+.marginalia-quiet-note,
+.decryptor-inline-bar {
+    background-color: transparent;
+    border-top: 1px dotted #969487;
+    border-bottom: 0;
+    padding: 8px 2px 2px;
 }

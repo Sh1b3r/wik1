@@ -15,17 +15,18 @@ import {
 import { encryptSegments, encryptTextBySpec } from '../utils/ciphers.js'
 import { mistakes } from '../data/fun.js'
 import { pick } from '../utils/random.js'
-import { recordDiscoveredArchive } from '../utils/anomaly.js'
+import { recordDiscoveredArchive, resolveArchiveSlug } from '../utils/anomaly.js'
 import RichText from '../components/RichText.jsx'
 import CipherText from '../components/CipherText.jsx'
 import DecryptorBox from '../components/DecryptorBox.jsx'
 import ClueMarginalia from '../components/ClueMarginalia.jsx'
-import { assetUrl } from '../utils/asset.js'
+import { assetUrl, isArchivalImageAllowed } from '../utils/asset.js'
 
 const SpeederViewer = lazy(() => import('../components/SpeederViewer.jsx'))
 
 export default function ArticlePage() {
-    const { slug } = useParams()
+    const { slug: rawSlug } = useParams()
+    const slug = useMemo(() => resolveArchiveSlug(rawSlug), [rawSlug])
     const indexEntry = useMemo(() => (slug ? getIndexEntry(slug) : null), [slug])
     const [article, setArticle] = useState(null)
     const [loading, setLoading] = useState(Boolean(indexEntry))
@@ -55,7 +56,7 @@ export default function ArticlePage() {
                 if (cancelled) return
                 setArticle(loaded)
                 setLoading(false)
-                document.title = loaded ? loaded.title : 'Вікіпедія'
+                document.title = loaded ? `${loaded.title} — Вікіпедія` : 'Вікіпедія'
                 if (loaded?.hidden) {
                     recordDiscoveredArchive(loaded.slug)
                 }
@@ -98,7 +99,7 @@ export default function ArticlePage() {
             <div className="main-card-container">
                 <div className="content">
                     <h1>{notFoundText}</h1>
-                    <p>Такої статті не існує. <Link to="/">Повернутися на головну</Link> або переглянути <Link to="/archive">архів</Link>.</p>
+                    <p>Такої статті не існує. <Link to="/">Повернутися на головну</Link> або переглянути <Link to="/archive">покажчик статей</Link>.</p>
                 </div>
             </div>
         )
@@ -108,7 +109,7 @@ export default function ArticlePage() {
         return (
             <div className="main-card-container">
                 <div className="content article-loading">
-                    <p className="article-loading-text">Звернення до архівного сектора…</p>
+                    <p className="article-loading-text">Завантаження сторінки…</p>
                 </div>
             </div>
         )
@@ -119,19 +120,20 @@ export default function ArticlePage() {
     return (
         <div className="main-card-container">
             <div className="content">
-                {article.hidden ? (
-                    <div className="archive-anomaly-banner">
-                        [СЕКТОР ЗАКРИТОГО АРХІВУ · {categoryMeta?.code || 'SEC-██'} · {article.slug.toUpperCase()}]
-                    </div>
-                ) : categoryMeta && (
-                    <nav className="article-breadcrumb" aria-label="Шлях у каталозі">
-                        <Link to="/archive">Архів</Link>
-                        <span className="breadcrumb-sep">/</span>
-                        <Link to={`/archive?cat=${categoryMeta.id}`}>
-                            {categoryMeta.code} · {categoryMeta.name}
-                        </Link>
-                    </nav>
-                )}
+                <div className="wiki-site-sub">
+                    <span>Матеріал з Вікіпедії — вільної енциклопедії.</span>
+                    {!article.hidden && categoryMeta && (
+                        <>
+                            {' '}
+                            <span className="wiki-sub-cat">
+                                Категорія: <Link to={`/archive?cat=${categoryMeta.id}`}>{categoryMeta.name}</Link>
+                            </span>
+                        </>
+                    )}
+                    {article.hidden && (
+                        <span className="wiki-sub-cat"> [{article.id}]</span>
+                    )}
+                </div>
 
                 {article.sections.map((section, i) => {
                     const headingText = displayEncrypted
@@ -149,6 +151,8 @@ export default function ArticlePage() {
                         )
                     })
 
+                    const showImg = isArchivalImageAllowed(section.image)
+
                     return (
                         <section key={i}>
                             <div>
@@ -163,10 +167,15 @@ export default function ArticlePage() {
                                 ) : (
                                     <h2>{headingText}</h2>
                                 )}
-                                {section.image ? (
+                                {showImg ? (
                                     <div className="encyclopedia-card-image">
                                         <div>{paragraphs}</div>
-                                        <img src={assetUrl(section.image)} alt={section.imageAlt || section.heading} />
+                                        <figure className="wiki-thumb">
+                                            <img src={assetUrl(section.image)} alt={section.imageAlt || section.heading} />
+                                            {section.imageAlt && (
+                                                <figcaption className="wiki-thumb-caption">{section.imageAlt}</figcaption>
+                                            )}
+                                        </figure>
                                     </div>
                                 ) : paragraphs}
                             </div>
@@ -214,28 +223,17 @@ export default function ArticlePage() {
                 )}
 
                 {related.length > 0 && (
-                    <section className="related-mysteries" aria-label="Пов'язані таємниці">
-                        <hr className="retro-hr" />
-                        <h2>Пов'язані таємниці</h2>
-                        <div className="related-mysteries-grid">
-                            {related.map((item) => {
-                                const relCat = getCategoryMeta(item.category)
-                                return (
-                                    <Link
-                                        key={item.slug}
-                                        to={`/article/${item.slug}`}
-                                        className={item.isAnomalyLink ? 'related-card related-card-anomaly' : 'related-card'}
-                                    >
-                                        <span className="related-card-code">
-                                            {item.isAnomalyLink ? 'SEC-██ // ANOMALY' : (relCat?.code || 'SEC')}
-                                        </span>
-                                        <span className="related-card-title">
-                                            {item.isAnomalyLink ? item.cardName : item.id}
-                                        </span>
+                    <section className="wiki-see-also-section" aria-label="Див. також">
+                        <h2>Див. також</h2>
+                        <ul className="wiki-see-also">
+                            {related.map((item) => (
+                                <li key={item.slug}>
+                                    <Link to={`/article/${item.slug}`}>
+                                        {item.isAnomalyLink ? item.id : item.id}
                                     </Link>
-                                )
-                            })}
-                        </div>
+                                </li>
+                            ))}
+                        </ul>
                     </section>
                 )}
             </div>

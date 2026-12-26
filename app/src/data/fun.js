@@ -4,7 +4,7 @@ export const months = [
     "липня", "серпня", "вересня", "жовтня", "листопада", "грудня",
     "0000", "іьхічф", "цщьщзш", "бштушу", "щч", "في مارس",
     "янтівк", "Jbmfxhyq", "December",
-    "тринадцятого місяця", "невідомого кварталу", "SEC-██", "NULL", "404-го"
+    "тринадцятого місяця", "невідомого кварталу", "№ -0.00", "NULL", "404-го"
 ]
 
 export const parsoids = [
@@ -51,11 +51,11 @@ export const mistakes = [
     "Gur cntr lbh ner ybbxvatu sbe qbrf abg rkvfg.",
     "---=== [ E.R.R.O.R _ 404 ] ===---",
     "ꕤꕤ System.Corrupted.State ꕤꕤ",
-    "[ДАНІ ВИЛУЧЕНО НА ПІДСТАВІ SEC-██]",
+    "[ДАНІ ВИЛУЧЕНО · № -0.00]",
     "SIGNAL_LOST // 4625 kHz",
     "CROATOAN // NO INDEX FOUND",
     "PARSOID_FATAL: UNCLOSED_REALITY_TAG",
-    "ARCHIVE-001: CLICK 7 TIMES TO ANSWER"
+    "00:61 // CLICK 7 TIMES TO ANSWER"
 ]
 
 export const footerLinks = [
@@ -69,7 +69,7 @@ export const footerLinks = [
     "Статистика",
     "ГЛГР",
     "Мобільний вигляд",
-    "Індекс SEC-██"
+    "№ -0.00"
 ]
 
 export const fakeCounts = [
@@ -80,6 +80,7 @@ export const fakeCounts = [
 ]
 
 export const headerTaglines = [
+    "Вільна енциклопедія",
     "Вільна енциклопедія · версія 1998",
     "Вільна енциклопедія · білд 0.0.4?",
     "Дзеркало №404 · без гарантій",
@@ -87,9 +88,8 @@ export const headerTaglines = [
     "Parsoid Cache · стан: сумнівний",
     "Енциклопедія, яку редагує хтось інший",
     "Локальна копія від 32.13.1999",
-    "Редакція: [ДАНІ ВИЛУЧЕНО]",
+    "Редакція: [████]",
     "Версія 2001 · підключення нестабільне",
-    "Архів № ??? · 4625 kHz",
     "ⰂⰉⰍⰉⰒⰅⰄⰉⰡ · 0x7CF"
 ]
 
@@ -122,16 +122,16 @@ export const searchPlaceholders = [
 
 export const navVariants = {
     home: ["Головна", "Головна", "анволоГ", "H0m3", "0x48 0x4F 0x4D 0x45"],
-    decryptor: ["Дешифратор", "Дешифратор", "D3sh1fr4t0r", "ротарфишеД", "SEC-00"],
+    decryptor: ["Інструменти", "Службові", "1n5trum3nty", "івобжулС", "№ -0.00"],
     random: ["Випадкова стаття", "Випадкова стаття", "яьттатс авокдапиВ", "R4ND0M_P4G3", "... --- ..."],
 }
 
 export const archiveHeadingVariants = [
-    "Архів таємниць та аномалій",
-    "Архів таємниць та аномалій",
-    "ⰀⰓⰘⰉⰂ ⰕⰀⰡⰏⰐⰉⰜⰠ",
-    "4rkh1v t43mnyts t4 4n0m4l1y",
-    "0x41 0x52 0x43 0x48 0x49 0x56 0x45"
+    "Покажчик статей",
+    "Усі статті",
+    "Індекс сторінок",
+    "П0к4жч1к ст4т3й",
+    "0x49 0x4E 0x44 0x45 0x58"
 ]
 
 export const retroBadgePool = [
@@ -155,7 +155,6 @@ const bogusHitStrings = [
 ]
 
 export function randomHeroNumber() {
-    // 75% huge original wiki.js style integer (1..1,000,000,000), 25% surreal glitch token
     if (Math.random() < 0.75) {
         return String(Math.floor(Math.random() * 1000000000) + 1)
     }
