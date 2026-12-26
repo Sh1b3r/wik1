@@ -68,7 +68,7 @@ export const PREEXISTING_INTERCEPTS = [
         frequency: '4625.00 kHz',
         mode: 'CW+VOICE',
         durationSecUk: 11.2,
-        durationSecRu: 8.8,
+        durationSecRu: 11.7,
         durationSecEn: 10.7,
         presetIndex: 1,
         audioPathUk: 'audio/intercept-02-uk.mp3',
