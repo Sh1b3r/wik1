@@ -517,6 +517,8 @@ const brokenLinks = []
 const brokenRelated = []
 const brokenRedactionKeys = []
 const standaloneRedactions = []
+const endOfParaRedactions = []
+const invalidCipherChips = []
 const missingImages = []
 
 for (const article of allFullArticles) {
@@ -531,24 +533,40 @@ for (const article of allFullArticles) {
             brokenRelated.push(`${article.slug} -> related:${rel}`)
         }
     }
-    const scanSegments = (segments) => {
+    const scanSegments = (segments, { checkRedactionPos = false } = {}) => {
         if (!Array.isArray(segments)) return
         if (segments.length === 1 && typeof segments[0] === 'object' && segments[0] !== null && 'r' in segments[0]) {
             standaloneRedactions.push(article.slug)
         }
-        for (const seg of segments) {
+        segments.forEach((seg, segIdx) => {
             if (seg && typeof seg === 'object' && seg.to && !seenSlugs.has(seg.to)) {
                 brokenLinks.push(`${article.slug} -> to:${seg.to}`)
             }
-            if (seg && typeof seg === 'object' && 'r' in seg && seg.keySlug && !seenSlugs.has(seg.keySlug)) {
-                brokenRedactionKeys.push(`${article.slug} -> keySlug:${seg.keySlug}`)
+            if (seg && typeof seg === 'object' && 'r' in seg) {
+                if (seg.keySlug && !seenSlugs.has(seg.keySlug)) {
+                    brokenRedactionKeys.push(`${article.slug} -> keySlug:${seg.keySlug}`)
+                }
+                if (checkRedactionPos && article.source !== 'legacy') {
+                    const after = segments
+                        .slice(segIdx + 1)
+                        .map((s) => (typeof s === 'string' ? s.trim() : 'OBJ'))
+                        .join('')
+                    if (!after || /^[.,;:!?)\]\s»"']+$/.test(after)) {
+                        endOfParaRedactions.push(`${article.slug}[${segIdx}]`)
+                    }
+                }
             }
-        }
+            if (seg && typeof seg === 'object' && 'c' in seg) {
+                if (typeof seg.c !== 'string' || !seg.c.trim() || typeof seg.cipher !== 'string' || !seg.cipher.trim() || seg.cipher.trim() === seg.c.trim()) {
+                    invalidCipherChips.push(`${article.slug}[${segIdx}]`)
+                }
+            }
+        })
     }
-    scanSegments(article.cardDescription)
+    scanSegments(article.cardDescription, { checkRedactionPos: false })
     for (const sec of article.sections || []) {
         for (const p of sec.paragraphs || []) {
-            scanSegments(p)
+            scanSegments(p, { checkRedactionPos: true })
         }
     }
 }
@@ -557,8 +575,10 @@ if (brokenLinks.length > 0) console.error('[ERROR] Broken { to } links:\n  ' + b
 if (brokenRelated.length > 0) console.error('[ERROR] Broken related slugs:\n  ' + brokenRelated.join('\n  '))
 if (brokenRedactionKeys.length > 0) console.error('[ERROR] Broken { r, keySlug } refs:\n  ' + brokenRedactionKeys.join('\n  '))
 if (standaloneRedactions.length > 0) console.error('[ERROR] Standalone redaction paragraphs found in:\n  ' + standaloneRedactions.join('\n  '))
+if (endOfParaRedactions.length > 0) console.error(`[ERROR] End-of-paragraph redactions found (${endOfParaRedactions.length}):\n  ` + endOfParaRedactions.slice(0, 20).join('\n  '))
+if (invalidCipherChips.length > 0) console.error(`[ERROR] Invalid inline { c, cipher } chips (${invalidCipherChips.length}):\n  ` + invalidCipherChips.slice(0, 20).join('\n  '))
 if (missingImages.length > 0) console.error('[ERROR] Missing image files in app/public/:\n  ' + missingImages.join('\n  '))
-if (brokenLinks.length || brokenRelated.length || brokenRedactionKeys.length || standaloneRedactions.length || missingImages.length) process.exit(1)
+if (brokenLinks.length || brokenRelated.length || brokenRedactionKeys.length || standaloneRedactions.length || endOfParaRedactions.length || invalidCipherChips.length || missingImages.length) process.exit(1)
 
 // 3b. Validate generated article lengths (midpoint target >= 1400 avg, >= 1100 min)
 const genPublic = allFullArticles.filter((a) => !a.hidden && a.source !== 'legacy')
@@ -605,7 +625,7 @@ const XOR_KEYS = ['98', '77', '42', '13', '00', '46', '25', '86', '99']
 const CLUE_CHIP_CIPHERS = [
     'base64', 'base32', 'hex', 'binary', 'octal', 'morse', 'bacon',
     'atbash', 'caesar', 'rot13', 'rot47', 'reverse', 'word-reverse',
-    'a1z26', 'braille', 'nato', 'railfence', 'scytale', 'glagolitic',
+    'a1z26', 'braille', 'nato', 'railfence', 'scytale',
     'runes', 'xor-hex',
 ]
 
@@ -679,10 +699,10 @@ function buildClueChain(entry, targetTitle, word) {
 
     const targetLat = entry.slug.toUpperCase().replace(/-/g, ' ')
     const wordLat = translitUk(word).toUpperCase() || word.toUpperCase()
-    const selfName = getSelfEncodedCipherName(entry.cipherType, entry.cipherParam)
+    const sectorStage = `SECTOR ${entry.sector.slice(-2)}`
 
     const rawPayloads = stageCount === 3
-        ? [targetLat, selfName, wordLat]
+        ? [targetLat, sectorStage, wordLat]
         : [targetLat, wordLat]
 
     for (let i = 0; i < stageCount; i++) {
@@ -692,20 +712,34 @@ function buildClueChain(entry, targetTitle, word) {
             tries++
             cType = CLUE_CHIP_CIPHERS[hashSlug(`${entry.slug}:cc:${i}:${tries}`) % CLUE_CHIP_CIPHERS.length]
         }
+
+        let plain = rawPayloads[i]
+        // Short words cannot be safely scrambled by railfence/scytale
+        if ((cType === 'railfence' || cType === 'scytale') && plain.length <= 4) {
+            cType = 'base64'
+            if (used.has(cType)) cType = 'hex'
+        }
         used.add(cType)
 
-        const cParam = pickParamForCipher(cType, `${entry.slug}:cp:${i}`)
-        let plain = rawPayloads[i]
+        let cParam = pickParamForCipher(cType, `${entry.slug}:cp:${i}`)
+        if (cType === 'railfence' || cType === 'scytale') {
+            const maxP = Math.max(2, Math.min(5, plain.length - 1))
+            cParam = 2 + (Math.abs(Number(cParam) || 2) % Math.max(1, maxP - 1))
+        }
         // Keep stage payload compatible with Latin-only ciphers cleanly
         if (LATIN_ONLY_CIPHERS.has(cType)) {
-            plain = i === 1 && stageCount === 3
-                ? translitUk(entry.slug.replace(/-/g, ' ')).toUpperCase()
-                : plain.replace(/[^A-Z0-9 -]/g, '').trim() || wordLat
+            plain = plain.replace(/[^A-Z0-9 -]/g, '').trim() || wordLat
         }
         if (cType === 'bacon' || cType === 'a1z26') {
             plain = plain.replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim() || 'SIGNAL'
         }
-        const encoded = encryptTextBySpec(plain, cType, cParam)
+        let encoded = encryptTextBySpec(plain, cType, cParam)
+        if (!encoded || encoded.trim().toUpperCase() === plain.trim().toUpperCase()) {
+            cType = used.has('base64') ? 'hex' : 'base64'
+            cParam = null
+            used.add(cType)
+            encoded = encryptTextBySpec(plain, cType, cParam)
+        }
 
         chain.push({
             encoded,

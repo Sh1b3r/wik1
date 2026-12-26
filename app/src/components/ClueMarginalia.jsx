@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getSelfEncodedCipherName } from '../utils/ciphers.js'
 import { scrambleText, checkPrefersReducedMotion } from '../utils/anomaly.js'
@@ -50,6 +50,16 @@ function ClueChipItem({ clue }) {
     const [displayText, setDisplayText] = useState(() =>
         chain[Math.min(stage, Math.max(0, chain.length - 1))]?.encoded || ''
     )
+
+    useEffect(() => {
+        const saved = loadClueProgress()[clue.clueId]
+        const nextStage = (typeof saved === 'number' && saved >= 0 && saved <= chain.length) ? saved : 0
+        setStage(nextStage)
+        setInputOpen(false)
+        setGuess('')
+        setMismatch(false)
+        setDisplayText(chain[Math.min(nextStage, Math.max(0, chain.length - 1))]?.encoded || '')
+    }, [clue.clueId, chain.length])
 
     if (chain.length === 0) return null
 

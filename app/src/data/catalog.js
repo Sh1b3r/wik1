@@ -63,7 +63,7 @@ export async function loadArticleBySlug(slug) {
     return articleCache.get(slug) || null
 }
 
-export function findSecretSearchMatch(query) {
+export function findSecretSearchMatch(query, { exactOnly = false } = {}) {
     const normalized = String(query || '')
         .trim()
         .toLowerCase()
@@ -75,12 +75,23 @@ export function findSecretSearchMatch(query) {
     const entries = Object.entries(SECRET_SEARCH_KEYWORDS)
         .sort((a, b) => b[0].length - a[0].length)
 
+    // 1. Exact matches always take priority
     for (const [keyword, targetSlug] of entries) {
-        if (normalized === keyword || normalized.includes(keyword)) {
+        if (normalized === keyword) {
             return targetSlug
         }
         const compactKey = keyword.replace(/[^a-z0-9а-яіїєґ∞:/.-]/g, '')
         if (compactKey.length >= 4 && compact === compactKey) {
+            return targetSlug
+        }
+    }
+
+    if (exactOnly) return null
+
+    // 2. Substring fallback only for unambiguous keywords (never hijack 'flannan isles', 'nan madol', or 'UVB-76 (4625 кГц)')
+    for (const [keyword, targetSlug] of entries) {
+        if (keyword.length < 5 || keyword === 'nan' || keyword === '4625') continue
+        if (normalized.includes(keyword)) {
             return targetSlug
         }
     }
@@ -155,8 +166,8 @@ export function searchArticles(query, { category = 'all', limit = null } = {}) {
 }
 
 export function findExactArticleMatch(query) {
-    const secret = findSecretSearchMatch(query)
-    if (secret) return secret
+    const exactSecret = findSecretSearchMatch(query, { exactOnly: true })
+    if (exactSecret) return exactSecret
 
     const rawNorm = (query || '').trim().toLowerCase()
     const normalized = rawNorm
@@ -185,6 +196,9 @@ export function findExactArticleMatch(query) {
             return item.slug
         }
     }
+
+    const subSecret = findSecretSearchMatch(query, { exactOnly: false })
+    if (subSecret) return subSecret
 
     const matches = searchArticles(query)
     if (matches.length === 1) return matches[0].slug

@@ -1,25 +1,58 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import WikiLink from './WikiLink.jsx'
 import { scrambleText, checkPrefersReducedMotion } from '../utils/anomaly.js'
-import { encryptTextBySpec } from '../utils/ciphers.js'
-import { isArticleUnlocked, getClearArchiveMode } from '../data/argNetwork.js'
+import { getIndexEntry } from '../data/catalog.js'
+import {
+    isArticleUnlocked,
+    tryUnlockArticle,
+    getClearArchiveMode,
+} from '../data/argNetwork.js'
 
-const STAGE1_CIPHERS = ['base64', 'base32', 'atbash', 'reverse', 'hex', 'morse']
-const STAGE2_CIPHERS = ['polybius', 'bacon', 'a1z26', 'braille', 'caesar', 'glagolitic']
+const INLINE_CHIPS_STORAGE_KEY = 'wiki_arg_inline_chips_v1'
 
-function hashStr(str) {
-    let h = 2166136261 >>> 0
-    const s = String(str || '')
-    for (let i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i)
-        h = Math.imul(h, 16777619) >>> 0
+function loadSolvedInlineChips() {
+    if (typeof window === 'undefined') return {}
+    try {
+        const raw = window.localStorage.getItem(INLINE_CHIPS_STORAGE_KEY)
+        const parsed = raw ? JSON.parse(raw) : {}
+        return parsed && typeof parsed === 'object' ? parsed : {}
+    } catch {
+        return {}
     }
-    return h >>> 0
 }
 
-function RedactedBar({ segment }) {
-    const [showHint, setShowHint] = useState(false)
+function saveSolvedInlineChip(cipher) {
+    if (typeof window === 'undefined' || !cipher) return
+    try {
+        const all = loadSolvedInlineChips()
+        all[cipher] = 1
+        window.localStorage.setItem(INLINE_CHIPS_STORAGE_KEY, JSON.stringify(all))
+    } catch {
+        // ignore storage failures
+    }
+}
+
+function normalizeMatch(value) {
+    return String(value || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9а-яіїєґ]+/g, '')
+        .trim()
+}
+
+function RedactedBar({ segment, unlockVersion = 0, onRedactionUnlock }) {
+    const [popoverOpen, setPopoverOpen] = useState(false)
+    const [guess, setGuess] = useState('')
+    const [mismatch, setMismatch] = useState(false)
+    const [localUnlocked, setLocalUnlocked] = useState(false)
     const clearMode = getClearArchiveMode()
+
+    useEffect(() => {
+        setPopoverOpen(false)
+        setGuess('')
+        setMismatch(false)
+        setLocalUnlocked(false)
+    }, [segment?.keySlug, segment?.r])
 
     // Постійно невідомий фрагмент — суцільна чорна смуга
     const isPermanent =
@@ -28,22 +61,40 @@ function RedactedBar({ segment }) {
         segment.r === undefined ||
         (!segment.keySlug && !clearMode)
 
-    const barLen = segment.len || (typeof segment.r === 'string' ? Math.max(4, Math.min(18, Math.round(segment.r.length * 0.65))) : 8)
+    const barLen = segment.len || (typeof segment.r === 'string'
+        ? Math.max(4, Math.min(18, Math.round(segment.r.length * 0.65)))
+        : 8)
     const solidBlocks = '█'.repeat(barLen)
 
     if (isPermanent) {
         return (
-            <span
-                className="redacted-bar permanent"
-                title="████"
-                aria-label="████"
-            >
-                {solidBlocks}
+            <span className="redacted-wrap">
+                <span
+                    role="button"
+                    tabIndex={0}
+                    className="redacted-bar permanent"
+                    title="Вилучено безповоротно"
+                    aria-label="Вилучено безповоротно"
+                    onClick={() => setPopoverOpen((v) => !v)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            setPopoverOpen((v) => !v)
+                        }
+                    }}
+                >
+                    {solidBlocks}
+                </span>
+                {popoverOpen && (
+                    <span className="redacted-inline-note"> [ вилучено безповоротно ]</span>
+                )}
             </span>
         )
     }
 
-    const unlocked = clearMode || (segment.keySlug ? isArticleUnlocked(segment.keySlug) : false)
+    // eslint-disable-next-line no-unused-vars
+    const _sync = unlockVersion
+    const unlocked = clearMode || localUnlocked || (segment.keySlug ? isArticleUnlocked(segment.keySlug) : false)
 
     if (unlocked && typeof segment.r === 'string') {
         return (
@@ -53,43 +104,93 @@ function RedactedBar({ segment }) {
         )
     }
 
+    const sourceEntry = segment.keySlug ? getIndexEntry(segment.keySlug) : null
+    const sourceTitle = sourceEntry ? sourceEntry.id : segment.keySlug
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        if (!segment.keySlug) return
+        const res = tryUnlockArticle(segment.keySlug, guess)
+        if (!res.ok) {
+            setMismatch(true)
+            return
+        }
+        setMismatch(false)
+        setLocalUnlocked(true)
+        setPopoverOpen(false)
+        setGuess('')
+        if (onRedactionUnlock) onRedactionUnlock(res)
+    }
+
     return (
-        <span
-            role="button"
-            tabIndex={0}
-            className="redacted-bar locked"
-            title="████"
-            aria-label="████"
-            onClick={() => setShowHint((v) => !v)}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    setShowHint((v) => !v)
-                }
-            }}
-        >
-            {solidBlocks}
-            {showHint && (
-                <span className="redacted-inline-note"> [ … ]</span>
+        <span className="redacted-wrap">
+            <span
+                role="button"
+                tabIndex={0}
+                className="redacted-bar locked"
+                title="Натисніть, щоб відкрити через ключ із пов'язаної статті"
+                aria-label="Вилучений фрагмент із ключем"
+                onClick={() => setPopoverOpen((v) => !v)}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setPopoverOpen((v) => !v)
+                    }
+                }}
+            >
+                {solidBlocks}
+            </span>
+            {popoverOpen && (
+                <span
+                    className="redacted-inline-popover"
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    <Link
+                        to={`/article/${segment.keySlug}`}
+                        className="redacted-source-link"
+                        title="Відкрити статтю, чий ключ розкриває цей фрагмент"
+                    >
+                        [ ↗ {sourceTitle} ]
+                    </Link>
+                    <form className="redacted-inline-form" onSubmit={handleSubmit}>
+                        <input
+                            type="text"
+                            className="retro-input redacted-inline-input"
+                            placeholder="Ключ із тієї статті…"
+                            value={guess}
+                            onChange={(e) => {
+                                setGuess(e.target.value)
+                                if (mismatch) setMismatch(false)
+                            }}
+                            autoComplete="off"
+                        />
+                        <button type="submit" className="retro-btn redacted-inline-btn">[ ↵ ]</button>
+                        {mismatch && <span className="redacted-inline-err" title="Не збігається">✕</span>}
+                    </form>
+                </span>
             )}
         </span>
     )
 }
 
 function CipherInline({ decoded, cipher }) {
-    const stages = useMemo(() => {
-        const h = hashStr(`${decoded}|${cipher}`)
-        const c1 = STAGE1_CIPHERS[h % STAGE1_CIPHERS.length]
-        const c2 = STAGE2_CIPHERS[(h >>> 4) % STAGE2_CIPHERS.length]
-        let s1 = encryptTextBySpec(decoded, c1, c1 === 'caesar' ? 5 : null)
-        if (s1 === cipher || !s1) s1 = encryptTextBySpec(decoded, 'reverse', null)
-        let s2 = encryptTextBySpec(decoded, c2, c2 === 'caesar' ? 7 : null)
-        if (s2 === s1 || s2 === cipher || !s2) s2 = encryptTextBySpec(decoded, 'glagolitic', null)
-        return [cipher, s1, s2, decoded]
-    }, [decoded, cipher])
+    const [solved, setSolved] = useState(() => Boolean(loadSolvedInlineChips()[cipher]))
+    const [popoverOpen, setPopoverOpen] = useState(false)
+    const [guess, setGuess] = useState('')
+    const [mismatch, setMismatch] = useState(false)
+    const [displayText, setDisplayText] = useState(() =>
+        loadSolvedInlineChips()[cipher] ? decoded : cipher
+    )
 
-    const [stageIdx, setStageIdx] = useState(0)
-    const [displayText, setDisplayText] = useState(cipher)
+    useEffect(() => {
+        const isAlreadySolved = Boolean(loadSolvedInlineChips()[cipher])
+        setSolved(isAlreadySolved)
+        setPopoverOpen(false)
+        setGuess('')
+        setMismatch(false)
+        setDisplayText(isAlreadySolved ? decoded : cipher)
+    }, [cipher, decoded])
 
     const animateTo = (target) => {
         if (checkPrefersReducedMotion()) {
@@ -110,34 +211,77 @@ function CipherInline({ decoded, cipher }) {
         requestAnimationFrame(tick)
     }
 
-    const cycleNext = () => {
-        const nextIdx = (stageIdx + 1) % stages.length
-        setStageIdx(nextIdx)
-        animateTo(stages[nextIdx])
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        const normGuess = normalizeMatch(guess)
+        const normTarget = normalizeMatch(decoded)
+        if (!normGuess || normGuess !== normTarget) {
+            setMismatch(true)
+            return
+        }
+        setMismatch(false)
+        setSolved(true)
+        setPopoverOpen(false)
+        setGuess('')
+        saveSolvedInlineChip(cipher)
+        animateTo(decoded)
     }
 
-    const isResolved = stageIdx === stages.length - 1
-    const totalEncoded = stages.length - 1
-    const pips = isResolved
-        ? ''
-        : '●'.repeat(stageIdx + 1) + '○'.repeat(Math.max(0, totalEncoded - (stageIdx + 1)))
+    if (solved) {
+        return (
+            <span className="cipher-chip resolved" title={cipher}>
+                <span>{displayText}</span>
+            </span>
+        )
+    }
 
     return (
-        <span
-            role="button"
-            tabIndex={0}
-            className={isResolved ? 'cipher-chip resolved' : 'cipher-chip'}
-            title="•••"
-            onClick={cycleNext}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    cycleNext()
-                }
-            }}
-        >
-            <span>{displayText}</span>
-            {pips && <span className="chip-pips" aria-hidden="true">{pips}</span>}
+        <span className="cipher-inline-wrap">
+            <span
+                role="button"
+                tabIndex={0}
+                className="cipher-chip"
+                title="Натисніть, щоб розшифрувати блок"
+                onClick={() => setPopoverOpen((v) => !v)}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setPopoverOpen((v) => !v)
+                    }
+                }}
+            >
+                <span>{displayText}</span>
+            </span>
+            {popoverOpen && (
+                <span
+                    className="cipher-inline-popover"
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    <Link
+                        to={`/terminal?input=${encodeURIComponent(cipher)}`}
+                        className="chip-send-link"
+                        title="Відкрити у Дешифраторі"
+                    >
+                        [ ⧉ Дешифратор ]
+                    </Link>
+                    <form className="cipher-inline-form" onSubmit={handleSubmit}>
+                        <input
+                            type="text"
+                            className="retro-input cipher-inline-input"
+                            placeholder="Розшифрований текст…"
+                            value={guess}
+                            onChange={(e) => {
+                                setGuess(e.target.value)
+                                if (mismatch) setMismatch(false)
+                            }}
+                            autoComplete="off"
+                        />
+                        <button type="submit" className="retro-btn cipher-inline-btn">[ ↵ ]</button>
+                        {mismatch && <span className="redacted-inline-err" title="Не збігається">✕</span>}
+                    </form>
+                </span>
+            )}
         </span>
     )
 }
@@ -147,14 +291,21 @@ function CipherInline({ decoded, cipher }) {
 // { l: "текст" } — «червоний лінк»
 // { l: "текст", to: "slug" } — внутрішній лінк
 // { r: "текст" | null, len?: number, keySlug?: string, permanent?: boolean } — суцільна чорна смуга цензури
-// { c: "розшифровано", cipher: "0x..." } — циклічний фрагмент шифротексту
-export default function RichText({ segments }) {
+// { c: "розшифровано", cipher: "VkVKT1Ig...", ct?: "...", cp?: ... } — інлайн-блок шифротексту
+export default function RichText({ segments, unlockVersion = 0, onRedactionUnlock }) {
     if (!Array.isArray(segments)) return null
     return segments.map((segment, i) => {
         if (typeof segment === 'string') return segment
         if (!segment || typeof segment !== 'object') return null
         if ('r' in segment) {
-            return <RedactedBar key={i} segment={segment} />
+            return (
+                <RedactedBar
+                    key={i}
+                    segment={segment}
+                    unlockVersion={unlockVersion}
+                    onRedactionUnlock={onRedactionUnlock}
+                />
+            )
         }
         if (typeof segment.c === 'string' && typeof segment.cipher === 'string') {
             return <CipherInline key={i} decoded={segment.c} cipher={segment.cipher} />

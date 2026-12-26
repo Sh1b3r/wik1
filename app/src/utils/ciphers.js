@@ -1535,11 +1535,16 @@ export function autoScanCipherCandidates(ciphertext, limit = 5, { bonusScorer = 
     for (let shift = 1; shift <= 32; shift++) {
         tryCandidate('caesar', shift)
     }
-    for (let rails = 2; rails <= 6; rails++) {
+    for (let rails = 2; rails <= 7; rails++) {
         tryCandidate('railfence', rails)
     }
-    for (let cols = 2; cols <= 6; cols++) {
+    for (let cols = 2; cols <= 7; cols++) {
         tryCandidate('scytale', cols)
+    }
+    if (/^(?:(?:0x)?[0-9a-f]{2}\s+)+(?:0x)?[0-9a-f]{2}$/i.test(raw)) {
+        for (const key of ['98', '77', '42', '13', '00', '46', '25', '86', '99']) {
+            tryCandidate('xor-hex', key)
+        }
     }
 
     results.sort((a, b) => b.rankScore - a.rankScore || b.score - a.score || b.decoded.length - a.decoded.length)

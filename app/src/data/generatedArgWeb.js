@@ -84,9 +84,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠏⠗⠕⠍⠊⠝",
+        "encoded": "120 122 117 115 111 116",
         "expected": "PROMIN",
-        "cipherType": "braille",
+        "cipherType": "octal",
         "cipherParam": null
       }
     ],
@@ -169,10 +169,10 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "XUFQFPM",
+        "encoded": "SAPKAHL",
         "expected": "SPALAKH",
-        "cipherType": "caesar",
-        "cipherParam": 5
+        "cipherType": "scytale",
+        "cipherParam": 4
       }
     ],
     "clueNote": {
@@ -249,10 +249,10 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "PSEBOBZ",
+        "encoded": "72 70 6F 61 75 61 78",
         "expected": "KHVYLYA",
-        "cipherType": "atbash",
-        "cipherParam": null
+        "cipherType": "xor-hex",
+        "cipherParam": "98"
       }
     ],
     "clueNote": {
@@ -323,10 +323,10 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "KRYHA",
+        "encoded": "PWDMF",
         "expected": "KRYHA",
-        "cipherType": "scytale",
-        "cipherParam": 7
+        "cipherType": "caesar",
+        "cipherParam": 5
       }
     ],
     "clueNote": {
@@ -392,16 +392,16 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "SHZYGZ",
-        "expected": "ZGYZHS",
-        "cipherType": "reverse",
+        "encoded": "SIERRA ECHO CHARLIE TANGO OSCAR ROMEO / ZERO THREE",
+        "expected": "SECTOR 03",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {
-        "encoded": "DZOELRAK",
+        "encoded": "⠙⠵⠑⠗⠅⠁⠇⠕",
         "expected": "DZERKALO",
-        "cipherType": "railfence",
-        "cipherParam": 5
+        "cipherType": "braille",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -475,9 +475,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "NILREB",
+        "encoded": "⠃⠑⠗⠇⠊⠝",
         "expected": "BERLIN",
-        "cipherType": "word-reverse",
+        "cipherType": "braille",
         "cipherParam": null
       }
     ],
@@ -552,9 +552,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "JVAVSQKL",
+        "encoded": "ZNLNX",
         "expected": "MAYAK",
-        "cipherType": "base32",
+        "cipherType": "rot13",
         "cipherParam": null
       }
     ],
@@ -624,15 +624,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "$~|t#%~} |p}",
-        "expected": "SOMERTON MAN",
-        "cipherType": "rot47",
-        "cipherParam": null
+        "encoded": "S4E0C TRO",
+        "expected": "SECTOR 04",
+        "cipherType": "railfence",
+        "cipherParam": 5
       },
       {
-        "encoded": "124 101 115 101 115",
+        "encoded": "20-1-13-1-13",
         "expected": "TAMAM",
-        "cipherType": "octal",
+        "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
@@ -706,15 +706,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "42 41 34 26 12 26 32",
-        "expected": "42 41 34 26 12 26 32",
-        "cipherType": "glagolitic",
+        "encoded": "53 45 43 54 4F 52 20 30 35",
+        "expected": "SECTOR 05",
+        "cipherType": "hex",
         "cipherParam": null
       },
       {
-        "encoded": "26-8-21-26-8-1-12-11-1",
+        "encoded": "01011010 01001000 01010101 01011010 01001000 01000001 01001100 01001011 01000001",
         "expected": "ZHUZHALKA",
-        "cipherType": "a1z26",
+        "cipherType": "binary",
         "cipherParam": null
       }
     ],
@@ -789,9 +789,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "GFLXNQN",
+        "encoded": "20-19-25-11-1-4-1",
         "expected": "TSYKADA",
-        "cipherType": "rot13",
+        "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
@@ -863,9 +863,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᛏᚢᚾᛖᛚ",
+        "encoded": "54 55 4E 45 4C",
         "expected": "TUNEL",
-        "cipherType": "runes",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -938,16 +938,16 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠏⠊⠗⠊ ⠗⠑⠊⠎ ⠍⠁⠏",
-        "expected": "PIRI REIS MAP",
-        "cipherType": "braille",
+        "encoded": "KNCUGVCPKIQDANQ=",
+        "expected": "SECTOR 06",
+        "cipherType": "base32",
         "cipherParam": null
       },
       {
-        "encoded": "79 74 60 61 73",
+        "encoded": "113 101 122 124 101",
         "expected": "KARTA",
-        "cipherType": "xor-hex",
-        "cipherParam": "25"
+        "cipherType": "octal",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -1019,15 +1019,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "0KXSkNCV0J4xNg==",
-        "expected": "ХҐЕО16",
+        "encoded": "U0VDVE9SIDA3",
+        "expected": "SECTOR 07",
         "cipherType": "base64",
         "cipherParam": null
       },
       {
-        "encoded": "HOTEL UNIFORM LIMA",
+        "encoded": "48 55 4C",
         "expected": "HUL",
-        "cipherType": "nato",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -1105,9 +1105,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "TIN",
+        "encoded": "BAABB ABAAA ABBAB",
         "expected": "TIN",
-        "cipherType": "glagolitic",
+        "cipherType": "bacon",
         "cipherParam": null
       }
     ],
@@ -1181,15 +1181,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "31GBE",
-        "expected": "EBG13",
-        "cipherType": "word-reverse",
+        "encoded": "123 105 103 124 117 122 040 060 062",
+        "expected": "SECTOR 02",
+        "cipherType": "octal",
         "cipherParam": null
       },
       {
-        "encoded": "ABBAB BABAA ABABB",
+        "encoded": "JZKUY===",
         "expected": "NUL",
-        "cipherType": "bacon",
+        "cipherType": "base32",
         "cipherParam": null
       }
     ],
@@ -1275,9 +1275,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "MFO",
+        "encoded": "14-21-12",
         "expected": "NUL",
-        "cipherType": "atbash",
+        "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
@@ -1355,9 +1355,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "14-21-12",
+        "encoded": "116 125 114",
         "expected": "NUL",
-        "cipherType": "a1z26",
+        "cipherType": "octal",
         "cipherParam": null
       }
     ],
@@ -1434,9 +1434,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠇⠥⠝⠁",
+        "encoded": "TFVOQQ==",
         "expected": "LUNA",
-        "cipherType": "braille",
+        "cipherType": "base64",
         "cipherParam": null
       }
     ],
@@ -1514,15 +1514,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "01110010 10010010 01000010",
-        "expected": "01000010 01001001 01001110",
-        "cipherType": "reverse",
+        "encoded": "U0VDVE9SIDAx",
+        "expected": "SECTOR 01",
+        "cipherType": "base64",
         "cipherParam": null
       },
       {
-        "encoded": "-. ..- .-..",
+        "encoded": "4E 55 4C",
         "expected": "NUL",
-        "cipherType": "morse",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -1608,9 +1608,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠵⠗⠊⠵",
+        "encoded": "AIRA",
         "expected": "ZRIZ",
-        "cipherType": "braille",
+        "cipherType": "atbash",
         "cipherParam": null
       }
     ],
@@ -1691,15 +1691,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "FUWSALJNFUQC4LJOEAXC4LRAFY======",
-        "expected": "-- --- .-. ... .",
-        "cipherType": "base32",
+        "encoded": "⠎⠑⠉⠞⠕⠗ ⠼⠚⠼⠁",
+        "expected": "SECTOR 01",
+        "cipherType": "braille",
         "cipherParam": null
       },
       {
-        "encoded": "KOTYBDIV",
+        "encoded": "VICTOR INDIA DELTA BRAVO YANKEE TANGO OSCAR KILO",
         "expected": "VIDBYTOK",
-        "cipherType": "reverse",
+        "cipherType": "nato",
         "cipherParam": null
       }
     ],
@@ -1787,10 +1787,10 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "DELTA ROMEO ECHO YANKEE FOXTROT",
+        "encoded": "DFRYE",
         "expected": "DREYF",
-        "cipherType": "nato",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 3
       }
     ],
     "clueNote": {
@@ -1866,9 +1866,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 19
       },
       {
-        "encoded": "AHAV",
+        "encoded": "EZSZ",
         "expected": "VAHA",
-        "cipherType": "word-reverse",
+        "cipherType": "atbash",
         "cipherParam": null
       }
     ],
@@ -1944,10 +1944,10 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "w~#*+~}%",
+        "encoded": "HNOOTRZY",
         "expected": "HORYZONT",
-        "cipherType": "rot47",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 4
       }
     ],
     "clueNote": {
@@ -2019,9 +2019,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᛒᛖᛇᛟᛞᚾᚣᚨ",
+        "encoded": "AYNDOZEB",
         "expected": "BEZODNYA",
-        "cipherType": "runes",
+        "cipherType": "reverse",
         "cipherParam": null
       }
     ],
@@ -2097,9 +2097,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ABBBB AABAA BAAAB AABBB AAAAA ABBAA AABAA ABBAB BAABB",
+        "encoded": "CREUNZRAG",
         "expected": "PERHAMENT",
-        "cipherType": "bacon",
+        "cipherType": "rot13",
         "cipherParam": null
       }
     ],
@@ -2167,9 +2167,9 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "KILO OSCAR MIKE PAPA ALPHA SIERRA",
+        "encoded": "ᚳᛟᛗᛈᚨᛋ",
         "expected": "KOMPAS",
-        "cipherType": "nato",
+        "cipherType": "runes",
         "cipherParam": null
       }
     ],
@@ -2246,10 +2246,10 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "CHARLIE HOTEL ALPHA SIERRA TANGO OSCAR TANGO ALPHA",
+        "encoded": "CHAATSOT",
         "expected": "CHASTOTA",
-        "cipherType": "nato",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 5
       }
     ],
     "clueNote": {
@@ -2318,15 +2318,15 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ABBBB ABAAA ABBBA ABBAB AABAA AABAA BAAAB / AAAAA ABBAB ABBBA ABBAA AAAAA ABABB BBAAA",
-        "expected": "PIONEER ANOMALY",
-        "cipherType": "bacon",
+        "encoded": "$tr%~# _`",
+        "expected": "SECTOR 01",
+        "cipherType": "rot47",
         "cipherParam": null
       },
       {
-        "encoded": "JVCUQQKMJFKA====",
+        "encoded": "TILAHEM",
         "expected": "MEHALIT",
-        "cipherType": "base32",
+        "cipherType": "reverse",
         "cipherParam": null
       }
     ],
@@ -2403,16 +2403,16 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "RORRIM",
-        "expected": "RORRIM",
-        "cipherType": "glagolitic",
+        "encoded": "10 ROTCES",
+        "expected": "SECTOR 01",
+        "cipherType": "reverse",
         "cipherParam": null
       },
       {
-        "encoded": "78 7E 61 66 7D 60",
+        "encoded": "x|!&{$",
         "expected": "IMPULS",
-        "cipherType": "xor-hex",
-        "cipherParam": "13"
+        "cipherType": "rot47",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -2490,21 +2490,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "JAUUI ONLSD",
+        "encoded": "JUUONLSDI A",
         "expected": "JULIA SOUND",
         "cipherType": "railfence",
-        "cipherParam": 3
+        "cipherParam": 5
       },
       {
-        "encoded": "10-21-12-9-1 19-15-21-14-4",
-        "expected": "JULIA SOUND",
-        "cipherType": "a1z26",
-        "cipherParam": null
+        "encoded": "SCO 2ETR0",
+        "expected": "SECTOR 02",
+        "cipherType": "scytale",
+        "cipherParam": 2
       },
       {
-        "encoded": "ᛚᚢᚾᚨ",
+        "encoded": "TFVOQQ==",
         "expected": "LUNA",
-        "cipherType": "runes",
+        "cipherType": "base64",
         "cipherParam": null
       }
     ],
@@ -2583,15 +2583,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "SO ONSUDLWDW ON",
+        "encoded": "S NULD NOOSDWWO",
         "expected": "SLOW DOWN SOUND",
         "cipherType": "scytale",
-        "cipherParam": 2
+        "cipherParam": 4
       },
       {
-        "encoded": "ⰡⰜⰉⰎⰑⰃⰀⰎⰃ",
-        "expected": "ⰃⰎⰀⰃⰑⰎⰉⰜⰡ",
-        "cipherType": "word-reverse",
+        "encoded": "BAABA AABAA AAABA BAABB ABBBA BAAAB",
+        "expected": "SECTOR",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
@@ -2640,7 +2640,7 @@ export const ENCRYPTED_ARTICLES = [
       "classic-space",
       "discordianism"
     ],
-    "clueCipher": "glagolitic",
+    "clueCipher": "runes",
     "sharedClusterId": "CL-05",
     "sharedClusterPeers": [
       "beale-ciphers",
@@ -2664,15 +2664,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "BALTIC SEA ANOMALY",
+        "encoded": "ᛒᚨᛚᛏᛁᚲ ᛋᛖᚨ ᚨᚾᛟᛗᚨᛚᚣ",
         "expected": "BALTIC SEA ANOMALY",
-        "cipherType": "glagolitic",
+        "cipherType": "runes",
         "cipherParam": null
       },
       {
-        "encoded": "20-25-19-8-1",
+        "encoded": "TANGO YANKEE SIERRA HOTEL ALPHA",
         "expected": "TYSHA",
-        "cipherType": "a1z26",
+        "cipherType": "nato",
         "cipherParam": null
       }
     ],
@@ -2714,7 +2714,7 @@ export const ENCRYPTED_ARTICLES = [
       "derinkuyu",
       "balllightning"
     ],
-    "clueCipher": "runes",
+    "clueCipher": "xor-hex",
     "sharedClusterId": "CL-07",
     "sharedClusterPeers": [
       "sodder-children",
@@ -2742,15 +2742,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "ᚣᛟᚾᚨᚷᚢᚾᛁ ᛗᛟᚾᚢᛗᛖᚾᛏ",
+        "encoded": "6B 7A 7C 74 75 60 7C 7C 12 78 7D 7B 67 78 77 7B 66",
         "expected": "YONAGUNI MONUMENT",
-        "cipherType": "runes",
-        "cipherParam": null
+        "cipherType": "xor-hex",
+        "cipherParam": "25"
       },
       {
-        "encoded": "SHOV",
+        "encoded": "ᛋᚺᛟᚡ",
         "expected": "SHOV",
-        "cipherType": "glagolitic",
+        "cipherType": "runes",
         "cipherParam": null
       }
     ],
@@ -2792,7 +2792,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "wow"
     ],
-    "clueCipher": "xor-hex",
+    "clueCipher": "base64",
     "keyTranslations": {
       "uk": "орбіта",
       "ru": "орбита",
@@ -2810,16 +2810,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "70 7D 7B 60 14 66 7B 12 7C 77 78 7E",
+        "encoded": "RE9PUiBUTyBIRUxM",
         "expected": "DOOR TO HELL",
-        "cipherType": "xor-hex",
-        "cipherParam": "42"
+        "cipherType": "base64",
+        "cipherParam": null
       },
       {
-        "encoded": "LIYRGZ",
+        "encoded": "ORBIAT",
         "expected": "ORBITA",
-        "cipherType": "atbash",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 5
       }
     ],
     "clueNote": {
@@ -2859,7 +2859,7 @@ export const ENCRYPTED_ARTICLES = [
       "wow",
       "classic-space"
     ],
-    "clueCipher": "base64",
+    "clueCipher": "base32",
     "keyTranslations": {
       "uk": "айсберг",
       "ru": "айсберг",
@@ -2877,22 +2877,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "QkxPT0QgRkFMTFM=",
+        "encoded": "IJGE6T2EEBDECTCMKM======",
         "expected": "BLOOD FALLS",
+        "cipherType": "base32",
+        "cipherParam": null
+      },
+      {
+        "encoded": "SO2ERC T0",
+        "expected": "SECTOR 02",
+        "cipherType": "scytale",
+        "cipherParam": 4
+      },
+      {
+        "encoded": "QVlTQkVSSA==",
+        "expected": "AYSBERH",
         "cipherType": "base64",
         "cipherParam": null
-      },
-      {
-        "encoded": "D0 A5 D2 90 D0 95 D0 9E 31 36",
-        "expected": "ХҐЕО16",
-        "cipherType": "hex",
-        "cipherParam": null
-      },
-      {
-        "encoded": "DBVEHUK",
-        "expected": "AYSBERH",
-        "cipherType": "caesar",
-        "cipherParam": 3
       }
     ],
     "clueNote": {
@@ -2931,7 +2931,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "classic-space"
     ],
-    "clueCipher": "base32",
+    "clueCipher": "hex",
     "keyTranslations": {
       "uk": "символ",
       "ru": "символ",
@@ -2957,16 +2957,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "KNAUSTCJJZDSAU2UJ5HEKUY=",
+        "encoded": "53 41 49 4C 49 4E 47 20 53 54 4F 4E 45 53",
         "expected": "SAILING STONES",
-        "cipherType": "base32",
+        "cipherType": "hex",
         "cipherParam": null
       },
       {
-        "encoded": "RXLUNK",
+        "encoded": "$*|'~{",
         "expected": "SYMVOL",
-        "cipherType": "caesar",
-        "cipherParam": 25
+        "cipherType": "rot47",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -3007,7 +3007,7 @@ export const ENCRYPTED_ARTICLES = [
       "classic-space",
       "conet-project"
     ],
-    "clueCipher": "hex",
+    "clueCipher": "binary",
     "keyTranslations": {
       "uk": "слід",
       "ru": "след",
@@ -3029,15 +3029,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "4B 4F 4C 41 20 53 55 50 45 52 44 45 45 50",
+        "encoded": "01001011 01001111 01001100 01000001 00100000 01010011 01010101 01010000 01000101 01010010 01000100 01000101 01000101 01010000",
         "expected": "KOLA SUPERDEEP",
-        "cipherType": "hex",
+        "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "BAABA ABABB ABAAA AAABB",
+        "encoded": "FYVQ",
         "expected": "SLID",
-        "cipherType": "bacon",
+        "cipherType": "rot13",
         "cipherParam": null
       }
     ],
@@ -3078,7 +3078,7 @@ export const ENCRYPTED_ARTICLES = [
       "fermi-paradox",
       "antikythera"
     ],
-    "clueCipher": "binary",
+    "clueCipher": "octal",
     "keyTranslations": {
       "uk": "сигнал",
       "ru": "сигнал",
@@ -3108,15 +3108,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "01010000 01001111 01001001 01001110 01010100 00100000 01001110 01000101 01001101 01001111",
+        "encoded": "120 117 111 116 124 040 116 105 115 117",
         "expected": "POINT NEMO",
-        "cipherType": "binary",
+        "cipherType": "octal",
         "cipherParam": null
       },
       {
-        "encoded": "⠎⠽⠓⠝⠁⠇",
+        "encoded": "$*w}p{",
         "expected": "SYHNAL",
-        "cipherType": "braille",
+        "cipherType": "rot47",
         "cipherParam": null
       }
     ],
@@ -3157,7 +3157,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "tunguska"
     ],
-    "clueCipher": "octal",
+    "clueCipher": "morse",
     "keyTranslations": {
       "uk": "камінь",
       "ru": "камень",
@@ -3179,21 +3179,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "132 117 116 105 040 117 106 040 123 111 114 105 116 103 105",
+        "encoded": "--.. --- -. . / --- ..-. / ... .. .-.. . -. -.-. .",
         "expected": "ZONE OF SILENCE",
-        "cipherType": "octal",
+        "cipherType": "morse",
         "cipherParam": null
       },
       {
-        "encoded": "MBAR BS FVYRAPR",
-        "expected": "ZONE OF SILENCE",
-        "cipherType": "rot13",
+        "encoded": "BAABA AABAA AAABA BAABB ABBBA BAAAB",
+        "expected": "SECTOR",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
-        "encoded": "KAMIN",
+        "encoded": "PZNRM",
         "expected": "KAMIN",
-        "cipherType": "glagolitic",
+        "cipherType": "atbash",
         "cipherParam": null
       }
     ],
@@ -3234,7 +3234,7 @@ export const ENCRYPTED_ARTICLES = [
       "tunguska",
       "max-headroom"
     ],
-    "clueCipher": "morse",
+    "clueCipher": "bacon",
     "keyTranslations": {
       "uk": "рефлекс",
       "ru": "рефлекс",
@@ -3252,16 +3252,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": ". -.-- . / --- ..-. / ... .- .... .- .-. .-",
+        "encoded": "AABAA BBAAA AABAA / ABBBA AABAB / BAABA AAAAA AABBB AAAAA BAAAB AAAAA",
         "expected": "EYE OF SAHARA",
-        "cipherType": "morse",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
-        "encoded": "QDEKDJR",
+        "encoded": "⠗⠑⠋⠇⠑⠅⠎",
         "expected": "REFLEKS",
-        "cipherType": "caesar",
-        "cipherParam": 25
+        "cipherType": "braille",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -3300,7 +3300,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "phaistos"
     ],
-    "clueCipher": "bacon",
+    "clueCipher": "atbash",
     "keyTranslations": {
       "uk": "туман",
       "ru": "туман",
@@ -3334,22 +3334,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "AAAAB ABBBA ABAAA ABABB ABAAA ABBAB AABBA / BAAAB ABAAA BABAB AABAA BAAAB",
+        "encoded": "YLRORMT IREVI",
         "expected": "BOILING RIVER",
-        "cipherType": "bacon",
+        "cipherType": "atbash",
         "cipherParam": null
       },
       {
-        "encoded": "GY4CAN2GEA3DE===",
-        "expected": "68 7F 62",
-        "cipherType": "base32",
+        "encoded": "01010011 01000101 01000011 01010100 01001111 01010010 00100000 00110000 00110010",
+        "expected": "SECTOR 02",
+        "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "IJBPC",
+        "encoded": "54 55 4D 41 4E",
         "expected": "TUMAN",
-        "cipherType": "caesar",
-        "cipherParam": 15
+        "cipherType": "hex",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -3391,7 +3391,7 @@ export const ENCRYPTED_ARTICLES = [
       "vela-incident",
       "derinkuyu"
     ],
-    "clueCipher": "atbash",
+    "clueCipher": "caesar",
     "sharedClusterId": "CL-01",
     "sharedClusterPeers": [
       "rockall",
@@ -3420,21 +3420,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "XLWVC HVIZKSRMRZMFH",
+        "encoded": "JVKLE ZLYHWOPUPHUBZ",
         "expected": "CODEX SERAPHINIANUS",
-        "cipherType": "atbash",
+        "cipherType": "caesar",
+        "cipherParam": 7
+      },
+      {
+        "encoded": "123 105 103 124 117 122 040 060 063",
+        "expected": "SECTOR 03",
+        "cipherType": "octal",
         "cipherParam": null
       },
       {
-        "encoded": "RIFECNEAL",
-        "expected": "REACINLEF",
-        "cipherType": "railfence",
-        "cipherParam": 3
-      },
-      {
-        "encoded": "}&{",
+        "encoded": "JZKUY===",
         "expected": "NUL",
-        "cipherType": "rot47",
+        "cipherType": "base32",
         "cipherParam": null
       }
     ],
@@ -3477,7 +3477,7 @@ export const ENCRYPTED_ARTICLES = [
       "somerton-man",
       "movile"
     ],
-    "clueCipher": "caesar",
+    "clueCipher": "rot13",
     "sharedClusterId": "CL-03",
     "sharedClusterPeers": [
       "baghdad-battery",
@@ -3506,10 +3506,10 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "UFIRSVCCR TZGYVI",
+        "encoded": "QBENORYYN PVCURE",
         "expected": "DORABELLA CIPHER",
-        "cipherType": "caesar",
-        "cipherParam": 17
+        "cipherType": "rot13",
+        "cipherParam": null
       },
       {
         "encoded": "+#x+",
@@ -3557,7 +3557,7 @@ export const ENCRYPTED_ARTICLES = [
       "bloop",
       "dyatlov-pass"
     ],
-    "clueCipher": "rot13",
+    "clueCipher": "rot47",
     "sharedClusterId": "CL-05",
     "sharedClusterPeers": [
       "mh370",
@@ -3585,22 +3585,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "ORNYR PVCUREF",
+        "encoded": "qtp{t rx!wt#$",
         "expected": "BEALE CIPHERS",
-        "cipherType": "rot13",
+        "cipherType": "rot47",
         "cipherParam": null
       },
       {
-        "encoded": "SYALECT",
-        "expected": "SACLYET",
-        "cipherType": "railfence",
-        "cipherParam": 3
+        "encoded": "ᛋᛖᚲᛏᛟᚱ 03",
+        "expected": "SECTOR 03",
+        "cipherType": "runes",
+        "cipherParam": null
       },
       {
-        "encoded": "AHSYT",
+        "encoded": "66 6C 61 7D 73",
         "expected": "TYSHA",
-        "cipherType": "reverse",
-        "cipherParam": null
+        "cipherType": "xor-hex",
+        "cipherParam": "25"
       }
     ],
     "clueNote": {
@@ -3641,7 +3641,7 @@ export const ENCRYPTED_ARTICLES = [
       "oumuamua",
       "cicada-3301"
     ],
-    "clueCipher": "rot47",
+    "clueCipher": "reverse",
     "sharedClusterId": "CL-06",
     "sharedClusterPeers": [
       "capgras-cotard",
@@ -3665,22 +3665,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "$w&vq~#~&vw x}$r#x!%x~}",
+        "encoded": "NOITPIRCSNI HGUOROBGUHS",
         "expected": "SHUGBOROUGH INSCRIPTION",
-        "cipherType": "rot47",
-        "cipherParam": null
-      },
-      {
-        "encoded": "DK HD DG KQ",
-        "expected": "QK GD DH KD",
         "cipherType": "reverse",
         "cipherParam": null
       },
       {
-        "encoded": "AAABB BAAAB AABAA BBAAA AABAB",
-        "expected": "DREYF",
-        "cipherType": "bacon",
+        "encoded": "ᛋᛖᚲᛏᛟᚱ 03",
+        "expected": "SECTOR 03",
+        "cipherType": "runes",
         "cipherParam": null
+      },
+      {
+        "encoded": "75 61 74 6A 77",
+        "expected": "DREYF",
+        "cipherType": "xor-hex",
+        "cipherParam": "13"
       }
     ],
     "clueNote": {
@@ -3722,7 +3722,7 @@ export const ENCRYPTED_ARTICLES = [
       "somerton-man",
       "nazca-lines"
     ],
-    "clueCipher": "reverse",
+    "clueCipher": "word-reverse",
     "sharedClusterId": "CL-08",
     "sharedClusterPeers": [
       "puma-punku",
@@ -3762,21 +3762,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "A RAENIL",
+        "encoded": "RAENIL A",
         "expected": "LINEAR A",
-        "cipherType": "reverse",
+        "cipherType": "word-reverse",
         "cipherParam": null
       },
       {
-        "encoded": "12-9-14-5-1-18 1",
-        "expected": "LINEAR A",
-        "cipherType": "a1z26",
+        "encoded": "01010011 01000101 01000011 01010100 01001111 01010010 00100000 00110000 00110011",
+        "expected": "SECTOR 03",
+        "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "VAHA",
+        "encoded": "56 41 48 41",
         "expected": "VAHA",
-        "cipherType": "glagolitic",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -3815,7 +3815,7 @@ export const ENCRYPTED_ARTICLES = [
       "bermuda-triangle",
       "blindsight"
     ],
-    "clueCipher": "word-reverse",
+    "clueCipher": "a1z26",
     "keyTranslations": {
       "uk": "пульсар",
       "ru": "пульсар",
@@ -3837,22 +3837,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "OGNOROGNOR",
+        "encoded": "18-15-14-7-15-18-15-14-7-15",
         "expected": "RONGORONGO",
-        "cipherType": "word-reverse",
+        "cipherType": "a1z26",
         "cipherParam": null
       },
       {
-        "encoded": "⠗⠕⠝⠛⠕⠗⠕⠝⠛⠕",
-        "expected": "RONGORONGO",
-        "cipherType": "braille",
+        "encoded": "U0VDVE9SIDAz",
+        "expected": "SECTOR 03",
+        "cipherType": "base64",
         "cipherParam": null
       },
       {
-        "encoded": "CHYFNE",
+        "encoded": "PAURLS",
         "expected": "PULSAR",
-        "cipherType": "caesar",
-        "cipherParam": 13
+        "cipherType": "scytale",
+        "cipherParam": 4
       }
     ],
     "clueNote": {
@@ -3889,7 +3889,7 @@ export const ENCRYPTED_ARTICLES = [
       "bermuda-triangle",
       "bouvet"
     ],
-    "clueCipher": "a1z26",
+    "clueCipher": "braille",
     "keyTranslations": {
       "uk": "віхра",
       "ru": "віхра",
@@ -3923,16 +3923,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "3-15-16-9-1-12-5 3-9-16-8-5-18",
+        "encoded": "⠉⠕⠏⠊⠁⠇⠑ ⠉⠊⠏⠓⠑⠗",
         "expected": "COPIALE CIPHER",
-        "cipherType": "a1z26",
+        "cipherType": "braille",
         "cipherParam": null
       },
       {
-        "encoded": "CPROYH",
+        "encoded": "KZEUWSCSIE======",
         "expected": "VIKHRA",
-        "cipherType": "caesar",
-        "cipherParam": 7
+        "cipherType": "base32",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -3968,7 +3968,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "dyatlov-pass"
     ],
-    "clueCipher": "braille",
+    "clueCipher": "nato",
     "keyTranslations": {
       "uk": "скриня",
       "ru": "скриня",
@@ -3994,15 +3994,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "⠃⠕⠕⠅ ⠕⠋ ⠎⠕⠽⠛⠁",
+        "encoded": "BRAVO OSCAR OSCAR KILO / OSCAR FOXTROT / SIERRA OSCAR YANKEE GOLF ALPHA",
         "expected": "BOOK OF SOYGA",
-        "cipherType": "braille",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {
-        "encoded": "AYNYRKS",
+        "encoded": "HPIBMBZ",
         "expected": "SKRYNYA",
-        "cipherType": "word-reverse",
+        "cipherType": "atbash",
         "cipherParam": null
       }
     ],
@@ -4039,7 +4039,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "dyatlov-pass"
     ],
-    "clueCipher": "nato",
+    "clueCipher": "railfence",
     "keyTranslations": {
       "uk": "порог",
       "ru": "порог",
@@ -4061,10 +4061,10 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "INDIA NOVEMBER DELTA UNIFORM SIERRA / SIERRA CHARLIE ROMEO INDIA PAPA TANGO",
+        "encoded": "ISRNU CITDSP",
         "expected": "INDUS SCRIPT",
-        "cipherType": "nato",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 3
       },
       {
         "encoded": "01010000 01001111 01010010 01001111 01001000",
@@ -4108,7 +4108,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "mary-celeste"
     ],
-    "clueCipher": "railfence",
+    "clueCipher": "scytale",
     "keyTranslations": {
       "uk": "маятник",
       "ru": "маятник",
@@ -4126,15 +4126,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "ZAIROICCPESD H",
+        "encoded": "ZCHO EDCRIISAP",
         "expected": "ZODIAC CIPHERS",
-        "cipherType": "railfence",
-        "cipherParam": 3
+        "cipherType": "scytale",
+        "cipherParam": 5
       },
       {
-        "encoded": "01001101 01000001 01011001 01000001 01010100 01001110 01011001 01001011",
+        "encoded": "ZNLNGALX",
         "expected": "MAYATNYK",
-        "cipherType": "binary",
+        "cipherType": "rot13",
         "cipherParam": null
       }
     ],
@@ -4175,7 +4175,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "conet-project"
     ],
-    "clueCipher": "scytale",
+    "clueCipher": "runes",
     "keyTranslations": {
       "uk": "дзвін",
       "ru": "колокол",
@@ -4205,15 +4205,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "RCKICCOKRYM IMC",
+        "encoded": "ᚱᛁᚲᚳᚣ ᛗᚲᚲᛟᚱᛗᛁᚲᚳ",
         "expected": "RICKY MCCORMICK",
-        "cipherType": "scytale",
-        "cipherParam": 7
+        "cipherType": "runes",
+        "cipherParam": null
       },
       {
-        "encoded": "⠙⠵⠧⠊⠝",
+        "encoded": "-.. --.. ...- .. -.",
         "expected": "DZVIN",
-        "cipherType": "braille",
+        "cipherType": "morse",
         "cipherParam": null
       }
     ],
@@ -4256,7 +4256,7 @@ export const ENCRYPTED_ARTICLES = [
       "seborga",
       "mariana-trench"
     ],
-    "clueCipher": "glagolitic",
+    "clueCipher": "xor-hex",
     "sharedClusterId": "CL-02",
     "sharedClusterPeers": [
       "lincolnshire-poacher",
@@ -4288,21 +4288,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "ROANOKE COLONY",
+        "encoded": "60 7A 73 7B 7D 7E 77 15 71 7A 7E 7A 7C 6C",
         "expected": "ROANOKE COLONY",
-        "cipherType": "glagolitic",
-        "cipherParam": null
+        "cipherType": "xor-hex",
+        "cipherParam": "25"
       },
       {
-        "encoded": "BAAAB ABBBA AAAAA ABBAB ABBBA ABABA AABAA / AAABA ABBBA ABABB ABBBA ABBAB BBAAA",
-        "expected": "ROANOKE COLONY",
-        "cipherType": "bacon",
-        "cipherParam": null
-      },
-      {
-        "encoded": "TFVOQQ==",
-        "expected": "LUNA",
+        "encoded": "U0VDVE9SIDA0",
+        "expected": "SECTOR 04",
         "cipherType": "base64",
+        "cipherParam": null
+      },
+      {
+        "encoded": "4C 55 4E 41",
+        "expected": "LUNA",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -4345,7 +4345,7 @@ export const ENCRYPTED_ARTICLES = [
       "nazca-lines",
       "mariana-trench"
     ],
-    "clueCipher": "runes",
+    "clueCipher": "base64",
     "sharedClusterId": "CL-03",
     "sharedClusterPeers": [
       "baghdad-battery",
@@ -4378,15 +4378,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "ᚠᛚᛁᚷᚺᛏ 19",
+        "encoded": "RkxJR0hUIDE5",
         "expected": "FLIGHT 19",
-        "cipherType": "runes",
+        "cipherType": "base64",
         "cipherParam": null
       },
       {
-        "encoded": "ZULU ROMEO INDIA ZULU",
+        "encoded": "--.. .-. .. --..",
         "expected": "ZRIZ",
-        "cipherType": "nato",
+        "cipherType": "morse",
         "cipherParam": null
       }
     ],
@@ -4429,7 +4429,7 @@ export const ENCRYPTED_ARTICLES = [
       "conet-project",
       "bloop"
     ],
-    "clueCipher": "xor-hex",
+    "clueCipher": "base32",
     "sharedClusterId": "CL-05",
     "sharedClusterPeers": [
       "beale-ciphers",
@@ -4473,22 +4473,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "7F 7D 01 02 02",
+        "encoded": "JVEDGNZQ",
         "expected": "MH370",
-        "cipherType": "xor-hex",
-        "cipherParam": "25"
+        "cipherType": "base32",
+        "cipherParam": null
       },
       {
-        "encoded": "00110011 00110101 00100000 00110011 00110100 00100000 00110011 00110001 00100000 00110101 00110100 00100000 00110001 00110010 00100000 00110010 00110100 00100000 00110100 00110101 00100000 00110100 00110011",
-        "expected": "35 34 31 54 12 24 45 43",
+        "encoded": "01010011 01000101 01000011 01010100 01001111 01010010 00100000 00110000 00110100",
+        "expected": "SECTOR 04",
         "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "WBVKD",
+        "encoded": "54 59 53 48 41",
         "expected": "TYSHA",
-        "cipherType": "caesar",
-        "cipherParam": 29
+        "cipherType": "hex",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -4529,7 +4529,7 @@ export const ENCRYPTED_ARTICLES = [
       "mariana-trench",
       "seborga"
     ],
-    "clueCipher": "base64",
+    "clueCipher": "hex",
     "sharedClusterId": "CL-07",
     "sharedClusterPeers": [
       "markovian-parallax",
@@ -4557,21 +4557,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "U09EREVSIENISUxEUkVO",
+        "encoded": "53 4F 44 44 45 52 20 43 48 49 4C 44 52 45 4E",
         "expected": "SODDER CHILDREN",
-        "cipherType": "base64",
+        "cipherType": "hex",
         "cipherParam": null
       },
       {
-        "encoded": "... --- -.. -.. . .-. / -.-. .... .. .-.. -.. .-. . -.",
-        "expected": "SODDER CHILDREN",
+        "encoded": "... . -.-. - --- .-. / ----- ....-",
+        "expected": "SECTOR 04",
         "cipherType": "morse",
         "cipherParam": null
       },
       {
-        "encoded": "SIERRA HOTEL OSCAR VICTOR",
+        "encoded": "123 110 117 126",
         "expected": "SHOV",
-        "cipherType": "nato",
+        "cipherType": "octal",
         "cipherParam": null
       }
     ],
@@ -4614,7 +4614,7 @@ export const ENCRYPTED_ARTICLES = [
       "conet-project",
       "rohonc-codex"
     ],
-    "clueCipher": "base32",
+    "clueCipher": "binary",
     "sharedClusterId": "CL-08",
     "sharedClusterPeers": [
       "puma-punku",
@@ -4646,21 +4646,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "J5KVEQKOI4QE2RKEIFHA====",
+        "encoded": "01001111 01010101 01010010 01000001 01001110 01000111 00100000 01001101 01000101 01000100 01000001 01001110",
         "expected": "OURANG MEDAN",
-        "cipherType": "base32",
+        "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "ABBBA BABAA BAAAB AAAAA ABBAB AABBA / ABBAA AABAA AAABB AAAAA ABBAB",
-        "expected": "OURANG MEDAN",
-        "cipherType": "bacon",
+        "encoded": "ROTCES 40",
+        "expected": "SECTOR 04",
+        "cipherType": "word-reverse",
         "cipherParam": null
       },
       {
-        "encoded": "VkFIQQ==",
+        "encoded": "INUN",
         "expected": "VAHA",
-        "cipherType": "base64",
+        "cipherType": "rot13",
         "cipherParam": null
       }
     ],
@@ -4701,7 +4701,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "nazca-lines"
     ],
-    "clueCipher": "hex",
+    "clueCipher": "octal",
     "keyTranslations": {
       "uk": "печатка",
       "ru": "печать",
@@ -4735,9 +4735,9 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "48 49 4E 54 45 52 4B 41 49 46 45 43 4B",
+        "encoded": "110 111 116 124 105 122 113 101 111 106 105 103 113",
         "expected": "HINTERKAIFECK",
-        "cipherType": "hex",
+        "cipherType": "octal",
         "cipherParam": null
       },
       {
@@ -4784,7 +4784,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "nazca-lines"
     ],
-    "clueCipher": "binary",
+    "clueCipher": "morse",
     "keyTranslations": {
       "uk": "руїна",
       "ru": "руина",
@@ -4806,15 +4806,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "01000100 01000010 00100000 01000011 01001111 01001111 01010000 01000101 01010010",
+        "encoded": "-.. -... / -.-. --- --- .--. . .-.",
         "expected": "DB COOPER",
-        "cipherType": "binary",
+        "cipherType": "morse",
         "cipherParam": null
       },
       {
-        "encoded": "#&*x}p",
+        "encoded": "KJKVSSKOIE======",
         "expected": "RUYINA",
-        "cipherType": "rot47",
+        "cipherType": "base32",
         "cipherParam": null
       }
     ],
@@ -4854,7 +4854,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "dancing-plague-1518"
     ],
-    "clueCipher": "octal",
+    "clueCipher": "bacon",
     "keyTranslations": {
       "uk": "шифр",
       "ru": "шифр",
@@ -4872,15 +4872,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "111 123 104 101 114 040 127 117 115 101 116",
+        "encoded": "ABAAA BAABA AAABB AAAAA ABABB / BABBA ABBBA ABBAA AAAAA ABBAB",
         "expected": "ISDAL WOMAN",
-        "cipherType": "octal",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
-        "encoded": "RFYHS",
+        "encoded": "HSBUI",
         "expected": "SHYFR",
-        "cipherType": "reverse",
+        "cipherType": "atbash",
         "cipherParam": null
       }
     ],
@@ -4917,7 +4917,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "oumuamua"
     ],
-    "clueCipher": "morse",
+    "clueCipher": "atbash",
     "keyTranslations": {
       "uk": "траса",
       "ru": "траса",
@@ -4939,16 +4939,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": ".-.. . .- -.. / -- .- ... -.- ... / -.-. .- ... .",
+        "encoded": "OVZW NZHPH XZHV",
         "expected": "LEAD MASKS CASE",
-        "cipherType": "morse",
+        "cipherType": "atbash",
         "cipherParam": null
       },
       {
-        "encoded": "TARAS",
+        "encoded": "TANGO ROMEO ALPHA SIERRA ALPHA",
         "expected": "TRASA",
-        "cipherType": "scytale",
-        "cipherParam": 4
+        "cipherType": "nato",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -4987,7 +4987,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "vela-incident"
     ],
-    "clueCipher": "bacon",
+    "clueCipher": "caesar",
     "keyTranslations": {
       "uk": "шторм",
       "ru": "шторм",
@@ -5005,16 +5005,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "BBAAA BABAA AAAAB AAAAA / AAABA ABBBA BABAA ABBAB BAABB BBAAA / AABAB ABAAA BABAB AABAA",
+        "encoded": "PLSR TFLEKP WZMV",
         "expected": "YUBA COUNTY FIVE",
-        "cipherType": "bacon",
-        "cipherParam": null
+        "cipherType": "caesar",
+        "cipherParam": 17
       },
       {
-        "encoded": "HWIDGB",
+        "encoded": "01010011 01001000 01010100 01001111 01010010 01001101",
         "expected": "SHTORM",
-        "cipherType": "caesar",
-        "cipherParam": 15
+        "cipherType": "binary",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -5050,7 +5050,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "vela-incident"
     ],
-    "clueCipher": "atbash",
+    "clueCipher": "rot13",
     "keyTranslations": {
       "uk": "войд",
       "ru": "войд",
@@ -5080,22 +5080,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "NZM UILN GZFIVW",
+        "encoded": "ZNA SEBZ GNHERQ",
         "expected": "MAN FROM TAURED",
-        "cipherType": "atbash",
+        "cipherType": "rot13",
         "cipherParam": null
       },
       {
-        "encoded": "D0 99 D0 A6 D0 A3 D0 9A D0 95 D0 9D",
-        "expected": "ЙЦУКЕН",
-        "cipherType": "hex",
+        "encoded": "ROTCES 40",
+        "expected": "SECTOR 04",
+        "cipherType": "word-reverse",
         "cipherParam": null
       },
       {
-        "encoded": "YRBG",
+        "encoded": "KZHVSRA=",
         "expected": "VOYD",
-        "cipherType": "caesar",
-        "cipherParam": 3
+        "cipherType": "base32",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -5136,7 +5136,7 @@ export const ENCRYPTED_ARTICLES = [
       "upsweep-sound",
       "fermi-paradox"
     ],
-    "clueCipher": "caesar",
+    "clueCipher": "rot47",
     "keyTranslations": {
       "uk": "ефір",
       "ru": "эфир",
@@ -5170,15 +5170,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "ORAAVATGBA GEVNATYR",
+        "encoded": "qt}}x}v%~} %#xp}v{t",
         "expected": "BENNINGTON TRIANGLE",
-        "cipherType": "caesar",
-        "cipherParam": 13
+        "cipherType": "rot47",
+        "cipherParam": null
       },
       {
-        "encoded": "105 106 111 122",
+        "encoded": ". ..-. .. .-.",
         "expected": "EFIR",
-        "cipherType": "octal",
+        "cipherType": "morse",
         "cipherParam": null
       }
     ],
@@ -5221,7 +5221,7 @@ export const ENCRYPTED_ARTICLES = [
       "mary-celeste",
       "bouvet"
     ],
-    "clueCipher": "rot13",
+    "clueCipher": "reverse",
     "sharedClusterId": "CL-02",
     "sharedClusterPeers": [
       "roanoke-colony",
@@ -5257,16 +5257,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "YVAPBYAFUVER CBNPURE",
+        "encoded": "REHCAOP ERIHSNLOCNIL",
         "expected": "LINCOLNSHIRE POACHER",
-        "cipherType": "rot13",
+        "cipherType": "reverse",
         "cipherParam": null
       },
       {
-        "encoded": "LIMA UNIFORM NOVEMBER ALPHA",
+        "encoded": "7B 62 79 76",
         "expected": "LUNA",
-        "cipherType": "nato",
-        "cipherParam": null
+        "cipherType": "xor-hex",
+        "cipherParam": "77"
       }
     ],
     "clueNote": {
@@ -5308,7 +5308,7 @@ export const ENCRYPTED_ARTICLES = [
       "wow",
       "codex-gigas"
     ],
-    "clueCipher": "rot47",
+    "clueCipher": "word-reverse",
     "sharedClusterId": "CL-03",
     "sharedClusterPeers": [
       "baghdad-battery",
@@ -5337,16 +5337,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "$(tsx$w #wp!$~s*",
+        "encoded": "HSIDEWS YDOSPAHR",
         "expected": "SWEDISH RHAPSODY",
-        "cipherType": "rot47",
+        "cipherType": "word-reverse",
         "cipherParam": null
       },
       {
-        "encoded": "ZIRZ",
+        "encoded": "IARI",
         "expected": "ZRIZ",
-        "cipherType": "word-reverse",
-        "cipherParam": null
+        "cipherType": "caesar",
+        "cipherParam": 9
       }
     ],
     "clueNote": {
@@ -5390,7 +5390,7 @@ export const ENCRYPTED_ARTICLES = [
       "mary-celeste",
       "lake-vostok"
     ],
-    "clueCipher": "reverse",
+    "clueCipher": "a1z26",
     "sharedClusterId": "CL-05",
     "sharedClusterPeers": [
       "beale-ciphers",
@@ -5422,21 +5422,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "OSROT REVIRDBEW",
+        "encoded": "23-5-2-4-18-9-22-5-18 20-15-18-19-15",
         "expected": "WEBDRIVER TORSO",
-        "cipherType": "reverse",
+        "cipherType": "a1z26",
         "cipherParam": null
       },
       {
-        "encoded": "GIEQIR",
-        "expected": "TRVJRI",
-        "cipherType": "atbash",
+        "encoded": "BAABA AABAA AAABA BAABB ABBBA BAAAB",
+        "expected": "SECTOR",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
-        "encoded": "54 59 53 48 41",
+        "encoded": "GBHSZ",
         "expected": "TYSHA",
-        "cipherType": "hex",
+        "cipherType": "atbash",
         "cipherParam": null
       }
     ],
@@ -5478,7 +5478,7 @@ export const ENCRYPTED_ARTICLES = [
       "vela-incident",
       "derinkuyu"
     ],
-    "clueCipher": "word-reverse",
+    "clueCipher": "braille",
     "sharedClusterId": "CL-07",
     "sharedClusterPeers": [
       "sodder-children",
@@ -5506,16 +5506,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "NAIVOKRAM XALLARAP",
+        "encoded": "⠍⠁⠗⠅⠕⠧⠊⠁⠝ ⠏⠁⠗⠁⠇⠇⠁⠭",
         "expected": "MARKOVIAN PARALLAX",
-        "cipherType": "word-reverse",
+        "cipherType": "braille",
         "cipherParam": null
       },
       {
-        "encoded": "61 7D 7D 63",
+        "encoded": "53 48 4F 56",
         "expected": "SHOV",
-        "cipherType": "xor-hex",
-        "cipherParam": "25"
+        "cipherType": "hex",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -5556,7 +5556,7 @@ export const ENCRYPTED_ARTICLES = [
       "kryptos",
       "blindsight"
     ],
-    "clueCipher": "a1z26",
+    "clueCipher": "nato",
     "keyTranslations": {
       "uk": "лабіринт",
       "ru": "лабиринт",
@@ -5578,16 +5578,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "12-1-11-5 3-9-20-25 17-21-9-5-20 16-9-12-12-19",
+        "encoded": "LIMA ALPHA KILO ECHO / CHARLIE INDIA TANGO YANKEE / QUEBEC UNIFORM INDIA ECHO TANGO / PAPA INDIA LIMA LIMA SIERRA",
         "expected": "LAKE CITY QUIET PILLS",
-        "cipherType": "a1z26",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {
-        "encoded": "LABIRYNT",
+        "encoded": "7C 71 72 79 62 69 7E 64",
         "expected": "LABIRYNT",
-        "cipherType": "glagolitic",
-        "cipherParam": null
+        "cipherType": "xor-hex",
+        "cipherParam": "00"
       }
     ],
     "clueNote": {
@@ -5627,7 +5627,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "flannan-isles"
     ],
-    "clueCipher": "braille",
+    "clueCipher": "railfence",
     "keyTranslations": {
       "uk": "зсув",
       "ru": "сдвиг",
@@ -5657,21 +5657,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "⠁⠼⠓⠼⠑⠼⠓ ⠗⠑⠙⠙⠊⠞",
+        "encoded": "AD8DI5ET8R ",
         "expected": "A858 REDDIT",
-        "cipherType": "braille",
+        "cipherType": "railfence",
+        "cipherParam": 5
+      },
+      {
+        "encoded": "KNCUGVCPKIQDANI=",
+        "expected": "SECTOR 05",
+        "cipherType": "base32",
         "cipherParam": null
       },
       {
-        "encoded": "IRXIEHGJ",
-        "expected": "IRXIEHGJ",
-        "cipherType": "glagolitic",
-        "cipherParam": null
-      },
-      {
-        "encoded": "01011010 01010011 01010101 01010110",
+        "encoded": "132 123 125 126",
         "expected": "ZSUV",
-        "cipherType": "binary",
+        "cipherType": "octal",
         "cipherParam": null
       }
     ],
@@ -5711,7 +5711,7 @@ export const ENCRYPTED_ARTICLES = [
       "somerton-man",
       "balllightning"
     ],
-    "clueCipher": "nato",
+    "clueCipher": "scytale",
     "keyTranslations": {
       "uk": "спектр",
       "ru": "спектр",
@@ -5729,15 +5729,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "PAPA OSCAR LIMA YANKEE BRAVO INDIA UNIFORM SIERRA / ALPHA ROMEO CHARLIE ALPHA DELTA ECHO",
+        "encoded": "PB AOIADLUREYSC",
         "expected": "POLYBIUS ARCADE",
-        "cipherType": "nato",
-        "cipherParam": null
+        "cipherType": "scytale",
+        "cipherParam": 4
       },
       {
-        "encoded": "123 120 105 113 124 122",
+        "encoded": "BAABA ABBBB AABAA ABABA BAABB BAAAB",
         "expected": "SPEKTR",
-        "cipherType": "octal",
+        "cipherType": "bacon",
         "cipherParam": null
       }
     ],
@@ -5776,7 +5776,7 @@ export const ENCRYPTED_ARTICLES = [
       "somerton-man",
       "bouvet"
     ],
-    "clueCipher": "railfence",
+    "clueCipher": "runes",
     "keyTranslations": {
       "uk": "атлас",
       "ru": "атлас",
@@ -5798,21 +5798,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "MS YTROSSNOTMSEIU OG",
+        "encoded": "ᛗᛟᛋᛏ ᛗᚣᛋᛏᛖᚱᛁᛟᚢᛋ ᛋᛟᚾᚷ",
         "expected": "MOST MYSTERIOUS SONG",
-        "cipherType": "railfence",
-        "cipherParam": 2
-      },
-      {
-        "encoded": "ZBFG ZLFGREVBHF FBAT",
-        "expected": "MOST MYSTERIOUS SONG",
-        "cipherType": "rot13",
+        "cipherType": "runes",
         "cipherParam": null
       },
       {
-        "encoded": "01000001 01010100 01001100 01000001 01010011",
+        "encoded": "JVTKFI 05",
+        "expected": "SECTOR 05",
+        "cipherType": "caesar",
+        "cipherParam": 17
+      },
+      {
+        "encoded": ".- - .-.. .- ...",
         "expected": "ATLAS",
-        "cipherType": "binary",
+        "cipherType": "morse",
         "cipherParam": null
       }
     ],
@@ -5853,7 +5853,7 @@ export const ENCRYPTED_ARTICLES = [
       "derinkuyu",
       "phaistos"
     ],
-    "clueCipher": "scytale",
+    "clueCipher": "xor-hex",
     "keyTranslations": {
       "uk": "шум",
       "ru": "шум",
@@ -5871,21 +5871,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "T YHS EQW UHPEEIAEPKL",
+        "encoded": "6D 71 7C 19 69 70 69 19 6A 68 6C 7C 78 72 60 19 6E 71 7C 7C 75",
         "expected": "THE PIP SQUEAKY WHEEL",
-        "cipherType": "scytale",
-        "cipherParam": 7
+        "cipherType": "xor-hex",
+        "cipherParam": "99"
       },
       {
-        "encoded": "111 112 101 126 107 122 112 124 107 111 075 075 075 075 075 075",
-        "expected": "IJAVGRJTGI======",
-        "cipherType": "octal",
+        "encoded": "01010011 01000101 01000011 01010100 01001111 01010010 00100000 00110000 00110101",
+        "expected": "SECTOR 05",
+        "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "FUHZ",
+        "encoded": "53 48 55 4D",
         "expected": "SHUM",
-        "cipherType": "rot13",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -5927,7 +5927,7 @@ export const ENCRYPTED_ARTICLES = [
       "piri-reis-map",
       "tunguska"
     ],
-    "clueCipher": "glagolitic",
+    "clueCipher": "base64",
     "keyTranslations": {
       "uk": "кристал",
       "ru": "кристалл",
@@ -5953,21 +5953,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "VRILLON BROADCAST",
+        "encoded": "VlJJTExPTiBCUk9BRENBU1Q=",
         "expected": "VRILLON BROADCAST",
-        "cipherType": "glagolitic",
+        "cipherType": "base64",
         "cipherParam": null
       },
       {
-        "encoded": "16 67 B6",
-        "expected": "61 76 6B",
-        "cipherType": "word-reverse",
-        "cipherParam": null
+        "encoded": "DPNEZC 05",
+        "expected": "SECTOR 05",
+        "cipherType": "caesar",
+        "cipherParam": 11
       },
       {
-        "encoded": "ABABA BAAAB BBAAA BAABA BAABB AAAAA ABABB",
+        "encoded": "-.- .-. -.-- ... - .- .-..",
         "expected": "KRYSTAL",
-        "cipherType": "bacon",
+        "cipherType": "morse",
         "cipherParam": null
       }
     ],
@@ -6005,7 +6005,7 @@ export const ENCRYPTED_ARTICLES = [
       "piri-reis-map",
       "derinkuyu"
     ],
-    "clueCipher": "runes",
+    "clueCipher": "base32",
     "keyTranslations": {
       "uk": "плита",
       "ru": "плита",
@@ -6023,22 +6023,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "ᛞᛖᚨᛞ ᛁᚾᛏᛖᚱᚾᛖᛏ ᛏᚺᛖᛟᚱᚣ",
+        "encoded": "IRCUCRBAJFHFIRKSJZCVIICUJBCU6USZ",
         "expected": "DEAD INTERNET THEORY",
-        "cipherType": "runes",
-        "cipherParam": null
-      },
-      {
-        "encoded": "KJAUSRKMINDE4RI=",
-        "expected": "RAIELCFNE",
         "cipherType": "base32",
         "cipherParam": null
       },
       {
-        "encoded": "PYALT",
+        "encoded": "BNLCXA 05",
+        "expected": "SECTOR 05",
+        "cipherType": "caesar",
+        "cipherParam": 9
+      },
+      {
+        "encoded": ".--. .-.. -.-- - .-",
         "expected": "PLYTA",
-        "cipherType": "railfence",
-        "cipherParam": 2
+        "cipherType": "morse",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -6080,7 +6080,7 @@ export const ENCRYPTED_ARTICLES = [
       "movile",
       "somerton-man"
     ],
-    "clueCipher": "xor-hex",
+    "clueCipher": "hex",
     "sharedClusterId": "CL-03",
     "sharedClusterPeers": [
       "bootes-void",
@@ -6125,15 +6125,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "75 76 70 7F 73 76 73 17 75 76 63 63 72 65 6E",
+        "encoded": "42 41 47 48 44 41 44 20 42 41 54 54 45 52 59",
         "expected": "BAGHDAD BATTERY",
-        "cipherType": "xor-hex",
-        "cipherParam": "77"
+        "cipherType": "hex",
+        "cipherParam": null
       },
       {
-        "encoded": "WlJJWg==",
+        "encoded": "26-18-9-26",
         "expected": "ZRIZ",
-        "cipherType": "base64",
+        "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
@@ -6176,7 +6176,7 @@ export const ENCRYPTED_ARTICLES = [
       "tardigrada",
       "wow"
     ],
-    "clueCipher": "base64",
+    "clueCipher": "binary",
     "sharedClusterId": "CL-04",
     "sharedClusterPeers": [
       "slow-down-sound",
@@ -6204,15 +6204,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "SVJPTiBQSUxMQVIgREVMSEk=",
+        "encoded": "01001001 01010010 01001111 01001110 00100000 01010000 01001001 01001100 01001100 01000001 01010010 00100000 01000100 01000101 01001100 01001000 01001001",
         "expected": "IRON PILLAR DELHI",
-        "cipherType": "base64",
+        "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "ᚡᛁᛞᛒᚣᛏᛟᚳ",
+        "encoded": "BABAB ABAAA AAABB AAAAB BBAAA BAABB ABBBA ABABA",
         "expected": "VIDBYTOK",
-        "cipherType": "runes",
+        "cipherType": "bacon",
         "cipherParam": null
       }
     ],
@@ -6254,7 +6254,7 @@ export const ENCRYPTED_ARTICLES = [
       "dyatlov-pass",
       "bloop"
     ],
-    "clueCipher": "base32",
+    "clueCipher": "octal",
     "sharedClusterId": "CL-06",
     "sharedClusterPeers": [
       "capgras-cotard",
@@ -6282,16 +6282,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "JZAU4ICNIFCE6TA=",
+        "encoded": "116 101 116 040 115 101 104 117 114",
         "expected": "NAN MADOL",
-        "cipherType": "base32",
+        "cipherType": "octal",
         "cipherParam": null
       },
       {
-        "encoded": "74 62 75 69 76",
+        "encoded": "DELTA ROMEO ECHO YANKEE FOXTROT",
         "expected": "DREYF",
-        "cipherType": "xor-hex",
-        "cipherParam": "00"
+        "cipherType": "nato",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -6333,7 +6333,7 @@ export const ENCRYPTED_ARTICLES = [
       "kryptos",
       "max-headroom"
     ],
-    "clueCipher": "hex",
+    "clueCipher": "morse",
     "sharedClusterId": "CL-08",
     "sharedClusterPeers": [
       "black-knight",
@@ -6377,21 +6377,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "50 55 4D 41 20 50 55 4E 4B 55",
+        "encoded": ".--. ..- -- .- / .--. ..- -. -.- ..-",
         "expected": "PUMA PUNKU",
-        "cipherType": "hex",
+        "cipherType": "morse",
         "cipherParam": null
       },
       {
-        "encoded": "0C 04 18 02 09 16 0B 02 18 04 0E 16 09 04 18 04 0E 16 0B 04",
-        "expected": "42 41 34 26 12 26 32",
-        "cipherType": "xor-hex",
-        "cipherParam": "86"
+        "encoded": "60 ROTCES",
+        "expected": "SECTOR 06",
+        "cipherType": "reverse",
+        "cipherParam": null
       },
       {
-        "encoded": "126 101 110 101",
+        "encoded": "'pwp",
         "expected": "VAHA",
-        "cipherType": "octal",
+        "cipherType": "rot47",
         "cipherParam": null
       }
     ],
@@ -6432,7 +6432,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "blindsight"
     ],
-    "clueCipher": "binary",
+    "clueCipher": "bacon",
     "keyTranslations": {
       "uk": "моноліт",
       "ru": "монолит",
@@ -6458,16 +6458,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "01010100 01000101 01010010 01010010 01000001 01000011 01001111 01010100 01010100 01000001 00100000 01001101 01000101 01010010 01000011 01010101 01010010 01011001",
+        "encoded": "BAABB AABAA BAAAB BAAAB AAAAA AAABA ABBBA BAABB BAABB AAAAA / ABBAA AABAA BAAAB AAABA BABAA BAAAB BBAAA",
         "expected": "TERRACOTTA MERCURY",
-        "cipherType": "binary",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
-        "encoded": "RTSTQNY",
+        "encoded": "MIKE OSCAR NOVEMBER OSCAR LIMA INDIA TANGO",
         "expected": "MONOLIT",
-        "cipherType": "caesar",
-        "cipherParam": 5
+        "cipherType": "nato",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -6505,7 +6505,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "blindsight"
     ],
-    "clueCipher": "octal",
+    "clueCipher": "atbash",
     "keyTranslations": {
       "uk": "кратер",
       "ru": "кратер",
@@ -6543,21 +6543,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "122 117 115 101 116 040 104 117 104 105 103 101 110 105 104 122 117 116",
+        "encoded": "ILNZM WLWVXZSVWILM",
         "expected": "ROMAN DODECAHEDRON",
-        "cipherType": "octal",
+        "cipherType": "atbash",
         "cipherParam": null
       },
       {
-        "encoded": "ROMEO OSCAR MIKE ALPHA NOVEMBER / DELTA OSCAR DELTA ECHO CHARLIE ALPHA HOTEL ECHO DELTA ROMEO OSCAR NOVEMBER",
-        "expected": "ROMAN DODECAHEDRON",
-        "cipherType": "nato",
-        "cipherParam": null
+        "encoded": "S6E0C TRO",
+        "expected": "SECTOR 06",
+        "cipherType": "railfence",
+        "cipherParam": 5
       },
       {
-        "encoded": "XENGRE",
+        "encoded": "11-18-1-20-5-18",
         "expected": "KRATER",
-        "cipherType": "rot13",
+        "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
@@ -6595,7 +6595,7 @@ export const ENCRYPTED_ARTICLES = [
       "rockall",
       "bermuda-triangle"
     ],
-    "clueCipher": "morse",
+    "clueCipher": "caesar",
     "keyTranslations": {
       "uk": "шельф",
       "ru": "шельф",
@@ -6621,21 +6621,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "-.- .-.. . .-. -.- ... -.. --- .-. .--. / ... .--. .... . .-. . ...",
+        "encoded": "ZATGZHSDGE HEWTGTH",
         "expected": "KLERKSDORP SPHERES",
-        "cipherType": "morse",
-        "cipherParam": null
+        "cipherType": "caesar",
+        "cipherParam": 15
       },
       {
-        "encoded": "0YTRTFkQ",
-        "expected": "QkFTRTY0",
-        "cipherType": "word-reverse",
-        "cipherParam": null
+        "encoded": "SO6ETR0C ",
+        "expected": "SECTOR 06",
+        "cipherType": "railfence",
+        "cipherParam": 3
       },
       {
-        "encoded": "BAABA AABBB AABAA ABABB AABAB",
+        "encoded": "19-8-5-12-6",
         "expected": "SHELF",
-        "cipherType": "bacon",
+        "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
@@ -6677,7 +6677,7 @@ export const ENCRYPTED_ARTICLES = [
       "rockall",
       "bermuda-triangle"
     ],
-    "clueCipher": "bacon",
+    "clueCipher": "rot13",
     "keyTranslations": {
       "uk": "світло",
       "ru": "свет",
@@ -6695,22 +6695,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "AAABA ABBBA BAABA BAABB AAAAA / BAAAB ABAAA AAABA AAAAA / BAABA ABBBB AABBB AABAA BAAAB AABAA BAABA",
+        "encoded": "PBFGN EVPN FCURERF",
         "expected": "COSTA RICA SPHERES",
-        "cipherType": "bacon",
+        "cipherType": "rot13",
         "cipherParam": null
       },
       {
-        "encoded": "NDggNDUgNTg=",
-        "expected": "48 45 58",
-        "cipherType": "base64",
+        "encoded": "... . -.-. - --- .-. / ----- -....",
+        "expected": "SECTOR 06",
+        "cipherType": "morse",
         "cipherParam": null
       },
       {
-        "encoded": "OLTIVS",
+        "encoded": "HKXIAD",
         "expected": "SVITLO",
-        "cipherType": "word-reverse",
-        "cipherParam": null
+        "cipherType": "caesar",
+        "cipherParam": 15
       }
     ],
     "clueNote": {
@@ -6750,7 +6750,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "dunningkruger"
     ],
-    "clueCipher": "atbash",
+    "clueCipher": "rot47",
     "keyTranslations": {
       "uk": "вікно",
       "ru": "окно",
@@ -6780,21 +6780,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "OLMWLM SZNNVI",
+        "encoded": "{~}s~} wp||t#",
         "expected": "LONDON HAMMER",
-        "cipherType": "atbash",
+        "cipherType": "rot47",
         "cipherParam": null
       },
       {
-        "encoded": "01000010 01001001 01001110",
-        "expected": "01000010 01001001 01001110",
-        "cipherType": "glagolitic",
+        "encoded": "FRPGBE 06",
+        "expected": "SECTOR 06",
+        "cipherType": "rot13",
         "cipherParam": null
       },
       {
-        "encoded": "01010110 01001001 01001011 01001110 01001111",
+        "encoded": "ONKIV",
         "expected": "VIKNO",
-        "cipherType": "binary",
+        "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
@@ -6835,7 +6835,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "dunningkruger"
     ],
-    "clueCipher": "caesar",
+    "clueCipher": "reverse",
     "keyTranslations": {
       "uk": "потік",
       "ru": "поток",
@@ -6865,15 +6865,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "NVXNVTCPVHVI",
+        "encoded": "NAMAUHYASCAS",
         "expected": "SACSAYHUAMAN",
-        "cipherType": "caesar",
-        "cipherParam": 21
+        "cipherType": "reverse",
+        "cipherParam": null
       },
       {
-        "encoded": "KITOP",
+        "encoded": "UE9USUs=",
         "expected": "POTIK",
-        "cipherType": "word-reverse",
+        "cipherType": "base64",
         "cipherParam": null
       }
     ],
@@ -6915,7 +6915,7 @@ export const ENCRYPTED_ARTICLES = [
       "sponge",
       "oumuamua"
     ],
-    "clueCipher": "rot13",
+    "clueCipher": "word-reverse",
     "keyTranslations": {
       "uk": "магніт",
       "ru": "магнит",
@@ -6953,16 +6953,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "FUEBHQ BS GHEVA",
+        "encoded": "DUORHS FO NIRUT",
         "expected": "SHROUD OF TURIN",
-        "cipherType": "rot13",
+        "cipherType": "word-reverse",
         "cipherParam": null
       },
       {
-        "encoded": "13-1-8-14-9-20",
+        "encoded": "FTAGBM",
         "expected": "MAHNIT",
-        "cipherType": "a1z26",
-        "cipherParam": null
+        "cipherType": "caesar",
+        "cipherParam": 19
       }
     ],
     "clueNote": {
@@ -7002,7 +7002,7 @@ export const ENCRYPTED_ARTICLES = [
       "sponge",
       "blindsight"
     ],
-    "clueCipher": "rot47",
+    "clueCipher": "a1z26",
     "keyTranslations": {
       "uk": "протокол",
       "ru": "протокол",
@@ -7036,21 +7036,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "~pz x${p}s |~}t* !x%",
+        "encoded": "15-1-11 9-19-12-1-14-4 13-15-14-5-25 16-9-20",
         "expected": "OAK ISLAND MONEY PIT",
-        "cipherType": "rot47",
+        "cipherType": "a1z26",
         "cipherParam": null
       },
       {
-        "encoded": "⠕⠁⠅ ⠊⠎⠇⠁⠝⠙ ⠍⠕⠝⠑⠽ ⠏⠊⠞",
-        "expected": "OAK ISLAND MONEY PIT",
+        "encoded": "⠎⠑⠉⠞⠕⠗ ⠼⠚⠼⠋",
+        "expected": "SECTOR 06",
         "cipherType": "braille",
         "cipherParam": null
       },
       {
-        "encoded": "CEBGBXBY",
+        "encoded": "PAPA ROMEO OSCAR TANGO OSCAR KILO OSCAR LIMA",
         "expected": "PROTOKOL",
-        "cipherType": "rot13",
+        "cipherType": "nato",
         "cipherParam": null
       }
     ],
@@ -7093,7 +7093,7 @@ export const ENCRYPTED_ARTICLES = [
       "seborga",
       "fermi-paradox"
     ],
-    "clueCipher": "reverse",
+    "clueCipher": "braille",
     "sharedClusterId": "CL-04",
     "sharedClusterPeers": [
       "slow-down-sound",
@@ -7121,16 +7121,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "RETHGUAL AKIYNAGNAT",
+        "encoded": "⠞⠁⠝⠛⠁⠝⠽⠊⠅⠁ ⠇⠁⠥⠛⠓⠞⠑⠗",
         "expected": "TANGANYIKA LAUGHTER",
-        "cipherType": "reverse",
+        "cipherType": "braille",
         "cipherParam": null
       },
       {
-        "encoded": "...- .. -.. -... -.-- - --- -.-",
+        "encoded": "VYIBTKDO",
         "expected": "VIDBYTOK",
-        "cipherType": "morse",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 3
       }
     ],
     "clueNote": {
@@ -7171,7 +7171,7 @@ export const ENCRYPTED_ARTICLES = [
       "tenere",
       "uvb76"
     ],
-    "clueCipher": "word-reverse",
+    "clueCipher": "nato",
     "sharedClusterId": "CL-06",
     "sharedClusterPeers": [
       "nan-madol",
@@ -7195,22 +7195,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "SARGPAC DRATOC",
+        "encoded": "CHARLIE ALPHA PAPA GOLF ROMEO ALPHA SIERRA / CHARLIE OSCAR TANGO ALPHA ROMEO DELTA",
         "expected": "CAPGRAS COTARD",
-        "cipherType": "word-reverse",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {
-        "encoded": "00101110 00101110 00101110 00101110 00100000 00101110 00101110 00101110 00101110 00100000 01111100 00100000 00101110 00100000 00101110 00100000 01111100 00100000 00101110 00101110 00101110 00100000 00101110 00101110 00101110 00101110",
-        "expected": ".... .... | . . | ... ....",
+        "encoded": "01010011 01000101 01000011 01010100 01001111 01010010 00100000 00110000 00110111",
+        "expected": "SECTOR 07",
         "cipherType": "binary",
         "cipherParam": null
       },
       {
-        "encoded": "WKXRY",
+        "encoded": "44 52 45 59 46",
         "expected": "DREYF",
-        "cipherType": "caesar",
-        "cipherParam": 19
+        "cipherType": "hex",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -7251,7 +7251,7 @@ export const ENCRYPTED_ARTICLES = [
       "nazca-lines",
       "mariana-trench"
     ],
-    "clueCipher": "a1z26",
+    "clueCipher": "railfence",
     "sharedClusterId": "CL-07",
     "sharedClusterPeers": [
       "sodder-children",
@@ -7275,15 +7275,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "8-1-22-1-14-1 19-25-14-4-18-15-13-5",
+        "encoded": "HYASNV DEAARMNO",
         "expected": "HAVANA SYNDROME",
-        "cipherType": "a1z26",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 5
       },
       {
-        "encoded": "UNINAN FLAQEBZR",
-        "expected": "HAVANA SYNDROME",
-        "cipherType": "rot13",
+        "encoded": "SIERRA ECHO CHARLIE TANGO OSCAR ROMEO / ZERO SEVEN",
+        "expected": "SECTOR 07",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {
@@ -7329,7 +7329,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "great-attractor"
     ],
-    "clueCipher": "braille",
+    "clueCipher": "scytale",
     "keyTranslations": {
       "uk": "сфера",
       "ru": "сфера",
@@ -7347,15 +7347,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "⠎⠏⠕⠝⠞⠁⠝⠑⠕⠥⠎ ⠉⠕⠍⠃⠥⠎⠞⠊⠕⠝",
+        "encoded": "SASBOPN UNOECSNOOTTUMI",
         "expected": "SPONTANEOUS COMBUSTION",
-        "cipherType": "braille",
-        "cipherParam": null
+        "cipherType": "scytale",
+        "cipherParam": 5
       },
       {
-        "encoded": "ᛋᚠᛖᚱᚨ",
+        "encoded": "SIERRA FOXTROT ECHO ROMEO ALPHA",
         "expected": "SFERA",
-        "cipherType": "runes",
+        "cipherType": "nato",
         "cipherParam": null
       }
     ],
@@ -7395,7 +7395,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "bootes-void"
     ],
-    "clueCipher": "nato",
+    "clueCipher": "runes",
     "keyTranslations": {
       "uk": "резонанс",
       "ru": "резонанс",
@@ -7421,22 +7421,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "HOTEL ECHO SIERRA SIERRA DELTA ALPHA LIMA ECHO NOVEMBER",
+        "encoded": "ᚺᛖᛋᛋᛞᚨᛚᛖᚾ",
         "expected": "HESSDALEN",
-        "cipherType": "nato",
+        "cipherType": "runes",
         "cipherParam": null
       },
       {
-        "encoded": "⠃⠁⠇⠑⠗⠊⠇",
-        "expected": "⠃⠗⠁⠊⠇⠇⠑",
-        "cipherType": "railfence",
-        "cipherParam": 2
+        "encoded": "01010011 01000101 01000011 01010100 01001111 01010010 00100000 00110000 00110111",
+        "expected": "SECTOR 07",
+        "cipherType": "binary",
+        "cipherParam": null
       },
       {
-        "encoded": "65 72 6D 78 79 76 79 64",
+        "encoded": "52 45 5A 4F 4E 41 4E 53",
         "expected": "REZONANS",
-        "cipherType": "xor-hex",
-        "cipherParam": "77"
+        "cipherType": "hex",
+        "cipherParam": null
       }
     ],
     "clueNote": {
@@ -7472,7 +7472,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "bootes-void"
     ],
-    "clueCipher": "railfence",
+    "clueCipher": "xor-hex",
     "keyTranslations": {
       "uk": "долина",
       "ru": "долина",
@@ -7494,15 +7494,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "32.13",
     "clueChain": [
       {
-        "encoded": "TSUI RSDIRPOIIOHNTR",
+        "encoded": "64 65 62 62 79 64 7F 60 63 79 63 10 74 7F 78 62 7E 79 79",
         "expected": "TURRITOPSIS DOHRNII",
-        "cipherType": "railfence",
-        "cipherParam": 6
+        "cipherType": "xor-hex",
+        "cipherParam": "00"
       },
       {
-        "encoded": "-.. --- .-.. -.-- -. .-",
+        "encoded": "44 4F 4C 59 4E 41",
         "expected": "DOLYNA",
-        "cipherType": "morse",
+        "cipherType": "hex",
         "cipherParam": null
       }
     ],
@@ -7544,7 +7544,7 @@ export const ENCRYPTED_ARTICLES = [
       "tabbys-star",
       "fermi-paradox"
     ],
-    "clueCipher": "scytale",
+    "clueCipher": "base64",
     "keyTranslations": {
       "uk": "міраж",
       "ru": "мираж",
@@ -7566,15 +7566,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "NaN.0",
     "clueChain": [
       {
-        "encoded": "K ASLLAECEHPI",
+        "encoded": "S0FMQUNISSBTTEVFUA==",
         "expected": "KALACHI SLEEP",
-        "cipherType": "scytale",
-        "cipherParam": 7
+        "cipherType": "base64",
+        "cipherParam": null
       },
       {
-        "encoded": "ZVENMU",
+        "encoded": "01001101 01001001 01010010 01000001 01011010 01001000",
         "expected": "MIRAZH",
-        "cipherType": "rot13",
+        "cipherType": "binary",
         "cipherParam": null
       }
     ],
@@ -7615,7 +7615,7 @@ export const ENCRYPTED_ARTICLES = [
       "tabbys-star",
       "antikythera"
     ],
-    "clueCipher": "glagolitic",
+    "clueCipher": "base32",
     "keyTranslations": {
       "uk": "індекс",
       "ru": "индекс",
@@ -7641,21 +7641,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "404.999",
     "clueChain": [
       {
-        "encoded": "ENCEPHALITIS LETHARGICA",
+        "encoded": "IVHEGRKQJBAUYSKUJFJSATCFKREECUSHJFBUC===",
         "expected": "ENCEPHALITIS LETHARGICA",
-        "cipherType": "glagolitic",
+        "cipherType": "base32",
         "cipherParam": null
       },
       {
-        "encoded": "ECHO NOVEMBER CHARLIE ECHO PAPA HOTEL ALPHA LIMA INDIA TANGO INDIA SIERRA / LIMA ECHO TANGO HOTEL ALPHA ROMEO GOLF INDIA CHARLIE ALPHA",
-        "expected": "ENCEPHALITIS LETHARGICA",
-        "cipherType": "nato",
+        "encoded": "53 45 43 54 4F 52 20 30 37",
+        "expected": "SECTOR 07",
+        "cipherType": "hex",
         "cipherParam": null
       },
       {
-        "encoded": "x}stz$",
+        "encoded": "01001001 01001110 01000100 01000101 01001011 01010011",
         "expected": "INDEKS",
-        "cipherType": "rot47",
+        "cipherType": "binary",
         "cipherParam": null
       }
     ],
@@ -7696,7 +7696,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "fast-radio-bursts"
     ],
-    "clueCipher": "runes",
+    "clueCipher": "hex",
     "keyTranslations": {
       "uk": "примара",
       "ru": "призрак",
@@ -7722,16 +7722,16 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-0.00",
     "clueChain": [
       {
-        "encoded": "ᛗᚨᚾᛞᛖᛚᚨ ᛖᚠᚠᛖᚲᛏ",
+        "encoded": "4D 41 4E 44 45 4C 41 20 45 46 46 45 43 54",
         "expected": "MANDELA EFFECT",
-        "cipherType": "runes",
+        "cipherType": "hex",
         "cipherParam": null
       },
       {
-        "encoded": "16-18-25-13-1-18-1",
+        "encoded": "PARMRYA",
         "expected": "PRYMARA",
-        "cipherType": "a1z26",
-        "cipherParam": null
+        "cipherType": "railfence",
+        "cipherParam": 3
       }
     ],
     "clueNote": {
@@ -7767,7 +7767,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "fast-radio-bursts"
     ],
-    "clueCipher": "xor-hex",
+    "clueCipher": "binary",
     "keyTranslations": {
       "uk": "свідок",
       "ru": "свідок",
@@ -7797,15 +7797,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "00:61",
     "clueChain": [
       {
-        "encoded": "6A 6D 78 6B 19 73 7C 75 75 60",
+        "encoded": "01010011 01010100 01000001 01010010 00100000 01001010 01000101 01001100 01001100 01011001",
         "expected": "STAR JELLY",
-        "cipherType": "xor-hex",
-        "cipherParam": "99"
+        "cipherType": "binary",
+        "cipherParam": null
       },
       {
-        "encoded": "KODIVS",
+        "encoded": "FIVQBX",
         "expected": "SVIDOK",
-        "cipherType": "reverse",
+        "cipherType": "rot13",
         "cipherParam": null
       }
     ],
@@ -7847,7 +7847,7 @@ export const ENCRYPTED_ARTICLES = [
       "black-knight",
       "wow"
     ],
-    "clueCipher": "base64",
+    "clueCipher": "octal",
     "keyTranslations": {
       "uk": "глибина",
       "ru": "глубина",
@@ -7881,22 +7881,22 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "1986.∞",
     "clueChain": [
       {
-        "encoded": "TkFHQSBGSVJFQkFMTFM=",
+        "encoded": "116 101 107 101 040 106 111 122 105 102 101 114 114 123",
         "expected": "NAGA FIREBALLS",
+        "cipherType": "octal",
+        "cipherParam": null
+      },
+      {
+        "encoded": "U0VDVE9SIDA3",
+        "expected": "SECTOR 07",
         "cipherType": "base64",
         "cipherParam": null
       },
       {
-        "encoded": "ABBAB AAAAA AABBA AAAAA / AABAB ABAAA BAAAB AABAA AAAAB AAAAA ABABB ABABB BAABA",
-        "expected": "NAGA FIREBALLS",
-        "cipherType": "bacon",
-        "cipherParam": null
-      },
-      {
-        "encoded": "ANYBYLH",
+        "encoded": "HYYALBN",
         "expected": "HLYBYNA",
-        "cipherType": "word-reverse",
-        "cipherParam": null
+        "cipherType": "scytale",
+        "cipherParam": 2
       }
     ],
     "clueNote": {
@@ -7936,7 +7936,7 @@ export const ENCRYPTED_ARTICLES = [
       "black-knight",
       "voynich"
     ],
-    "clueCipher": "base32",
+    "clueCipher": "morse",
     "keyTranslations": {
       "uk": "дрейф",
       "ru": "дрейф",
@@ -7966,21 +7966,21 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "4625.000",
     "clueChain": [
       {
-        "encoded": "IVAVEVCIKFKUCS2FEBGESR2IKRJQ====",
+        "encoded": ". .- .-. - .... --.- ..- .- -.- . / .-.. .. --. .... - ...",
         "expected": "EARTHQUAKE LIGHTS",
-        "cipherType": "base32",
+        "cipherType": "morse",
         "cipherParam": null
       },
       {
-        "encoded": "5A 47 59 5A 48 53",
-        "expected": "ZGYZHS",
-        "cipherType": "hex",
+        "encoded": "SIERRA ECHO CHARLIE TANGO OSCAR ROMEO / ZERO SEVEN",
+        "expected": "SECTOR 07",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {
-        "encoded": "WIVBU",
+        "encoded": "⠙⠗⠑⠽⠋",
         "expected": "DREYF",
-        "cipherType": "atbash",
+        "cipherType": "braille",
         "cipherParam": null
       }
     ],
@@ -8019,7 +8019,7 @@ export const ENCRYPTED_ARTICLES = [
     "clueSourceSlugs": [
       "dark-flow"
     ],
-    "clueCipher": "hex",
+    "clueCipher": "bacon",
     "keyTranslations": {
       "uk": "сойга",
       "ru": "сойга",
@@ -8041,15 +8041,15 @@ export const ENCRYPTED_ARTICLES = [
     "hiddenSearchCode": "-1/21",
     "clueChain": [
       {
-        "encoded": "42 41 41 44 45 52 20 4D 45 49 4E 48 4F 46",
+        "encoded": "AAAAB AAAAA AAAAA AAABB AABAA BAAAB / ABBAA AABAA ABAAA ABBAB AABBB ABBBA AABAB",
         "expected": "BAADER MEINHOF",
-        "cipherType": "hex",
+        "cipherType": "bacon",
         "cipherParam": null
       },
       {
-        "encoded": "ENFRNP",
-        "expected": "PNRFNE",
-        "cipherType": "word-reverse",
+        "encoded": "SIERRA ECHO CHARLIE TANGO OSCAR ROMEO / ZERO SEVEN",
+        "expected": "SECTOR 07",
+        "cipherType": "nato",
         "cipherParam": null
       },
       {

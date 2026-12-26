@@ -46,11 +46,32 @@ export function getEncryptedConfig(slug) {
     }
 }
 
+const SYMBOL_SAFE_CIPHERS = new Set([
+    'base64', 'base32', 'hex', 'binary', 'octal', 'rot47',
+    'caesar', 'atbash', 'reverse', 'word-reverse', 'railfence',
+    'scytale', 'vigenere', 'beaufort', 'autokey', 'columnar',
+    'affine', 'xor-hex', 'cyrillic-rot16', 'keyboard-uk',
+])
+
+export function getHiddenDiscoverySpec(config) {
+    if (!config) return { cipherType: 'base64', cipherParam: null }
+    if (SYMBOL_SAFE_CIPHERS.has(config.cipherType)) {
+        return { cipherType: config.cipherType, cipherParam: config.cipherParam ?? null }
+    }
+    const list = Array.isArray(config.ciphers) ? config.ciphers : []
+    const safe = list.find((c) => SYMBOL_SAFE_CIPHERS.has(c.cipherType))
+    if (safe) {
+        return { cipherType: safe.cipherType, cipherParam: safe.cipherParam ?? null }
+    }
+    return { cipherType: 'base64', cipherParam: null }
+}
+
 export function getHiddenDiscoveryPayload(config) {
     if (!config) return ''
     const code = config.hiddenSearchCode || '-0.00'
     const raw = `Вікіпедія ${code}`
-    return encryptTextBySpec(raw, config.cipherType, config.cipherParam)
+    const spec = getHiddenDiscoverySpec(config)
+    return encryptTextBySpec(raw, spec.cipherType, spec.cipherParam)
 }
 
 export function getEncodedSiteName(config) {

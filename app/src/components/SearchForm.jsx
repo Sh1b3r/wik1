@@ -43,7 +43,8 @@ export default function SearchForm({ open, onNavigate }) {
         navigate(`/article/${slug}`)
     }
 
-    const FREQUENCY_TRIGGERS = ['0000 khz', '0000.00', 'частота', 'телеграф', 'frequency', 'sos']
+    const EXACT_FREQUENCY_TRIGGERS = ['частота', 'телеграф', 'frequency', 'sos']
+    const SUBSTRING_FREQUENCY_TRIGGERS = ['0000 khz', '0000.00', '0000.00 khz']
 
     const submit = () => {
         const value = query.trim()
@@ -52,8 +53,11 @@ export default function SearchForm({ open, onNavigate }) {
             return
         }
 
-        const lowerVal = value.toLowerCase()
-        if (FREQUENCY_TRIGGERS.some((kw) => lowerVal === kw || lowerVal.includes(kw))) {
+        const lowerVal = value.toLowerCase().replace(/\s+/g, ' ')
+        if (
+            EXACT_FREQUENCY_TRIGGERS.includes(lowerVal) ||
+            SUBSTRING_FREQUENCY_TRIGGERS.some((kw) => lowerVal.includes(kw))
+        ) {
             setQuery('')
             setError('')
             setDropdownOpen(false)

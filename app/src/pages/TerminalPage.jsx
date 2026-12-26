@@ -136,10 +136,30 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
         setStages((prev) => (prev.length <= 1 ? prev : prev.slice(0, -1)))
     }
 
+    const ARCHIVE_CHIP_TERMS = new Set([
+        'SECTOR', 'VECTOR', 'SIGNAL', 'DEPTH', 'YEAR', 'ARCHIVE', 'COPY', 'NOISE',
+        'KHZ', 'MHZ', 'KMS', 'BLY', 'MLY', 'FOLIO', 'KEY', 'STATION', 'COORD',
+        'FREQ', 'CODEX', 'ORBIT', 'PULSE', 'DRIFT', 'BEACON', 'SPECTRUM', 'TRENCH',
+        'PRESSURE', 'SONAR', 'SHELF', 'VENT', 'BORE', 'BASIN', 'CORE', 'LINEAR',
+        'GLYPH', 'MIRROR', 'SCRIPT', 'INDEX', 'SEAL', 'FLIGHT', 'CABIN', 'PORT',
+        'ROUTE', 'CLOCK', 'HARBOR', 'PASS', 'CHANNEL', 'CARRIER', 'BUZZER', 'FRAME',
+        'TAPE', 'UPLOAD', 'VOICE', 'TEST', 'LEVEL', 'STONE', 'PILLAR', 'GEAR',
+        'TUNNEL', 'WALL', 'SHAFT', 'BLOCK', 'BRONZE', 'BASALT', 'HUM', 'SHADOW',
+        'LIGHT', 'NERVE', 'FEVER', 'SLEEP', 'ECHO', 'TISSUE', 'SENSE', 'ENTRY',
+        'LOG', 'TRACE', 'VOID', 'FLASH', 'HOTSPOT', 'PRIME', 'CHART', 'SILENT',
+        'BLAST', 'DISC', 'TENT', 'SHIP', 'LINES', 'BURST', 'HORIZON', 'THERMAL',
+        'RECOIL', 'GLACIAL', 'DEPOSIT', 'BERLIN', 'EASTNORTHEAST', 'TAMAM', 'SPEED',
+        'ICE', 'LOST', 'EMPTY', 'MISSING', 'UNKNOWN', 'ZERO', 'DEEP', 'RUIN',
+    ])
+
     const handleAutoScan = () => {
         const candidates = autoScanCipherCandidates(inputText, 5, {
             bonusScorer: (decoded) => {
                 if (findExactArticleMatch(decoded)) return 25
+                const words = decoded.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean)
+                const archiveHits = words.filter((w) => ARCHIVE_CHIP_TERMS.has(w)).length
+                if (archiveHits >= 2) return 22
+                if (archiveHits === 1 && words.length <= 3) return 15
                 if (decoded.length >= 4 && searchArticles(decoded).length > 0) return 12
                 return 0
             },

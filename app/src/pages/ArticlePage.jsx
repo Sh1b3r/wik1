@@ -222,7 +222,11 @@ export default function ArticlePage() {
                             : segments
                         return (
                             <p key={j} className={displayEncrypted ? 'encrypted-body-text' : undefined}>
-                                <RichText segments={segsToRender} />
+                                <RichText
+                                    segments={segsToRender}
+                                    unlockVersion={unlockVersion}
+                                    onRedactionUnlock={() => setUnlockVersion((v) => v + 1)}
+                                />
                             </p>
                         )
                     })
@@ -264,6 +268,7 @@ export default function ArticlePage() {
 
                 {encryptedConfig && !isUnlocked && (
                     <DecryptorBox
+                        key={encryptedConfig.slug}
                         config={encryptedConfig}
                         onUnlocked={(rewardKey, clusterPeers) => {
                             if (rewardKey) setRewardToast(rewardKey)
