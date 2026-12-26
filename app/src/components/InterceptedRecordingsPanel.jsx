@@ -6,8 +6,10 @@ import {
     loadInterceptRecordings,
 } from '../utils/voiceArchive.js'
 import { playSyntheticIntercept } from '../utils/radioSynth.js'
+import { getDetectedLocaleCode } from '../utils/localeDrift.js'
 
 export default function InterceptedRecordingsPanel() {
+    const [audioLang, setAudioLang] = useState(() => (getDetectedLocaleCode() === 'en' ? 'en' : 'ru'))
     const [recordings, setRecordings] = useState([])
     const [audioUrls, setAudioUrls] = useState({})
     const [playingId, setPlayingId] = useState(null)
@@ -82,9 +84,25 @@ export default function InterceptedRecordingsPanel() {
         <section className="intercepts-panel" aria-label="Перехоплені записи">
             <div className="intercepts-header-row">
                 <span className="intercepts-kicker">0000.00 kHz // ЗАГАЛЬНОЕФІРНИЙ РЕЄСТР</span>
-                <Link to="/frequency" className="retro-btn intercepts-freq-link">
-                    [ ⌁ ВІДКРИТИ ЧАСТОТУ ]
-                </Link>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                    <button
+                        type="button"
+                        className={audioLang === 'ru' ? 'retro-btn active' : 'retro-btn'}
+                        onClick={() => setAudioLang('ru')}
+                    >
+                        [ RU ]
+                    </button>
+                    <button
+                        type="button"
+                        className={audioLang === 'en' ? 'retro-btn active' : 'retro-btn'}
+                        onClick={() => setAudioLang('en')}
+                    >
+                        [ EN ]
+                    </button>
+                    <Link to="/frequency" className="retro-btn intercepts-freq-link">
+                        [ ⌁ ВІДКРИТИ ЧАСТОТУ ]
+                    </Link>
+                </div>
             </div>
 
             {recordings.length > 0 && (
@@ -122,34 +140,40 @@ export default function InterceptedRecordingsPanel() {
             )}
 
             <div className="intercepts-list">
-                {PREEXISTING_INTERCEPTS.map((item) => (
-                    <article key={item.id} className="intercept-card">
-                        <div className="intercept-meta-row">
-                            <strong>{item.code}</strong>
-                            <span>{item.frequency}</span>
-                            <span>{item.mode}</span>
-                            <span>{item.durationSec.toFixed(1)}s</span>
-                            <span className="intercept-stamp">{item.stamp}</span>
-                        </div>
-                        <p className="intercept-transcript">{item.transcript}</p>
-                        {item.audioPath ? (
-                            <audio
-                                controls
-                                preload="metadata"
-                                src={`${import.meta.env.BASE_URL}${item.audioPath}`}
-                                className="intercept-audio"
-                            />
-                        ) : (
-                            <button
-                                type="button"
-                                className="retro-btn"
-                                onClick={() => toggleSynthetic(item.id, item.presetIndex)}
-                            >
-                                {playingId === item.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ ]'}
-                            </button>
-                        )}
-                    </article>
-                ))}
+                {PREEXISTING_INTERCEPTS.map((item) => {
+                    const dur = audioLang === 'en' ? item.durationSecEn : item.durationSecRu
+                    const transcript = audioLang === 'en' ? item.transcriptEn : item.transcriptRu
+                    const path = audioLang === 'en' ? item.audioPathEn : item.audioPathRu
+                    return (
+                        <article key={item.id} className="intercept-card">
+                            <div className="intercept-meta-row">
+                                <strong>{item.code}</strong>
+                                <span>{item.frequency}</span>
+                                <span>{item.mode}</span>
+                                <span>{dur.toFixed(1)}s</span>
+                                <span className="intercept-stamp">{item.stamp}</span>
+                            </div>
+                            <p className="intercept-transcript">{transcript}</p>
+                            {path ? (
+                                <audio
+                                    key={`${item.id}-${audioLang}`}
+                                    controls
+                                    preload="metadata"
+                                    src={`${import.meta.env.BASE_URL}${path}`}
+                                    className="intercept-audio"
+                                />
+                            ) : (
+                                <button
+                                    type="button"
+                                    className="retro-btn"
+                                    onClick={() => toggleSynthetic(item.id, item.presetIndex)}
+                                >
+                                    {playingId === item.id ? '[ ■ ЗУПИНИТИ ]' : '[ ▶ ПРОСЛУХАТИ ]'}
+                                </button>
+                            )}
+                        </article>
+                    )
+                })}
             </div>
 
             {recordings.length > 0 && (

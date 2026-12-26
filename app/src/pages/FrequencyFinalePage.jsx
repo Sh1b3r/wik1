@@ -18,16 +18,25 @@ import {
     isFinaleUnlocked,
     tryOmegaOverride,
 } from '../data/argNetwork.js'
+import { getDetectedLocaleCode } from '../utils/localeDrift.js'
 
 const FREQUENCY_LABEL = '0000.00 kHz'
 const MAX_RECORD_MS = 15000
 
-const RESPONSE_LINES = [
-    { delay: 300, text: '[00:01] Сигнал прийнято. Вхідне підключення на частоті 0000.00 kHz…' },
-    { delay: 1900, text: '[00:03] «…ти чуєш? Якщо ти дійшов сюди — значить архів знову когось дочекався.»' },
-    { delay: 4400, text: '[00:06] «Я не знаю, хто це побудував. Тут немає жодного автора — лише ті, хто раніше виходив на цю хвилю.»' },
-    { delay: 7200, text: '[00:09] «Твій запис уже в "Перехоплених записах". Прослухай інших. Ти тут не один.»' },
-]
+const RESPONSE_LINES_BY_LANG = {
+    ru: [
+        { delay: 300, text: '[00:01] Сигнал принят. Входящее подключение на частоте 0000.00 kHz…' },
+        { delay: 2200, text: '[00:03] «Алло… ты меня слышишь? Если ты дошёл сюда — значит, архив снова кого-то дождался.»' },
+        { delay: 6200, text: '[00:07] «Я не знаю, кто это создал. Здесь нет ни одного автора — только голоса тех, кто раньше выходил на эту волну.»' },
+        { delay: 11200, text: '[00:12] «Твоя запись уже в "Перехваченных". Послушай остальных… и поймёшь, почему он отвечает чужими голосами.»' },
+    ],
+    en: [
+        { delay: 300, text: '[00:01] Signal received. Incoming connection on 0000.00 kHz…' },
+        { delay: 2200, text: '[00:03] “Hello… can you hear me? If you made it this far, the archive has finally caught someone again.”' },
+        { delay: 6200, text: '[00:07] “I don’t know who created this. There is no author here — only the voices of everyone who tuned to this frequency before you.”' },
+        { delay: 11200, text: '[00:12] “Your recording is already in the intercepts. Listen to the others… and you’ll understand why it answers in borrowed voices.”' },
+    ],
+}
 
 function pickBestAudioMime() {
     if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return ''
@@ -56,7 +65,11 @@ export default function FrequencyFinalePage() {
     const [responsePlaying, setResponsePlaying] = useState(false)
     const [interceptCount, setInterceptCount] = useState(PREEXISTING_INTERCEPTS.length)
     const [lastSavedMode, setLastSavedMode] = useState(null)
-    const [responseWavUrl, setResponseWavUrl] = useState(`${import.meta.env.BASE_URL}audio/response-0000.wav`)
+    const [audioLang, setAudioLang] = useState(() => (getDetectedLocaleCode() === 'en' ? 'en' : 'ru'))
+    const [responseWavUrl, setResponseWavUrl] = useState(() => {
+        const initLang = getDetectedLocaleCode() === 'en' ? 'en' : 'ru'
+        return `${import.meta.env.BASE_URL}audio/response-0000-${initLang}.mp3`
+    })
     const [lastSavedAudioUrl, setLastSavedAudioUrl] = useState('')
     const [finaleOpen, setFinaleOpen] = useState(() => isFinaleUnlocked())
     const [overrideInput, setOverrideInput] = useState('')
@@ -220,6 +233,28 @@ export default function FrequencyFinalePage() {
         } catch { /* ignore */ }
     }
 
+    const switchAudioLang = (nextLang) => {
+        if (nextLang === audioLang) return
+        setAudioLang(nextLang)
+        fallbackBlobUrlRef.current = ''
+        const nextUrl = `${import.meta.env.BASE_URL}audio/response-0000-${nextLang}.mp3`
+        setResponseWavUrl(nextUrl)
+        setResponsePlaying(false)
+        const el = responseAudioRef.current
+        if (el) {
+            try {
+                el.pause()
+                el.currentTime = 0
+                el.src = nextUrl
+                el.load()
+            } catch { /* ignore */ }
+        }
+        if (connectedAlert) {
+            stopLineTimers()
+            setLogLines(RESPONSE_LINES_BY_LANG[nextLang].map((l) => l.text))
+        }
+    }
+
     const handleOverrideSubmit = (e) => {
         e.preventDefault()
         if (tryOmegaOverride(overrideInput)) {
@@ -238,7 +273,7 @@ export default function FrequencyFinalePage() {
         setLastSavedMode(modeLabel)
         setLogLines([])
 
-        RESPONSE_LINES.forEach(({ delay, text }) => {
+        RESPONSE_LINES_BY_LANG[audioLang].forEach(({ delay, text }) => {
             const t = setTimeout(() => {
                 setLogLines((prev) => [...prev, text])
             }, delay)
@@ -484,9 +519,25 @@ export default function FrequencyFinalePage() {
                         <h1 className="frequency-title">{FREQUENCY_LABEL}</h1>
                         <div className="frequency-sub">USB · RX / TX · {profile.id}</div>
                     </div>
-                    <span className={`frequency-status-lamp status-${status}`}>
-                        {statusLabel}
-                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                        <button
+                            type="button"
+                            className={audioLang === 'ru' ? 'retro-btn active' : 'retro-btn'}
+                            onClick={() => switchAudioLang('ru')}
+                        >
+                            [ RU ]
+                        </button>
+                        <button
+                            type="button"
+                            className={audioLang === 'en' ? 'retro-btn active' : 'retro-btn'}
+                            onClick={() => switchAudioLang('en')}
+                        >
+                            [ EN ]
+                        </button>
+                        <span className={`frequency-status-lamp status-${status}`}>
+                            {statusLabel}
+                        </span>
+                    </div>
                 </div>
 
                 <canvas
@@ -497,25 +548,44 @@ export default function FrequencyFinalePage() {
                     aria-label="Осцилограф частоти 0000.00 kHz"
                 />
 
-                {/* Прихований або видимий реальний HTML5 WAV-плеєр відповіді */}
+                {/* Реальний HTML5 MP3-плеєр відповіді (RU / EN нейроголоси) */}
                 <div
                     className="frequency-alert-banner"
                     role="alert"
                     style={{ display: connectedAlert ? 'block' : 'none' }}
                 >
-                    <div>Кто-то подключился к частоте. Включите звук.</div>
+                    <div>
+                        {audioLang === 'en'
+                            ? 'Someone connected to the frequency. Turn on sound.'
+                            : 'Кто-то подключился к частоте. Включите звук.'}
+                    </div>
                     <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
                         <button type="button" className="retro-btn" onClick={handleReplayResponse}>
-                            [ 🔊 Включить звук ]
+                            {audioLang === 'en' ? '[ 🔊 Turn on sound ]' : '[ 🔊 Включить звук ]'}
                         </button>
                         {responsePlaying && (
                             <button type="button" className="retro-btn" onClick={handleSilence}>
-                                [ ■ Выключить звук ]
+                                {audioLang === 'en' ? '[ ■ Mute ]' : '[ ■ Выключить звук ]'}
                             </button>
                         )}
+                        <button
+                            type="button"
+                            className={audioLang === 'ru' ? 'retro-btn active' : 'retro-btn'}
+                            onClick={() => switchAudioLang('ru')}
+                        >
+                            [ RU ]
+                        </button>
+                        <button
+                            type="button"
+                            className={audioLang === 'en' ? 'retro-btn active' : 'retro-btn'}
+                            onClick={() => switchAudioLang('en')}
+                        >
+                            [ EN ]
+                        </button>
                     </div>
                     <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center' }}>
                         <audio
+                            key={audioLang}
                             ref={responseAudioRef}
                             controls
                             preload="auto"
