@@ -1,14 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SearchForm from './SearchForm.jsx'
 import { ARTICLE_INDEX, HIDDEN_INDEX } from '../data/catalog.js'
+import {
+    getEncryptedConfig,
+    isArticleReadable,
+    getEncodedSiteName,
+    getHiddenDiscoveryPayload,
+} from '../data/argNetwork.js'
 import {
     headerTaglines,
     wikiTitleVariants,
     navVariants,
     randomSmallFakeCount,
 } from '../data/fun.js'
-import { shouldTriggerAnomaly, checkPrefersReducedMotion } from '../utils/anomaly.js'
+import {
+    shouldTriggerAnomaly,
+    checkPrefersReducedMotion,
+    resolveArchiveSlug,
+} from '../utils/anomaly.js'
 import { HEADER_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
 import { withFriction } from '../utils/friction.js'
 import { pick } from '../utils/random.js'
@@ -39,6 +49,25 @@ export default function Header() {
         text: pickMinoritySet(HEADER_TEXT_KEYS, { rate: 0.28 }),
         nums: pickMinoritySet(HEADER_NUM_KEYS, { rate: 0.28 }),
     }))
+
+    // Визначаємо, чи ми зараз на зашифрованій статті — тоді бренд не друкується відкрито
+    const lockedArticleConfig = useMemo(() => {
+        const m = location.pathname.match(/^\/article\/([^/]+)/)
+        if (!m) return null
+        const slug = resolveArchiveSlug(decodeURIComponent(m[1]))
+        const cfg = getEncryptedConfig(slug)
+        if (!cfg || isArticleReadable(slug)) return null
+        return cfg
+    }, [location.pathname])
+
+    const encodedBrand = useMemo(
+        () => (lockedArticleConfig ? getEncodedSiteName(lockedArticleConfig) : null),
+        [lockedArticleConfig]
+    )
+    const encodedDiscovery = useMemo(
+        () => (lockedArticleConfig ? getHiddenDiscoveryPayload(lockedArticleConfig) : null),
+        [lockedArticleConfig]
+    )
 
     useEffect(() => {
         setBogus(createHeaderState())
@@ -90,13 +119,37 @@ export default function Header() {
 
     return (
         <header>
-            <div className="header-brand" onClick={handleLogoClick} style={{ cursor: 'pointer', userSelect: 'none' }} title="Вікіпедія">
-                <h1>
-                    <MutatingText value={bogus.title} animated={animFlags.text.has('title')} />
-                </h1>
-                <span className="header-tagline">
-                    <MutatingText value={bogus.tagline} animated={animFlags.text.has('tagline')} />
-                </span>
+            <div
+                className="header-brand"
+                onClick={handleLogoClick}
+                style={{ cursor: 'pointer', userSelect: lockedArticleConfig ? 'text' : 'none' }}
+                title={lockedArticleConfig ? undefined : 'Вікіпедія'}
+            >
+                {lockedArticleConfig ? (
+                    <>
+                        <h1 className="encrypted-brand-heading">{encodedBrand}</h1>
+                        <span className="header-tagline encrypted-brand-tagline">
+                            <span className="encrypted-brand-chip">{encodedDiscovery}</span>{' '}
+                            <Link
+                                to={`/terminal?input=${encodeURIComponent(encodedDiscovery)}`}
+                                className="chip-send-link"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label="→"
+                            >
+                                [⧉]
+                            </Link>
+                        </span>
+                    </>
+                ) : (
+                    <>
+                        <h1>
+                            <MutatingText value={bogus.title} animated={animFlags.text.has('title')} />
+                        </h1>
+                        <span className="header-tagline">
+                            <MutatingText value={bogus.tagline} animated={animFlags.text.has('tagline')} />
+                        </span>
+                    </>
+                )}
             </div>
             <button
                 type="button"

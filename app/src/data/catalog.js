@@ -64,10 +64,23 @@ export async function loadArticleBySlug(slug) {
 }
 
 export function findSecretSearchMatch(query) {
-    const normalized = query.trim().toLowerCase()
+    const normalized = String(query || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[·—–|]+/g, ' ')
+        .replace(/\s+/g, ' ')
     if (!normalized) return null
-    for (const [keyword, targetSlug] of Object.entries(SECRET_SEARCH_KEYWORDS)) {
+
+    const compact = normalized.replace(/[^a-z0-9а-яіїєґ∞:/.-]/g, '')
+    const entries = Object.entries(SECRET_SEARCH_KEYWORDS)
+        .sort((a, b) => b[0].length - a[0].length)
+
+    for (const [keyword, targetSlug] of entries) {
         if (normalized === keyword || normalized.includes(keyword)) {
+            return targetSlug
+        }
+        const compactKey = keyword.replace(/[^a-z0-9а-яіїєґ∞:/.-]/g, '')
+        if (compactKey.length >= 4 && compact === compactKey) {
             return targetSlug
         }
     }
@@ -75,7 +88,10 @@ export function findSecretSearchMatch(query) {
 }
 
 export function searchArticles(query, { category = 'all', limit = null } = {}) {
-    const normalized = (query || '').trim().toLowerCase()
+    const rawNorm = (query || '').trim().toLowerCase()
+    const normalized = rawNorm
+        .replace(/^(?:вікіпедія|vikipediya|wikipedia)[\s·—–|:-]*/i, '')
+        .trim() || rawNorm
     let pool = category && category !== 'all'
         ? ARTICLE_INDEX.filter((item) => item.category === category)
         : ARTICLE_INDEX

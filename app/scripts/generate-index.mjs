@@ -11,6 +11,13 @@ import * as radioInternet from '../src/data/categories/radioInternet.js'
 import * as artifactsHistory from '../src/data/categories/artifactsHistory.js'
 import * as biologyMind from '../src/data/categories/biologyMind.js'
 import * as hiddenArchive from '../src/data/categories/hiddenArchive.js'
+import {
+    MACHINE_CIPHERS,
+    AFFINE_VALID_A,
+    encryptTextBySpec,
+    decryptTextBySpec,
+    getSelfEncodedCipherName,
+} from '../src/utils/ciphers.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(__dirname, '..')
@@ -92,7 +99,34 @@ const ROOT_UNWRAPPED_SLUGS = [
     'dancing-plague-1518',
 ]
 
+// Build-time round-trip self-test for all 33 ciphers
+const LATIN_ONLY_CIPHERS = new Set([
+    'rot13', 'rot47', 'morse', 'bacon', 'playfair', 'polybius',
+    'tapcode', 'a1z26', 'braille', 'nato', 'runes',
+])
+for (const c of MACHINE_CIPHERS) {
+    const sample = LATIN_ONLY_CIPHERS.has(c.id)
+        ? 'ARCHIVE 1998'
+        : (c.id === 'polybius-uk' || c.id === 'cyrillic-num' ? 'ПРИВІТ СВІТ' : 'Архів 1998')
+    const enc = encryptTextBySpec(sample, c.id, c.defaultParam)
+    const dec = decryptTextBySpec(enc, c.id, c.defaultParam)
+    const ok = c.id === 'playfair'
+        ? dec.replace(/X/g, '').includes('ARCHIVE')
+        : c.id === 'tapcode'
+            ? dec.replace(/K/g, 'C') === sample.replace(/K/g, 'C').replace(/\d+/g, '').trim()
+            : c.id === 'polybius'
+                ? dec.replace(/J/g, 'I') === sample.replace(/J/g, 'I').replace(/\d+/g, '').trim()
+                : (c.id === 'bacon' || c.id === 'a1z26'
+                    ? dec.replace(/\s+/g, '') === sample.replace(/[^A-Z]/gi, '').toUpperCase()
+                    : dec.toUpperCase() === sample.toUpperCase())
+    if (!ok) {
+        console.error(`[ERROR] Cipher self-test failed for "${c.id}":`, { sample, enc, dec })
+        process.exit(1)
+    }
+}
+
 // 14 flagship entries forming the 7 Sector Keystone chains (KEY-01..KEY-07)
+// Усі підказки приховані без plain-text "KEY:", "КЛЮЧ:", "TARGET:", "ЦІЛЬ:", "CIPHER:"
 const CURATED_FLAGSHIPS = [
     {
         slug: 'oumuamua',
@@ -100,10 +134,10 @@ const CURATED_FLAGSHIPS = [
         tier: 'entry',
         cipherType: 'vigenere',
         cipherParam: 'ПРОМІНЬ',
+        keyWord: 'промінь',
         acceptedKeys: ['промінь', 'promin', 'beam'],
         clueSourceSlug: 'fermi-paradox',
         clueCipher: 'morse',
-        cluePlaintext: 'TARGET OUMUAMUA / CIPHER VIGENERE / KEY PROMIN (PRO-MIN)',
     },
     {
         slug: 'vela-incident',
@@ -111,33 +145,33 @@ const CURATED_FLAGSHIPS = [
         tier: 'keystone',
         cipherType: 'caesar',
         cipherParam: 7,
-        acceptedKeys: ['спалах', '7', '+7', 'vela', '1979'],
+        keyWord: 'спалах',
+        acceptedKeys: ['спалах', 'spalakh', '7', '+7', 'vela', '1979'],
         clueSourceSlug: 'oumuamua',
         clueCipher: 'base64',
-        cluePlaintext: 'ЦІЛЬ: vela-incident | ШИФР: Цезар +7 | КЛЮЧ: СПАЛАХ',
         rewardKey: { id: 'KEY-01', sector: 'SEC-01', token: 'VELA-79', label: 'Космос і час' },
     },
     {
         slug: 'upsweep-sound',
         sector: 'SEC-02',
         tier: 'entry',
-        cipherType: 'vigenere',
+        cipherType: 'beaufort',
         cipherParam: 'ХВИЛЯ',
+        keyWord: 'хвиля',
         acceptedKeys: ['хвиля', 'hvylya', 'wave'],
         clueSourceSlug: 'mariana-trench',
         clueCipher: 'hex',
-        cluePlaintext: 'ЦІЛЬ: upsweep-sound | ШИФР: Віженер | КЛЮЧ: ХВИЛЯ',
     },
     {
         slug: 'lake-vostok',
         sector: 'SEC-02',
         tier: 'keystone',
-        cipherType: 'vigenere',
-        cipherParam: 'КРИГА',
-        acceptedKeys: ['крига', 'восток', 'vostok', 'ice'],
+        cipherType: 'affine',
+        cipherParam: '5,8',
+        keyWord: 'крига',
+        acceptedKeys: ['крига', 'kryha', 'восток', 'vostok', 'ice'],
         clueSourceSlug: 'upsweep-sound',
-        clueCipher: 'binary',
-        cluePlaintext: 'TARGET: lake-vostok | KEY: КРИГА (VOSTOK)',
+        clueCipher: 'base32',
         rewardKey: { id: 'KEY-02', sector: 'SEC-02', token: 'VOSTOK-15', label: 'Океан і Земля' },
     },
     {
@@ -146,115 +180,169 @@ const CURATED_FLAGSHIPS = [
         tier: 'entry',
         cipherType: 'atbash',
         cipherParam: null,
-        acceptedKeys: ['дзеркало', 'атбаш', 'atbash', 'mirror'],
+        keyWord: 'дзеркало',
+        acceptedKeys: ['дзеркало', 'dzerkalo', 'атбаш', 'atbash', 'mirror'],
         clueSourceSlug: 'phaistos',
-        clueCipher: 'base64',
-        cluePlaintext: 'ЦІЛЬ: rohonc-codex | ШИФР: Атбаш | КЛЮЧ: ДЗЕРКАЛО',
+        clueCipher: 'bacon',
     },
     {
         slug: 'kryptos',
         sector: 'SEC-03',
         tier: 'keystone',
-        cipherType: 'vigenere',
+        cipherType: 'columnar',
         cipherParam: 'БЕРЛІН',
+        keyWord: 'берлін',
         acceptedKeys: ['берлін', 'berlin', 'berlinclock', 'k4'],
         clueSourceSlug: 'rohonc-codex',
         clueCipher: 'rot13',
-        cluePlaintext: 'TARGET: kryptos | CIPHER: Vigenere | KEY: BERLIN (БЕРЛІН)',
         rewardKey: { id: 'KEY-03', sector: 'SEC-03', token: 'KRYPTOS-K4', label: 'Шифри й книги' },
     },
     {
         slug: 'flannan-isles',
         sector: 'SEC-04',
         tier: 'entry',
-        cipherType: 'caesar',
-        cipherParam: 11,
-        acceptedKeys: ['маяк', '11', '+11', 'flannan'],
+        cipherType: 'railfence',
+        cipherParam: 4,
+        keyWord: 'маяк',
+        acceptedKeys: ['маяк', 'mayak', '4', '11', '+11', 'flannan'],
         clueSourceSlug: 'mary-celeste',
-        clueCipher: 'rot13',
-        cluePlaintext: 'TARGET: flannan-isles | SHIFT: +11 | KEY: MAYAK (МАЯК)',
+        clueCipher: 'a1z26',
     },
     {
         slug: 'somerton-man',
         sector: 'SEC-04',
         tier: 'keystone',
-        cipherType: 'vigenere',
+        cipherType: 'autokey',
         cipherParam: 'ТАМАМ',
+        keyWord: 'тамам',
         acceptedKeys: ['тамам', 'tamam', 'tamam shud', 'шуд'],
         clueSourceSlug: 'flannan-isles',
-        clueCipher: 'hex',
-        cluePlaintext: 'ЦІЛЬ: somerton-man | ШИФР: Віженер | КЛЮЧ: ТАМАМ',
+        clueCipher: 'braille',
         rewardKey: { id: 'KEY-04', sector: 'SEC-04', token: 'TAMAM-48', label: 'Зникнення' },
     },
     {
         slug: 'uvb76',
         sector: 'SEC-05',
         tier: 'entry',
-        cipherType: 'hex',
+        cipherType: 'polybius-uk',
         cipherParam: null,
-        acceptedKeys: ['4625', 'жужалка', 'buzzer', 'mdzhb'],
+        keyWord: 'жужалка',
+        acceptedKeys: ['4625', 'жужалка', 'zhuzhalka', 'buzzer', 'mdzhb'],
         clueSourceSlug: 'conet-project',
         clueCipher: 'morse',
-        cluePlaintext: 'TARGET UVB76 / CIPHER HEX / KEY 4625',
     },
     {
         slug: 'cicada-3301',
         sector: 'SEC-05',
         tier: 'keystone',
-        cipherType: 'vigenere',
-        cipherParam: 'ЦИКАДА',
-        acceptedKeys: ['цикада', '3301', 'cicada', 'liber primus'],
+        cipherType: 'playfair',
+        cipherParam: 'CICADA',
+        keyWord: 'цикада',
+        acceptedKeys: ['цикада', 'tsykada', '3301', 'cicada', 'liber primus'],
         clueSourceSlug: 'uvb76',
-        clueCipher: 'base64',
-        cluePlaintext: 'ЦІЛЬ: cicada-3301 | ШИФР: Віженер | КЛЮЧ: ЦИКАДА',
+        clueCipher: 'octal',
         rewardKey: { id: 'KEY-05', sector: 'SEC-05', token: 'CICADA-3301', label: 'Радіо та інтернет' },
     },
     {
         slug: 'derinkuyu',
         sector: 'SEC-06',
         tier: 'entry',
-        cipherType: 'vigenere',
-        cipherParam: 'ТУНЕЛЬ',
+        cipherType: 'scytale',
+        cipherParam: 5,
+        keyWord: 'тунель',
         acceptedKeys: ['тунель', 'tunel', 'tunnel'],
         clueSourceSlug: 'gobekli-tepe',
         clueCipher: 'binary',
-        cluePlaintext: 'TARGET: derinkuyu | KEY: ТУНЕЛЬ',
     },
     {
         slug: 'piri-reis-map',
         sector: 'SEC-06',
         tier: 'keystone',
-        cipherType: 'caesar',
-        cipherParam: 5,
-        acceptedKeys: ['карта', '5', '+5', '1513', 'piri'],
+        cipherType: 'xor-hex',
+        cipherParam: '1513',
+        keyWord: 'карта',
+        acceptedKeys: ['карта', 'karta', '5', '+5', '1513', 'piri'],
         clueSourceSlug: 'derinkuyu',
-        clueCipher: 'morse',
-        cluePlaintext: 'TARGET PIRI-REIS-MAP / SHIFT 5 / KEY 1513 (KARTA)',
+        clueCipher: 'nato',
         rewardKey: { id: 'KEY-06', sector: 'SEC-06', token: 'PIRI-1513', label: 'Артефакти' },
     },
     {
         slug: 'taos-hum',
         sector: 'SEC-07',
         tier: 'entry',
-        cipherType: 'vigenere',
-        cipherParam: 'ГУЛ',
-        acceptedKeys: ['гул', '56', 'hum', 'таос'],
+        cipherType: 'cyrillic-rot16',
+        cipherParam: null,
+        keyWord: 'гул',
+        acceptedKeys: ['гул', 'hul', '56', 'hum', 'таос'],
         clueSourceSlug: 'dancing-plague-1518',
         clueCipher: 'atbash',
-        cluePlaintext: 'ЦІЛЬ: taos-hum | ШИФР: Віженер | КЛЮЧ: ГУЛ',
     },
     {
         slug: 'blindsight',
         sector: 'SEC-07',
         tier: 'keystone',
-        cipherType: 'base64',
+        cipherType: 'base32',
         cipherParam: null,
-        acceptedKeys: ['тінь', 'v1', 'blindsight', 'сліпозір'],
+        keyWord: 'тінь',
+        acceptedKeys: ['тінь', 'tin', 'v1', 'blindsight', 'сліпозір'],
         clueSourceSlug: 'taos-hum',
-        clueCipher: 'base64',
-        cluePlaintext: 'ЦІЛЬ: blindsight | ШИФР: Base64 | КЛЮЧ: ТІНЬ (V1)',
+        clueCipher: 'reverse',
         rewardKey: { id: 'KEY-07', sector: 'SEC-07', token: 'V1-SHADOW', label: 'Біологія і розум' },
     },
+]
+
+const HIDDEN_DISCOVERY_TARGETS = [
+    { slug: 'entry--0.00', code: '-0.00' },
+    { slug: 'entry-00-61', code: '00:61' },
+    { slug: 'entry-1986-inf', code: '1986.∞' },
+    { slug: 'entry-4625-0', code: '4625.000' },
+    { slug: 'entry--1-21', code: '-1/21' },
+    { slug: 'entry-32-13', code: '32.13' },
+    { slug: 'entry-nan-0', code: 'NaN.0' },
+    { slug: 'entry-404-999', code: '404.999' },
+]
+
+const NOTE_TEMPLATES = [
+    (title, word) => ({
+        before: `У робочому примірнику каталогу «${title}» на полях лишилося єдине слово — `,
+        word,
+        after: ` — закреслене синім олівцем.`,
+    }),
+    (title, word) => ({
+        before: `Черговий архівіст згадав запис «${title}», повторивши тихо: `,
+        word,
+        after: `. Більше нічого в протоколі немає.`,
+    }),
+    (title, word) => ({
+        before: `Серед пошкоджених карток теки «${title}» трапляється дивна помітка `,
+        word,
+        after: ` без дати й підпису.`,
+    }),
+    (title, word) => ({
+        before: `Дослідник, який звіряв «${title}» востаннє, підкреслив лише `,
+        word,
+        after: ` на звороті квитанції.`,
+    }),
+    (title, word) => ({
+        before: `Під час повторної інвентаризації «${title}» виплив фрагмент із словом `,
+        word,
+        after: ` у нижньому рядку.`,
+    }),
+    (title, word) => ({
+        before: `Свідок стверджував, що у тексті про «${title}» усе трималося на понятті `,
+        word,
+        after: `, хоча в друку воно зникло.`,
+    }),
+    (title, word) => ({
+        before: `Бібліографічна картка «${title}» зберегла єдиний рядок зі словом `,
+        word,
+        after: ` і печаткою без номера.`,
+    }),
+    (title, word) => ({
+        before: `У копії «${title}» від 1998 року на цьому місці стоїть `,
+        word,
+        after: `, а далі сторінка чиста.`,
+    }),
 ]
 
 const LEXICON = [
@@ -455,10 +543,17 @@ for (const e of CURATED_FLAGSHIPS) {
     outgoingCounts.set(e.clueSourceSlug, (outgoingCounts.get(e.clueSourceSlug) || 0) + 1)
 }
 
-const BODY_CIPHERS = ['vigenere', 'caesar', 'atbash', 'base64', 'hex', 'binary', 'glagolitic', 'runes', 'leetspeak', 'upsidedown', 'zalgo']
-const EXTRA_CIPHERS = ['vigenere', 'caesar', 'atbash', 'base64', 'hex', 'binary', 'morse', 'rot13', 'glagolitic', 'runes', 'leetspeak', 'upsidedown', 'zalgo']
-const CAESAR_SHIFTS = [3, 5, 7, 9, 11, 13, 17]
-const CLUE_CIPHERS = ['base64', 'hex', 'binary', 'morse', 'rot13', 'atbash']
+const PRIMARY_CIPHER_POOL = MACHINE_CIPHERS.map((c) => c.id) // All 33 distinct invertible ciphers!
+const EXTRA_CIPHERS = [...PRIMARY_CIPHER_POOL, 'leetspeak', 'upsidedown', 'zalgo']
+const CAESAR_SHIFTS = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 29]
+const RAIL_COUNTS = [2, 3, 4, 5, 6, 7]
+const XOR_KEYS = ['98', '77', '42', '13', '00', '46', '25', '86', '99']
+const CLUE_CHIP_CIPHERS = [
+    'base64', 'base32', 'hex', 'binary', 'octal', 'morse', 'bacon',
+    'atbash', 'caesar', 'rot13', 'rot47', 'reverse', 'word-reverse',
+    'a1z26', 'braille', 'nato', 'railfence', 'scytale', 'glagolitic',
+    'runes', 'xor-hex',
+]
 
 function hashSlug(str) {
     let h = 2166136261 >>> 0
@@ -470,47 +565,121 @@ function hashSlug(str) {
     return h >>> 0
 }
 
+function pickParamForCipher(cipherType, seedStr, fallbackWord = null) {
+    const h = hashSlug(seedStr)
+    if (cipherType === 'caesar') return CAESAR_SHIFTS[h % CAESAR_SHIFTS.length]
+    if (cipherType === 'railfence' || cipherType === 'scytale') return RAIL_COUNTS[h % RAIL_COUNTS.length]
+    if (cipherType === 'affine') {
+        const a = AFFINE_VALID_A[h % AFFINE_VALID_A.length]
+        const b = (Math.floor(h / 7) % 21) + 2
+        return `${a},${b}`
+    }
+    if (cipherType === 'xor-hex') return XOR_KEYS[h % XOR_KEYS.length]
+    if (cipherType === 'vigenere' || cipherType === 'beaufort' || cipherType === 'autokey' || cipherType === 'columnar') {
+        return fallbackWord || LEXICON[h % LEXICON.length]
+    }
+    if (cipherType === 'playfair') {
+        const word = fallbackWord || LEXICON[h % LEXICON.length]
+        return translitUk(word).replace(/[^A-Z]/g, '') || 'CIPHER'
+    }
+    return null
+}
+
 function buildOrganicCiphers(entry) {
     const r = hashSlug(`${entry.slug}:cnt`) % 100
     let targetCount = 1
-    if (r < 22) targetCount = 1
-    else if (r < 50) targetCount = 2
-    else if (r < 74) targetCount = 3
-    else if (r < 90) targetCount = 4
-    else if (r < 96) targetCount = 5
+    if (r < 20) targetCount = 1
+    else if (r < 48) targetCount = 2
+    else if (r < 72) targetCount = 3
+    else if (r < 88) targetCount = 4
+    else if (r < 95) targetCount = 5
     else targetCount = 6
 
     const list = [{ cipherType: entry.cipherType, cipherParam: entry.cipherParam ?? null }]
     const usedTypes = new Set([entry.cipherType])
 
     let attempt = 0
-    while (list.length < targetCount && attempt < 40) {
+    while (list.length < targetCount && attempt < 60) {
         const pickIdx = hashSlug(`${entry.slug}:c:${list.length}:${attempt}`) % EXTRA_CIPHERS.length
         const candidateType = EXTRA_CIPHERS[pickIdx]
         attempt++
         if (usedTypes.has(candidateType)) continue
         usedTypes.add(candidateType)
 
-        let cipherParam = null
-        if (candidateType === 'caesar') {
-            cipherParam = CAESAR_SHIFTS[hashSlug(`${entry.slug}:shift:${list.length}`) % CAESAR_SHIFTS.length]
-        } else if (candidateType === 'vigenere') {
-            cipherParam = LEXICON[hashSlug(`${entry.slug}:key:${list.length}`) % LEXICON.length]
-        }
-
+        const cipherParam = pickParamForCipher(candidateType, `${entry.slug}:p:${list.length}`)
         list.push({ cipherType: candidateType, cipherParam })
     }
 
     return list
 }
 
+function buildClueChain(entry, targetTitle, word) {
+    const h = hashSlug(`${entry.slug}:chain`)
+    const stageCount = (h % 3 === 0) ? 3 : 2
+    const chain = []
+    const used = new Set()
+
+    const primaryClueCipher = CLUE_CHIP_CIPHERS.includes(entry.clueCipher)
+        ? entry.clueCipher
+        : CLUE_CHIP_CIPHERS[h % CLUE_CHIP_CIPHERS.length]
+
+    const targetLat = entry.slug.toUpperCase().replace(/-/g, ' ')
+    const wordLat = translitUk(word).toUpperCase() || word.toUpperCase()
+    const selfName = getSelfEncodedCipherName(entry.cipherType, entry.cipherParam)
+
+    const rawPayloads = stageCount === 3
+        ? [targetLat, selfName, wordLat]
+        : [targetLat, wordLat]
+
+    for (let i = 0; i < stageCount; i++) {
+        let cType = i === 0 ? primaryClueCipher : CLUE_CHIP_CIPHERS[hashSlug(`${entry.slug}:cc:${i}`) % CLUE_CHIP_CIPHERS.length]
+        let tries = 0
+        while (used.has(cType) && tries < 25) {
+            tries++
+            cType = CLUE_CHIP_CIPHERS[hashSlug(`${entry.slug}:cc:${i}:${tries}`) % CLUE_CHIP_CIPHERS.length]
+        }
+        used.add(cType)
+
+        const cParam = pickParamForCipher(cType, `${entry.slug}:cp:${i}`)
+        let plain = rawPayloads[i]
+        // Keep stage payload compatible with Latin-only ciphers cleanly
+        if (LATIN_ONLY_CIPHERS.has(cType)) {
+            plain = i === 1 && stageCount === 3
+                ? translitUk(entry.slug.replace(/-/g, ' ')).toUpperCase()
+                : plain.replace(/[^A-Z0-9 -]/g, '').trim() || wordLat
+        }
+        if (cType === 'bacon' || cType === 'a1z26') {
+            plain = plain.replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim() || 'SIGNAL'
+        }
+        const encoded = encryptTextBySpec(plain, cType, cParam)
+
+        chain.push({
+            encoded,
+            expected: plain,
+            cipherType: cType,
+            cipherParam: cParam ?? null,
+        })
+    }
+
+    const template = NOTE_TEMPLATES[h % NOTE_TEMPLATES.length]
+    const clueNote = template(targetTitle, word)
+    return { clueChain: chain, clueNote }
+}
+
 // Queue starts with all readable roots and all flagship entries so every node hangs off a reachable parent
 const parentQueue = [...ROOT_UNWRAPPED_SLUGS, ...CURATED_FLAGSHIPS.map((e) => e.slug)]
-const encryptedEntries = [...CURATED_FLAGSHIPS]
+const encryptedEntries = CURATED_FLAGSHIPS.map((e) => ({ ...e }))
 
 const remainingArticles = publicArticles.filter(
     (a) => !rootSet.has(a.slug) && !curatedMap.has(a.slug)
 )
+
+// Shuffle starting offset across all 33 primary ciphers to maximize variety (almost every article distinct!)
+const usedFlagshipCiphers = new Set(CURATED_FLAGSHIPS.map((e) => e.cipherType))
+const orderedPrimaryPool = [
+    ...PRIMARY_CIPHER_POOL.filter((c) => !usedFlagshipCiphers.has(c)),
+    ...PRIMARY_CIPHER_POOL.filter((c) => usedFlagshipCiphers.has(c)),
+]
 
 let lexIdx = 0
 for (let i = 0; i < remainingArticles.length; i++) {
@@ -518,14 +687,10 @@ for (let i = 0; i < remainingArticles.length; i++) {
     const keyword = LEXICON[lexIdx % LEXICON.length]
     lexIdx++
 
-    const cipherType = BODY_CIPHERS[i % BODY_CIPHERS.length]
-    const cipherParam = cipherType === 'caesar'
-        ? CAESAR_SHIFTS[i % CAESAR_SHIFTS.length]
-        : cipherType === 'vigenere'
-            ? keyword
-            : null
+    const cipherType = orderedPrimaryPool[i % orderedPrimaryPool.length]
+    const cipherParam = pickParamForCipher(cipherType, `${art.slug}:prim:${i}`, keyword)
 
-    const clueCipher = CLUE_CIPHERS[i % CLUE_CIPHERS.length]
+    const clueCipher = CLUE_CHIP_CIPHERS[i % CLUE_CHIP_CIPHERS.length]
     const asciiKey = translitUk(keyword).toLowerCase()
     const acceptedKeys = Array.from(new Set([
         keyword.toLowerCase(),
@@ -544,17 +709,11 @@ for (let i = 0; i < remainingArticles.length; i++) {
         }
     }
     if (!clueSourceSlug) {
-        // Fallback: allow 3rd clue if all parents have 2
         clueSourceSlug = parentQueue.find((c) => c !== art.slug)
     }
 
     outgoingCounts.set(clueSourceSlug, (outgoingCounts.get(clueSourceSlug) || 0) + 1)
     parentQueue.push(art.slug)
-
-    const isAsciiClue = clueCipher === 'morse' || clueCipher === 'rot13'
-    const cluePlaintext = isAsciiClue
-        ? `TARGET: ${art.slug} | KEY: ${translitUk(keyword)}`
-        : `ЦІЛЬ: ${art.slug} | КЛЮЧ: ${keyword}`
 
     encryptedEntries.push({
         slug: art.slug,
@@ -562,22 +721,44 @@ for (let i = 0; i < remainingArticles.length; i++) {
         tier: 'web',
         cipherType,
         cipherParam,
+        keyWord: keyword.toLowerCase(),
         acceptedKeys,
         clueSourceSlug,
         clueCipher,
-        cluePlaintext,
     })
 }
 
-// 4b. Assign organic variable number of active ciphers per encrypted article (1..6)
+// 4b. Assign organic variable number of active ciphers (1..6), hidden search discovery target, and zero-hint clue chains
+const articleBySlug = new Map(allFullArticles.map((a) => [a.slug, a]))
 const cipherCountDist = new Map()
-for (const entry of encryptedEntries) {
+const distinctPrimaryCiphers = new Set()
+
+for (let i = 0; i < encryptedEntries.length; i++) {
+    const entry = encryptedEntries[i]
+    distinctPrimaryCiphers.add(entry.cipherType)
     entry.ciphers = buildOrganicCiphers(entry)
     const cLen = entry.ciphers.length
     cipherCountDist.set(cLen, (cipherCountDist.get(cLen) || 0) + 1)
+
+    const discovery = HIDDEN_DISCOVERY_TARGETS[i % HIDDEN_DISCOVERY_TARGETS.length]
+    entry.hiddenSearchSlug = discovery.slug
+    entry.hiddenSearchCode = discovery.code
+
+    const targetArt = articleBySlug.get(entry.slug)
+    const targetTitle = targetArt ? targetArt.id : entry.slug
+    const word = entry.keyWord || entry.acceptedKeys[0]
+    const { clueChain, clueNote } = buildClueChain(entry, targetTitle, word)
+    entry.clueChain = clueChain
+    entry.clueNote = clueNote
+    delete entry.keyWord
 }
+
 if (cipherCountDist.size < 4) {
     console.error(`[ERROR] Expected >= 4 distinct cipher counts per article, got ${cipherCountDist.size}`)
+    process.exit(1)
+}
+if (distinctPrimaryCiphers.size < 25) {
+    console.error(`[ERROR] Expected >= 25 distinct primary cipher types, got ${distinctPrimaryCiphers.size}`)
     process.exit(1)
 }
 
@@ -635,12 +816,19 @@ if (keystones.length !== 7) {
 // Write generatedArgWeb.js
 const argFileContent = `// AUTO-GENERATED by scripts/generate-index.mjs — do not edit manually.
 // Encrypted articles: ${encryptedEntries.length} / ${publicArticles.length} (${pct}%) | Unwrapped roots: ${ROOT_UNWRAPPED_SLUGS.length}
-// BFS Reachability verified: ${encryptedEntries.length}/${encryptedEntries.length} (100%)
+// Distinct primary ciphers: ${distinctPrimaryCiphers.size} | BFS Reachability verified: ${encryptedEntries.length}/${encryptedEntries.length} (100%)
 
 export const ROOT_UNWRAPPED_SLUGS = ${JSON.stringify(ROOT_UNWRAPPED_SLUGS, null, 2)}
 
 export const ENCRYPTED_ARTICLES = ${JSON.stringify(encryptedEntries, null, 2)}
 `
+const forbiddenLeaks = ['KEY:', 'КЛЮЧ:', 'TARGET:', 'ЦІЛЬ:', 'CIPHER:', 'ШИФР:']
+for (const token of forbiddenLeaks) {
+    if (argFileContent.includes(token)) {
+        console.error(`[ERROR] Plain-text hint leak detected in generatedArgWeb.js: "${token}"`)
+        process.exit(1)
+    }
+}
 fs.writeFileSync(outArgFile, argFileContent, 'utf8')
 
 // Write articleIndex.js
@@ -693,5 +881,5 @@ const distSummary = Array.from(cipherCountDist.entries())
     .map(([k, v]) => `${k}:${v}`)
     .join(', ')
 console.log(
-    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). Cipher layers distribution (${distSummary}). 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
+    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), ${distinctPrimaryCiphers.size} distinct primary ciphers, BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). Cipher layers distribution (${distSummary}). 0 plain-text leaks, 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
 )

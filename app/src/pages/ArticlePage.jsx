@@ -12,6 +12,7 @@ import {
     isArticleUnlocked,
     getClearArchiveMode,
     pickBlockCipher,
+    getHiddenDiscoveryPayload,
 } from '../data/argNetwork.js'
 import { encryptSegments, encryptTextBySpec } from '../utils/ciphers.js'
 import { mistakes } from '../data/fun.js'
@@ -59,7 +60,15 @@ export default function ArticlePage() {
                 if (cancelled) return
                 setArticle(loaded)
                 setLoading(false)
-                document.title = loaded ? `${loaded.title} — Вікіпедія` : 'Вікіпедія'
+                if (loaded) {
+                    const enc = getEncryptedConfig(loaded.slug)
+                    const locked = Boolean(enc) && !isArticleUnlocked(loaded.slug) && !getClearArchiveMode()
+                    document.title = locked
+                        ? encryptTextBySpec(loaded.title, enc.cipherType, enc.cipherParam)
+                        : `${loaded.title} — Вікіпедія`
+                } else {
+                    document.title = 'Вікіпедія'
+                }
                 if (loaded?.hidden) {
                     recordDiscoveredArchive(loaded.slug)
                 }
@@ -81,6 +90,21 @@ export default function ArticlePage() {
         if (!encryptedConfig) return true
         return isArticleUnlocked(encryptedConfig.slug) || getClearArchiveMode()
     }, [encryptedConfig, unlockVersion])
+
+    const displayEncrypted = Boolean(encryptedConfig) && (!isUnlocked || showCipherRaw)
+    const encodedDiscoveryPayload = useMemo(
+        () => (displayEncrypted && encryptedConfig ? getHiddenDiscoveryPayload(encryptedConfig) : ''),
+        [displayEncrypted, encryptedConfig]
+    )
+
+    useEffect(() => {
+        if (!article) return
+        if (displayEncrypted && encryptedConfig) {
+            document.title = encryptTextBySpec(article.title, encryptedConfig.cipherType, encryptedConfig.cipherParam)
+        } else {
+            document.title = `${article.title} — Вікіпедія`
+        }
+    }, [article, displayEncrypted, encryptedConfig])
 
     const cluesHosted = useMemo(
         () => (slug ? getCluesHostedInArticle(slug) : []),
@@ -118,24 +142,38 @@ export default function ArticlePage() {
         )
     }
 
-    const displayEncrypted = Boolean(encryptedConfig) && (!isUnlocked || showCipherRaw)
     let blockIdx = 0
 
     return (
         <div className="main-card-container">
             <div className="content">
                 <div className="wiki-site-sub">
-                    <span>Матеріал з Вікіпедії — вільної енциклопедії.</span>
-                    {!article.hidden && categoryMeta && (
+                    {displayEncrypted ? (
+                        <span className="encrypted-brand-subline">
+                            <span className="encrypted-brand-chip">{encodedDiscoveryPayload}</span>{' '}
+                            <Link
+                                to={`/terminal?input=${encodeURIComponent(encodedDiscoveryPayload)}`}
+                                className="chip-send-link"
+                                aria-label="→"
+                            >
+                                [⧉]
+                            </Link>
+                        </span>
+                    ) : (
                         <>
-                            {' '}
-                            <span className="wiki-sub-cat">
-                                Категорія: <Link to={`/archive?cat=${categoryMeta.id}`}>{categoryMeta.name}</Link>
-                            </span>
+                            <span>Матеріал з Вікіпедії — вільної енциклопедії.</span>
+                            {!article.hidden && categoryMeta && (
+                                <>
+                                    {' '}
+                                    <span className="wiki-sub-cat">
+                                        Категорія: <Link to={`/archive?cat=${categoryMeta.id}`}>{categoryMeta.name}</Link>
+                                    </span>
+                                </>
+                            )}
+                            {article.hidden && (
+                                <span className="wiki-sub-cat"> [{article.id}]</span>
+                            )}
                         </>
-                    )}
-                    {article.hidden && (
-                        <span className="wiki-sub-cat"> [{article.id}]</span>
                     )}
                 </div>
 

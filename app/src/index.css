@@ -2759,3 +2759,280 @@ body::after {
         opacity: 1;
     }
 }
+
+/* ==========================================================================
+   PHASE 3: ЦИКЛІЧНІ ФРАГМЕНТИ, ЗАШИФРОВАНИЙ БРЕНД ТА ГОЛА КРИПТОМАШИНА
+   ========================================================================== */
+
+.cipher-chip,
+.clue-chip {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84em;
+    background: #eeece2;
+    border: 1px solid #8a887d;
+    color: #181815;
+    padding: 1px 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    text-align: left;
+}
+
+.cipher-chip:hover,
+.clue-chip:hover {
+    border-color: #181815;
+    background: #e4e1d3;
+}
+
+.cipher-chip.resolved {
+    background: transparent;
+    border-style: dotted;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: inherit;
+    word-break: normal;
+}
+
+.chip-pips {
+    font-size: 0.72em;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.chip-send-link {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.76rem;
+    color: #44423b;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.chip-send-link:hover {
+    color: var(--a-color);
+    text-decoration: none;
+}
+
+.clue-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.clue-chip-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.clue-self-sig {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    color: #5d5b52;
+    border: 1px dotted #969487;
+    padding: 0 4px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.clue-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.clue-inline-input {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    min-width: 160px;
+    max-width: 100%;
+}
+
+.clue-note-revealed {
+    border-top: 1px dotted #969487;
+}
+
+.clue-witness-sentence {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #262520;
+    line-height: 1.5;
+}
+
+/* Ледь помітна типографічна аномалія ключа всередині звичайного речення */
+.subtle-key-word {
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: #121210;
+}
+
+.decryptor-sig-emblem {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: #3a3933;
+    border: 1px dotted #8a887d;
+    padding: 2px 6px;
+    text-decoration: none;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.decryptor-sig-emblem:hover {
+    border-color: #181815;
+    color: #0000cc;
+}
+
+.encrypted-brand-heading {
+    font-family: "Courier New", Courier, monospace !important;
+    letter-spacing: 0.02em;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.encrypted-brand-tagline,
+.encrypted-brand-subline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.encrypted-brand-chip {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.76rem;
+    background: #eeece2;
+    border: 1px dotted #8a887d;
+    color: #1e1d19;
+    padding: 1px 5px;
+    user-select: text;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Гола криптомашина (/terminal) */
+.cipher-machine-title {
+    font-family: "Courier New", Courier, monospace;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+}
+
+.cipher-machine-rack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cipher-stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cipher-stage-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #eae8de;
+    border: 1px solid #969487;
+}
+
+.cipher-stage-num {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    min-width: 24px;
+    color: #181815;
+}
+
+.cipher-dir-btn {
+    min-width: 30px;
+    padding: 2px 6px;
+}
+
+.cipher-stage-select {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    min-width: 170px;
+    max-width: 100%;
+    flex: 1 1 200px;
+}
+
+.cipher-dial-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.cipher-dial-btn {
+    min-width: 26px;
+    padding: 2px 6px;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.cipher-dial-val {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    min-width: 22px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.cipher-param-input {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    width: 130px;
+    max-width: 100%;
+}
+
+.cipher-machine-actions {
+    align-items: center;
+}
+
+.resonance-meter {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border: 1px inset #969487;
+    background: #fcfbf7;
+}
+
+.res-bar {
+    color: #b4b1a4;
+}
+
+.res-bar.on {
+    color: #181815;
+}
+
+.resonance-lv-5 .res-bar.on {
+    color: #1b6b2b;
+}
+
+.cipher-output-actions {
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
+.cipher-machine-count {
+    font-family: "Courier New", Courier, monospace;
+    margin-top: 0;
+}

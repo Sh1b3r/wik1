@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { tryUnlockArticle } from '../data/argNetwork.js'
+import { getSelfEncodedCipherName } from '../utils/ciphers.js'
 import { shouldResistClick } from '../utils/friction.js'
 
 export default function DecryptorBox({ config, onUnlocked }) {
     const [keyInput, setKeyInput] = useState('')
-    const [error, setError] = useState('')
+    const [mismatch, setMismatch] = useState(false)
     const [rewardMsg, setRewardMsg] = useState('')
+
+    const selfEncodedSig = getSelfEncodedCipherName(config.cipherType, config.cipherParam)
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -15,13 +18,13 @@ export default function DecryptorBox({ config, onUnlocked }) {
         }
         const result = tryUnlockArticle(config.slug, keyInput)
         if (!result.ok) {
-            setError('Невідповідний ключ.')
+            setMismatch(true)
             setRewardMsg('')
             return
         }
-        setError('')
+        setMismatch(false)
         if (result.rewardKey) {
-            setRewardMsg(`Зафіксовано фрагмент: ${result.rewardKey.id} // ${result.rewardKey.token}`)
+            setRewardMsg(`${result.rewardKey.id} // ${result.rewardKey.token}`)
         }
         if (onUnlocked) {
             onUnlocked(result.rewardKey || null)
@@ -31,25 +34,24 @@ export default function DecryptorBox({ config, onUnlocked }) {
     return (
         <div className="decryptor-inline-bar">
             <form className="decryptor-inline-form" onSubmit={handleSubmit}>
-                <label htmlFor={`rev-key-${config.slug}`} className="decryptor-label">
-                    Ключ ревізії:
-                </label>
+                <Link to="/terminal" className="decryptor-sig-emblem" aria-label="→">
+                    {selfEncodedSig}
+                </Link>
                 <input
                     id={`rev-key-${config.slug}`}
                     type="text"
                     className="retro-input decryptor-input"
-                    placeholder="..."
+                    placeholder="…"
                     value={keyInput}
                     onChange={(e) => {
                         setKeyInput(e.target.value)
-                        if (error) setError('')
+                        if (mismatch) setMismatch(false)
                     }}
                     autoComplete="off"
                 />
-                <button type="submit" className="retro-btn">[ OK ]</button>
-                <Link to="/terminal" className="decryptor-help-link" title="Термінал">[ ? ]</Link>
+                <button type="submit" className="retro-btn">[ ↵ ]</button>
+                {mismatch && <span className="decryptor-error-quiet">≠</span>}
             </form>
-            {error && <div className="decryptor-error-quiet">{error}</div>}
             {rewardMsg && <div className="decryptor-reward-quiet">{rewardMsg}</div>}
         </div>
     )

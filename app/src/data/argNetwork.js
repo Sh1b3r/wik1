@@ -1,4 +1,7 @@
-import { CIPHER_LABELS, encryptTextBySpec } from '../utils/ciphers.js'
+import {
+    encryptTextBySpec,
+    getSelfEncodedCipherName,
+} from '../utils/ciphers.js'
 import { ENCRYPTED_ARTICLES, ROOT_UNWRAPPED_SLUGS } from './generatedArgWeb.js'
 
 export { ENCRYPTED_ARTICLES, ROOT_UNWRAPPED_SLUGS }
@@ -38,9 +41,21 @@ export function getEncryptedConfig(slug) {
     return {
         ...entry,
         ciphers,
-        cipherLabel: CIPHER_LABELS[entry.cipherType] || entry.cipherType,
-        clueCipherLabel: CIPHER_LABELS[entry.clueCipher] || entry.clueCipher,
+        cipherLabel: getSelfEncodedCipherName(entry.cipherType, entry.cipherParam),
+        clueCipherLabel: getSelfEncodedCipherName(entry.clueCipher, null),
     }
+}
+
+export function getHiddenDiscoveryPayload(config) {
+    if (!config) return ''
+    const code = config.hiddenSearchCode || '-0.00'
+    const raw = `Вікіпедія ${code}`
+    return encryptTextBySpec(raw, config.cipherType, config.cipherParam)
+}
+
+export function getEncodedSiteName(config) {
+    if (!config) return 'Вікіпедія'
+    return encryptTextBySpec('Вікіпедія', config.cipherType, config.cipherParam)
 }
 
 export function pickBlockCipher(config, blockIndex = 0, slug = '') {
@@ -93,9 +108,10 @@ export function getCluesHostedInArticle(slug) {
         .filter((item) => item.clueSourceSlug === slug)
         .map((item, idx) => ({
             clueId: `${slug}-c${idx}`,
-            clueCipher: item.clueCipher,
-            clueCipherLabel: CIPHER_LABELS[item.clueCipher] || item.clueCipher,
-            encodedClue: encryptTextBySpec(item.cluePlaintext, item.clueCipher, null),
+            targetSlug: item.slug,
+            targetCipherSelfTag: getSelfEncodedCipherName(item.cipherType, item.cipherParam),
+            clueChain: Array.isArray(item.clueChain) ? item.clueChain : [],
+            clueNote: item.clueNote || null,
         }))
 }
 
