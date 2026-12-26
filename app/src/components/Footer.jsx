@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { pick, randomInt } from '../utils/random.js'
 import { checkPrefersReducedMotion } from '../utils/anomaly.js'
 import { FOOTER_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
+import { pickDriftedUiText } from '../utils/localeDrift.js'
 import {
     months,
     parsoids,
@@ -13,7 +14,7 @@ import {
 import { MutatingText, RouletteNumber } from './MutatingSlot.jsx'
 import ScrambleLink from './ScrambleLink.jsx'
 
-const FOOTER_TEXT_KEYS = ['month', 'parsoid']
+const FOOTER_TEXT_KEYS = ['month', 'parsoid', 'visitorLabel']
 const FOOTER_NUM_KEYS = ['hitCount', 'hour', 'minute', 'day', 'year']
 
 function createEditedState() {
@@ -35,6 +36,7 @@ export default function Footer() {
 
     const [edited, setEdited] = useState(createEditedState)
     const [hitCount, setHitCount] = useState(() => randomHitCounter())
+    const [visitorLabel, setVisitorLabel] = useState(() => pickDriftedUiText('footerVisitor', { driftChance: 0.22 }))
     const [animFlags, setAnimFlags] = useState(() => ({
         text: pickMinoritySet(FOOTER_TEXT_KEYS, { rate: 0.3 }),
         nums: pickMinoritySet(FOOTER_NUM_KEYS, { rate: 0.28 }),
@@ -53,6 +55,9 @@ export default function Footer() {
                 nums: pickMinoritySet(FOOTER_NUM_KEYS, { rate: 0.28 }),
             })
             setHitCount(randomHitCounter())
+            if (Math.random() < 0.35) {
+                setVisitorLabel(pickDriftedUiText('footerVisitor', { driftChance: 0.4 }))
+            }
             setEdited((prev) => {
                 const keys = ['hour', 'minute', 'day', 'month', 'year', 'parsoid']
                 const toMutate = Math.random() < 0.5 ? 1 : 2
@@ -102,7 +107,11 @@ export default function Footer() {
                 <MutatingText value={edited.parsoid} animated={animFlags.text.has('parsoid')} className="parsoid" />.
             </p>
             <div className="retro-hit-row">
-                <span className="retro-hit-label">Відвідувач №</span>
+                <MutatingText
+                    value={visitorLabel}
+                    animated={animFlags.text.has('visitorLabel')}
+                    className="retro-hit-label"
+                />
                 <RouletteNumber
                     value={hitCount}
                     animated={animFlags.nums.has('hitCount')}

@@ -14,7 +14,7 @@ export const parsoids = [
     "Temu", "АЛіекспресс", "Ilon Mask", "Steve Job", "Mark Cucketburg",
     "Stephen King",
     "Parsoid v0.0.0-null", "NOAA-SOSUS", "UVB-76 Relay", "IndexDaemon",
-    "Невідомий архівіст", "Observer_404", "Liber Primus Parser"
+    "автоіндекс 0x00", "без ініціатора", "модель-нуль", "null-token", "інтерполяція", "Liber Primus Parser"
 ]
 
 export const weekdayArr = [
@@ -87,6 +87,8 @@ export const headerTaglines = [
     "Netscape 3.0 Compatible Mirror",
     "Parsoid Cache · стан: сумнівний",
     "Енциклопедія, яку редагує хтось інший",
+    "Енциклопедія без редакції",
+    "Автоматичний зріз · автор: ∅",
     "Локальна копія від 32.13.1999",
     "Редакція: [████]",
     "Версія 2001 · підключення нестабільне",
@@ -109,6 +111,8 @@ export const welcomeHeadingVariants = [
 
 export const welcomeSubVariants = [
     "вільної енциклопедії, яку може редагувати кожен.",
+    "вільної енциклопедії, яку не писав ніхто.",
+    "вільної енциклопедії, яку не редагував ніхто.",
     "вільної енциклопедії, яку може редагувати хтось.",
     "нежок итавугадер ежом укя ,їідеполкицне їоньлів",
     "v1ln0i 3ntsykl0p3d1i, y4ku m0zh3 r3d4huv4ty k0zh3n.",

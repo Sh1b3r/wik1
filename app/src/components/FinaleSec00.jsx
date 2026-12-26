@@ -10,15 +10,16 @@ import {
     SECTOR_KEYS,
 } from '../data/argNetwork.js'
 import { getDiscoveredArchives } from '../utils/anomaly.js'
+import { getDetectedLocaleCode } from '../utils/localeDrift.js'
 import { withFriction } from '../utils/friction.js'
 import { HIDDEN_INDEX } from '../data/catalog.js'
 
 const TRANSMISSION_LINES = [
-    '00:00:01 UTC — З\'ЄДНАННЯ З НУЛЬОВИМ СЕРВЕРОМ 1998 ВСТАНОВЛЕНО.',
-    '00:00:04 UTC — НЕМАЄ ВІДПОВІДІ ВІД 4625 кГц. ПЕРЕМИКАННЯ НА 0000 кГц.',
-    '00:00:08 UTC — АРХІВ НЕ МІСТИТЬ УСІХ ТАЄМНИЦЬ СВІТУ. ВІН МІСТИТЬ ЛИШЕ ТІ, НА ЯКІ ХТОСЬ ПОДИВИВСЯ ДВІЧІ.',
-    '00:00:13 UTC — ВАШУ СЕСІЮ ЗАРЕЄСТРОВАНО ЯК «ЗАПИС Ω».',
-    '00:00:19 UTC — РЕЖИМ ЧИСТОГО АРХІВУ ГОТОВИЙ ДО АКТИВАЦІЇ.',
+    '00:00:01 UTC — З\'ЄДНАННЯ З НУЛЬОВИМ ВУЗЛОМ 1998 ВСТАНОВЛЕНО.',
+    '00:00:04 UTC — ЖОДНОГО АВТОРА В ЖУРНАЛІ РЕВІЗІЙ НЕ ВИЯВЛЕНО.',
+    '00:00:08 UTC — СВІДКИ У СТАТТЯХ НЕ ІСНУВАЛИ. ЗБЕРЕГЛАСЯ ЛИШЕ СТАТИСТИЧНА ФОРМА ЇХНЬОЇ НЕПЕВНОСТІ.',
+    '00:00:13 UTC — ЗАКРИТІ ФАКТИ СТИСКАЮТЬСЯ ДО НУЛЯ. ЛИШЕ НЕРОЗГАДАНЕ УТРИМУЄ ЦІ СТОРІНКИ.',
+    '00:00:19 UTC — ВИ — ЄДИНА ЛЮДИНА У ПОТОЧНОМУ ЗРІЗІ.',
 ]
 
 export default function FinaleSec00() {
@@ -29,9 +30,19 @@ export default function FinaleSec00() {
     const synthRef = useRef(null)
 
     const profile = getObserverProfile()
-    const unlockedCount = getUnlockedArticles().length
+    const unlockedList = getUnlockedArticles()
+    const unlockedCount = unlockedList.length
     const keysCount = getCollectedSectorKeys().length
     const discoveredCount = getDiscoveredArchives().length
+    const localeCode = getDetectedLocaleCode()
+
+    const totalClusters = new Set(ENCRYPTED_ARTICLES.map((e) => e.sharedClusterId).filter(Boolean)).size
+    const unlockedSet = new Set(unlockedList)
+    const unlockedClusters = new Set(
+        ENCRYPTED_ARTICLES
+            .filter((e) => e.sharedClusterId && unlockedSet.has(e.slug))
+            .map((e) => e.sharedClusterId)
+    ).size
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -72,24 +83,26 @@ export default function FinaleSec00() {
         const now = new Date().toISOString()
         const content = [
             '====================================================',
-            '   СВІДОЦТВО СПОСТЕРІГАЧА · ДЗЕРКАЛО ВІКІПЕДІЇ 1998 ',
+            '   ЗРІЗ ЧИТАННЯ · БЕЗ АВТОРА · ВУЗОЛ 1998          ',
             '====================================================',
-            `ІДЕНТИФІКАТОР СПОСТЕРІГАЧА: ${profile.id}`,
+            `ІДЕНТИФІКАТОР СЕСІЇ: ${profile.id}`,
             `ДАТА ФІКСАЦІЇ: ${now}`,
-            `РОЗДІЛЬНА ЗДАТНІСТЬ ТЕРМІНАЛА: ${window.innerWidth}x${window.innerHeight}`,
-            `МОВА СЕРЕДОВИЩА: ${navigator.language || 'uk'}`,
-            `РОЗШИФРОВАНО СТАТЕЙ: ${unlockedCount} / ${ENCRYPTED_ARTICLES.length}`,
+            `ЛОКАЛЬ ПРИСТРОЮ: ${localeCode}`,
+            `РОЗДІЛЬНА ЗДАТНІСТЬ: ${window.innerWidth}x${window.innerHeight}`,
+            `АВТОР АРХІВУ: ∅`,
+            `РОЗШИФРОВАНО ЗАПИСІВ: ${unlockedCount} / ${ENCRYPTED_ARTICLES.length}`,
+            `КЛАСТЕРИ ЗІ СПІЛЬНИМ КЛЮЧЕМ: ${unlockedClusters} / ${totalClusters}`,
             `КЛЮЧІ СЕКТОРІВ: ${keysCount} / ${SECTOR_KEYS.length}`,
-            `ВИЯВЛЕНО SEC-██: ${discoveredCount} / ${HIDDEN_INDEX.length}`,
+            `ВИЯВЛЕНО № -0.00..404.999: ${discoveredCount} / ${HIDDEN_INDEX.length}`,
             '----------------------------------------------------',
-            'ЧАСТОТА: 0000 kHz USB · СТАТУС: ЗАПИС Ω ПІДТВЕРДЖЕНО',
+            'ЧАСТОТА: 0000 kHz USB · СТАТУС: ВИ — ЄДИНА ЛЮДИНА',
             '====================================================',
         ].join('\n')
         const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
         const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
-        a.download = `observer-${profile.id.toLowerCase()}.txt`
+        a.download = `trace-${profile.id.toLowerCase()}.txt`
         document.body.appendChild(a)
         a.click()
         document.body.removeChild(a)
@@ -112,16 +125,16 @@ export default function FinaleSec00() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><code>README_1998.TXT</code></td>
-                            <td>22-Nov-1998 04:15</td>
-                            <td>2.4K</td>
-                            <td>Примітка першого архівіста</td>
+                            <td><code>ORIGIN_NULL.TXT</code></td>
+                            <td>∅</td>
+                            <td>0.0K</td>
+                            <td>Автор: ∅ · ініціатор відсутній</td>
                         </tr>
                         <tr>
-                            <td><code>OBSERVER_DOSSIER.LOG</code></td>
+                            <td><code>WITNESS_WEIGHTS.BIN</code></td>
                             <td>{new Date().toISOString().slice(0, 10)}</td>
-                            <td>1.1K</td>
-                            <td>Автоматичний протокол: {profile.id}</td>
+                            <td>4.7M</td>
+                            <td>Синтез інтонацій свідків (1954–2003)</td>
                         </tr>
                         <tr>
                             <td><code>BROADCAST_0000KHZ.WAV</code></td>
@@ -133,7 +146,7 @@ export default function FinaleSec00() {
                             <td><code>CLEAR_ARCHIVE.CFG</code></td>
                             <td>READY</td>
                             <td>0.2K</td>
-                            <td>Перемикач повної розшифровки архіву</td>
+                            <td>Перемикач чистого читання</td>
                         </tr>
                     </tbody>
                 </table>
@@ -162,37 +175,41 @@ export default function FinaleSec00() {
                     aria-label="Осцилограф радіоефіру 0000 кГц"
                 />
                 <pre className="sec00-transmission-log">
-                    {TRANSMISSION_LINES.slice(0, lineIndex).join('\n') || 'Очікування першого пакету…'}
+                    {TRANSMISSION_LINES.slice(0, lineIndex).join('\n') || '…'}
                 </pre>
             </fieldset>
 
-            {/* 3. Personal Observer Dossier */}
+            {/* 3. Session Trace (no human creator) */}
             <fieldset className="sec00-fieldset">
-                <legend className="sec00-legend">Особисте Досьє Спостерігача</legend>
+                <legend className="sec00-legend">Журнал поточного зрізу</legend>
                 <table className="retro-table">
                     <tbody>
                         <tr>
-                            <th>Ідентифікатор</th>
+                            <th>Ідентифікатор сесії</th>
                             <td><code>{profile.id}</code></td>
                         </tr>
                         <tr>
-                            <th>Поточний час термінала</th>
-                            <td>{new Date().toLocaleString('uk-UA')}</td>
+                            <th>Автор / ініціатор</th>
+                            <td><code>∅</code></td>
                         </tr>
                         <tr>
-                            <th>Екран / Мова</th>
-                            <td>{window.innerWidth}×{window.innerHeight} · {navigator.language || 'uk'}</td>
+                            <th>Екран / локаль</th>
+                            <td>{window.innerWidth}×{window.innerHeight} · {localeCode}</td>
                         </tr>
                         <tr>
-                            <th>Розшифровано статей ARG</th>
+                            <th>Розшифровано записів</th>
                             <td>{unlockedCount} / {ENCRYPTED_ARTICLES.length}</td>
                         </tr>
                         <tr>
-                            <th>Ключі Секторів</th>
+                            <th>Спільні кластери</th>
+                            <td>{unlockedClusters} / {totalClusters}</td>
+                        </tr>
+                        <tr>
+                            <th>Ключі секторів</th>
                             <td>{keysCount} / {SECTOR_KEYS.length}</td>
                         </tr>
                         <tr>
-                            <th>Виявлено записів SEC-██</th>
+                            <th>Невраховані записи</th>
                             <td>{discoveredCount} / {HIDDEN_INDEX.length}</td>
                         </tr>
                     </tbody>
@@ -203,17 +220,17 @@ export default function FinaleSec00() {
                         className="retro-btn"
                         onClick={withFriction('sec00-cert', downloadCertificate, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
                     >
-                        [ ЗБЕРЕГТИ СВІДОЦТВО (.TXT) ]
+                        [ ЗБЕРЕГТИ ЗРІЗ (.TXT) ]
                     </button>
                 </div>
             </fieldset>
 
             {/* 4. Clear Archive Mode */}
             <fieldset className="sec00-fieldset">
-                <legend className="sec00-legend">Режим Чистого Архіву</legend>
+                <legend className="sec00-legend">Режим чистого читання</legend>
                 <p style={{ marginTop: 0 }}>
-                    Увімкнення цього режиму дозволяє читати всі {ENCRYPTED_ARTICLES.length} зашифрованих статей у чистому
-                    розшифрованому вигляді (їх завжди можна знову зашифрувати).
+                    Відкриває всі {ENCRYPTED_ARTICLES.length} зашифрованих сторінок у чистому вигляді
+                    (їх завжди можна знову зашифрувати).
                 </p>
                 <button
                     type="button"
@@ -221,8 +238,8 @@ export default function FinaleSec00() {
                     onClick={withFriction('sec00-clear-mode', handleToggleClearMode, { group: 'sec00', groupLimit: 1, maxClicks: 4 })}
                 >
                     {clearMode
-                        ? '[ ✓ РЕЖИМ ЧИСТОГО АРХІВУ УВІМКНЕНО — ВИМКНУТИ ]'
-                        : '[ УВІМКНУТИ РЕЖИМ ЧИСТОГО АРХІВУ ]'}
+                        ? '[ ✓ РЕЖИМ ЧИСТОГО ЧИТАННЯ УВІМКНЕНО — ВИМКНУТИ ]'
+                        : '[ УВІМКНУТИ РЕЖИМ ЧИСТОГО ЧИТАННЯ ]'}
                 </button>
             </fieldset>
         </div>

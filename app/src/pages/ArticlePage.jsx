@@ -9,6 +9,7 @@ import {
 import {
     getEncryptedConfig,
     getCluesHostedInArticle,
+    getEmbeddedSeamsForArticle,
     isArticleUnlocked,
     getClearArchiveMode,
     pickBlockCipher,
@@ -18,6 +19,11 @@ import { encryptSegments, encryptTextBySpec } from '../utils/ciphers.js'
 import { mistakes } from '../data/fun.js'
 import { pick } from '../utils/random.js'
 import { recordDiscoveredArchive, resolveArchiveSlug } from '../utils/anomaly.js'
+import {
+    localizeKeyWord,
+    pickDriftedUiText,
+    pickArticleDriftFragment,
+} from '../utils/localeDrift.js'
 import { withFriction } from '../utils/friction.js'
 import RichText from '../components/RichText.jsx'
 import CipherText from '../components/CipherText.jsx'
@@ -37,6 +43,7 @@ export default function ArticlePage() {
     const [unlockVersion, setUnlockVersion] = useState(0)
     const [showCipherRaw, setShowCipherRaw] = useState(false)
     const [rewardToast, setRewardToast] = useState(null)
+    const [unlockedPeers, setUnlockedPeers] = useState([])
     const notFoundText = useMemo(() => pick(mistakes), [slug])
 
     useEffect(() => {
@@ -45,6 +52,7 @@ export default function ArticlePage() {
         document.body.scrollTop = 0
         setShowCipherRaw(false)
         setRewardToast(null)
+        setUnlockedPeers([])
 
         if (!slug || !indexEntry) {
             setArticle(null)
@@ -111,6 +119,26 @@ export default function ArticlePage() {
         [slug]
     )
 
+    const embeddedSeams = useMemo(
+        () => (slug ? getEmbeddedSeamsForArticle(slug) : []),
+        [slug]
+    )
+
+    const siteSubText = useMemo(
+        () => pickDriftedUiText('siteSub', { driftChance: 0.22 }),
+        [slug]
+    )
+
+    const seeAlsoText = useMemo(
+        () => pickDriftedUiText('seeAlso', { driftChance: 0.2 }),
+        [slug]
+    )
+
+    const driftFragment = useMemo(
+        () => (slug ? pickArticleDriftFragment(slug) : null),
+        [slug]
+    )
+
     const related = useMemo(
         () => (article ? getRelatedArticles(article, 4) : []),
         [article]
@@ -161,7 +189,7 @@ export default function ArticlePage() {
                         </span>
                     ) : (
                         <>
-                            <span>Матеріал з Вікіпедії — вільної енциклопедії.</span>
+                            <span>{siteSubText}</span>
                             {!article.hidden && categoryMeta && (
                                 <>
                                     {' '}
@@ -200,6 +228,8 @@ export default function ArticlePage() {
                     })
 
                     const showImg = isArchivalImageAllowed(section.image)
+                    const isMidSection = i === Math.floor(article.sections.length / 2)
+                    const isLastSection = i === article.sections.length - 1
 
                     return (
                         <section key={i}>
@@ -226,6 +256,18 @@ export default function ArticlePage() {
                                         </figure>
                                     </div>
                                 ) : paragraphs}
+                                {!displayEncrypted && !article.hidden && isMidSection && driftFragment && (
+                                    <p className="locale-drift-fragment">{driftFragment}</p>
+                                )}
+                                {!displayEncrypted && !article.hidden && isLastSection && embeddedSeams.map((seam) => (
+                                    <p key={seam.id} className="seam-embedded-paragraph">
+                                        {seam.before}
+                                        <span className="subtle-key-word">
+                                            {localizeKeyWord(seam.translations, seam.id)}
+                                        </span>
+                                        {seam.after}
+                                    </p>
+                                ))}
                             </div>
                         </section>
                     )
@@ -234,11 +276,28 @@ export default function ArticlePage() {
                 {encryptedConfig && !isUnlocked && (
                     <DecryptorBox
                         config={encryptedConfig}
-                        onUnlocked={(rewardKey) => {
+                        onUnlocked={(rewardKey, clusterPeers) => {
                             if (rewardKey) setRewardToast(rewardKey)
+                            if (Array.isArray(clusterPeers) && clusterPeers.length > 0) {
+                                setUnlockedPeers(clusterPeers)
+                            }
                             setUnlockVersion((v) => v + 1)
                         }}
                     />
+                )}
+
+                {encryptedConfig && isUnlocked && unlockedPeers.length > 0 && (
+                    <div className="cluster-cascade-row">
+                        <span>↳ +{unlockedPeers.length}</span>
+                        {unlockedPeers.map((peerSlug) => {
+                            const peerMeta = getIndexEntry(peerSlug)
+                            return (
+                                <ScrambleLink key={peerSlug} to={`/article/${peerSlug}`}>
+                                    {peerMeta ? peerMeta.id : peerSlug}
+                                </ScrambleLink>
+                            )
+                        })}
+                    </div>
                 )}
 
                 {encryptedConfig && isUnlocked && (
@@ -271,8 +330,8 @@ export default function ArticlePage() {
                 )}
 
                 {related.length > 0 && (
-                    <section className="wiki-see-also-section" aria-label="Див. також">
-                        <h2>Див. також</h2>
+                    <section className="wiki-see-also-section" aria-label={seeAlsoText}>
+                        <h2>{seeAlsoText}</h2>
                         <ul className="wiki-see-also">
                             {related.map((item) => (
                                 <li key={item.slug}>

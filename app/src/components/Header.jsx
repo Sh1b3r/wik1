@@ -20,6 +20,7 @@ import {
     resolveArchiveSlug,
 } from '../utils/anomaly.js'
 import { HEADER_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
+import { pickDriftedUiText } from '../utils/localeDrift.js'
 import { withFriction } from '../utils/friction.js'
 import { pick } from '../utils/random.js'
 import { MutatingText, RouletteNumber } from './MutatingSlot.jsx'
@@ -32,9 +33,9 @@ function createHeaderState() {
         title: pick(wikiTitleVariants),
         tagline: pick(headerTaglines),
         archiveCount: randomSmallFakeCount(),
-        homeLabel: pick(navVariants.home),
-        decryptorLabel: pick(navVariants.decryptor),
-        randomLabel: pick(navVariants.random),
+        homeLabel: Math.random() < 0.22 ? pickDriftedUiText('navHome', { driftChance: 0.85 }) : pick(navVariants.home),
+        decryptorLabel: Math.random() < 0.22 ? pickDriftedUiText('navTools', { driftChance: 0.85 }) : pick(navVariants.decryptor),
+        randomLabel: Math.random() < 0.22 ? pickDriftedUiText('navRandom', { driftChance: 0.85 }) : pick(navVariants.random),
     }
 }
 
@@ -87,9 +88,9 @@ export default function Header() {
                     const field = pick(HEADER_TEXT_KEYS)
                     if (field === 'title') next.title = pick(wikiTitleVariants)
                     else if (field === 'tagline') next.tagline = pick(headerTaglines)
-                    else if (field === 'homeLabel') next.homeLabel = pick(navVariants.home)
-                    else if (field === 'decryptorLabel') next.decryptorLabel = pick(navVariants.decryptor)
-                    else if (field === 'randomLabel') next.randomLabel = pick(navVariants.random)
+                    else if (field === 'homeLabel') next.homeLabel = Math.random() < 0.35 ? pickDriftedUiText('navHome', { driftChance: 0.85 }) : pick(navVariants.home)
+                    else if (field === 'decryptorLabel') next.decryptorLabel = Math.random() < 0.35 ? pickDriftedUiText('navTools', { driftChance: 0.85 }) : pick(navVariants.decryptor)
+                    else if (field === 'randomLabel') next.randomLabel = Math.random() < 0.35 ? pickDriftedUiText('navRandom', { driftChance: 0.85 }) : pick(navVariants.random)
                 }
                 return next
             })

@@ -27,7 +27,7 @@ export default function DecryptorBox({ config, onUnlocked }) {
             setRewardMsg(`${result.rewardKey.id} // ${result.rewardKey.token}`)
         }
         if (onUnlocked) {
-            onUnlocked(result.rewardKey || null)
+            onUnlocked(result.rewardKey || null, result.unlockedClusterSlugs || [])
         }
     }
 

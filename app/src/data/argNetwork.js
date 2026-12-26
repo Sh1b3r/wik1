@@ -103,15 +103,56 @@ export function encryptSnippetOrganic(rawSnippet, config, slug = '') {
     return encryptTextBySpec(text, c.cipherType, c.cipherParam)
 }
 
-export function getCluesHostedInArticle(slug) {
+export function getClusterPeers(slug) {
+    const entry = bySlug.get(slug)
+    if (!entry?.sharedClusterId) return []
     return ENCRYPTED_ARTICLES
-        .filter((item) => item.clueSourceSlug === slug)
-        .map((item, idx) => ({
-            clueId: `${slug}-c${idx}`,
+        .filter((item) => item.sharedClusterId === entry.sharedClusterId && item.slug !== slug)
+        .map((item) => item.slug)
+}
+
+export function getCluesHostedInArticle(slug) {
+    const seenClusters = new Set()
+    const result = []
+    for (let i = 0; i < ENCRYPTED_ARTICLES.length; i++) {
+        const item = ENCRYPTED_ARTICLES[i]
+        const hosts = Array.isArray(item.clueSourceSlugs) && item.clueSourceSlugs.length > 0
+            ? item.clueSourceSlugs
+            : [item.clueSourceSlug]
+        if (!hosts.includes(slug)) continue
+        // Не дублювати кілька однакових чипів одного кластера на одній сторінці
+        if (item.sharedClusterId) {
+            if (seenClusters.has(item.sharedClusterId)) continue
+            seenClusters.add(item.sharedClusterId)
+        }
+        result.push({
+            clueId: `${slug}-c${result.length}-${item.slug}`,
             targetSlug: item.slug,
+            sharedClusterId: item.sharedClusterId || null,
+            sharedClusterPeers: item.sharedClusterPeers || [],
             targetCipherSelfTag: getSelfEncodedCipherName(item.cipherType, item.cipherParam),
+            keyTranslations: item.keyTranslations || null,
             clueChain: Array.isArray(item.clueChain) ? item.clueChain : [],
             clueNote: item.clueNote || null,
+            inTextSeam: item.inTextSeam || null,
+        })
+    }
+    return result
+}
+
+export function getEmbeddedSeamsForArticle(slug) {
+    const hosted = getCluesHostedInArticle(slug)
+    return hosted
+        .filter((c) => c.inTextSeam && c.keyTranslations)
+        .slice(0, 2)
+        .map((c) => ({
+            id: `seam-${c.clueId}`,
+            before: c.inTextSeam.before,
+            word: c.inTextSeam.word,
+            after: c.inTextSeam.after,
+            translations: c.keyTranslations,
+            targetSlug: c.targetSlug,
+            sharedClusterId: c.sharedClusterId,
         }))
 }
 
@@ -155,26 +196,39 @@ export function isArticleReadable(slug) {
 
 export function tryUnlockArticle(slug, rawKey) {
     const entry = bySlug.get(slug)
-    if (!entry) return { ok: false, rewardKey: null }
+    if (!entry) return { ok: false, rewardKey: null, unlockedClusterSlugs: [] }
 
     const normalized = String(rawKey || '').trim().toLowerCase()
-    if (!normalized) return { ok: false, rewardKey: null }
+    if (!normalized) return { ok: false, rewardKey: null, unlockedClusterSlugs: [] }
 
     const matched = entry.acceptedKeys.some((k) => k.toLowerCase() === normalized)
-    if (!matched) return { ok: false, rewardKey: null }
+    if (!matched) return { ok: false, rewardKey: null, unlockedClusterSlugs: [] }
+
+    const peers = entry.sharedClusterId ? getClusterPeers(slug) : []
+    const toUnlock = [slug, ...peers]
+    const unlockedClusterSlugs = []
 
     if (typeof window !== 'undefined') {
         try {
             const current = getUnlockedArticles()
-            if (!current.includes(slug)) {
-                window.localStorage.setItem(UNLOCKED_STORAGE_KEY, JSON.stringify([...current, slug]))
+            const currentSet = new Set(current)
+            for (const target of toUnlock) {
+                if (!currentSet.has(target)) {
+                    currentSet.add(target)
+                    if (target !== slug) unlockedClusterSlugs.push(target)
+                }
             }
+            window.localStorage.setItem(UNLOCKED_STORAGE_KEY, JSON.stringify(Array.from(currentSet)))
         } catch {
             // ignore
         }
     }
 
-    return { ok: true, rewardKey: entry.rewardKey || null }
+    return {
+        ok: true,
+        rewardKey: entry.rewardKey || null,
+        unlockedClusterSlugs,
+    }
 }
 
 export function getCollectedSectorKeys() {

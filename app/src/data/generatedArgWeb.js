@@ -42,10 +42,24 @@ export const ENCRYPTED_ARTICLES = [
     "acceptedKeys": [
       "промінь",
       "promin",
-      "beam"
+      "beam",
+      "луч",
+      "光線",
+      "radius"
     ],
     "clueSourceSlug": "fermi-paradox",
     "clueCipher": "morse",
+    "clueSourceSlugs": [
+      "fermi-paradox",
+      "mariana-trench"
+    ],
+    "keyTranslations": {
+      "uk": "промінь",
+      "ru": "луч",
+      "en": "beam",
+      "ja": "光線",
+      "la": "radius"
+    },
     "ciphers": [
       {
         "cipherType": "vigenere",
@@ -77,9 +91,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «1I/ʻOumuamua» виплив фрагмент із словом ",
+      "before": "Під час звірки «1I/ʻOumuamua» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
       "word": "промінь",
-      "after": " у нижньому рядку."
+      "after": ".",
+      "translations": {
+        "uk": "промінь",
+        "ru": "луч",
+        "en": "beam",
+        "ja": "光線",
+        "la": "radius"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «1I/ʻOumuamua» і коротке ",
+      "word": "промінь",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -94,7 +120,11 @@ export const ENCRYPTED_ARTICLES = [
       "7",
       "+7",
       "vela",
-      "1979"
+      "1979",
+      "вспышка",
+      "flash",
+      "閃光",
+      "fulgur"
     ],
     "clueSourceSlug": "oumuamua",
     "clueCipher": "base64",
@@ -103,6 +133,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-01",
       "token": "VELA-79",
       "label": "Космос і час"
+    },
+    "clueSourceSlugs": [
+      "oumuamua",
+      "bloop"
+    ],
+    "keyTranslations": {
+      "uk": "спалах",
+      "ru": "вспышка",
+      "en": "flash",
+      "ja": "閃光",
+      "la": "fulgur"
     },
     "ciphers": [
       {
@@ -135,9 +176,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "У копії «Інцидент Вела» від 1998 року на цьому місці стоїть ",
+      "before": "На полі, де для «Інцидент Вела» мало стояти ім'я, зберігся лише залишок ",
       "word": "спалах",
-      "after": ", а далі сторінка чиста."
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "спалах",
+        "ru": "вспышка",
+        "en": "flash",
+        "ja": "閃光",
+        "la": "fulgur"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Інцидент Вела», індекс фіксує однаковий акцент на слові ",
+      "word": "спалах",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -149,10 +202,25 @@ export const ENCRYPTED_ARTICLES = [
     "acceptedKeys": [
       "хвиля",
       "hvylya",
-      "wave"
+      "wave",
+      "khvylya",
+      "волна",
+      "波",
+      "unda"
     ],
     "clueSourceSlug": "mariana-trench",
     "clueCipher": "hex",
+    "clueSourceSlugs": [
+      "mariana-trench",
+      "discordianism"
+    ],
+    "keyTranslations": {
+      "uk": "хвиля",
+      "ru": "волна",
+      "en": "wave",
+      "ja": "波",
+      "la": "unda"
+    },
     "ciphers": [
       {
         "cipherType": "beaufort",
@@ -188,9 +256,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Сигнал Upsweep» усе трималося на понятті ",
+      "before": "Якщо зняти власні назви з «Сигнал Upsweep», залишиться ритм людини, якої не було, й одне слово — ",
       "word": "хвиля",
-      "after": ", хоча в друку воно зникло."
+      "after": ".",
+      "translations": {
+        "uk": "хвиля",
+        "ru": "волна",
+        "en": "wave",
+        "ja": "波",
+        "la": "unda"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Сигнал Upsweep», індекс фіксує однаковий акцент на слові ",
+      "word": "хвиля",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -204,7 +284,10 @@ export const ENCRYPTED_ARTICLES = [
       "kryha",
       "восток",
       "vostok",
-      "ice"
+      "ice",
+      "лёд",
+      "氷",
+      "glacies"
     ],
     "clueSourceSlug": "upsweep-sound",
     "clueCipher": "base32",
@@ -213,6 +296,16 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-02",
       "token": "VOSTOK-15",
       "label": "Океан і Земля"
+    },
+    "clueSourceSlugs": [
+      "upsweep-sound"
+    ],
+    "keyTranslations": {
+      "uk": "крига",
+      "ru": "лёд",
+      "en": "ice",
+      "ja": "氷",
+      "la": "glacies"
     },
     "ciphers": [
       {
@@ -237,9 +330,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Озеро Восток» на полях лишилося єдине слово — ",
+      "before": "Збіг для «Озеро Восток» не пояснюється випадковістю: нульовий рядок журналу повертає ",
       "word": "крига",
-      "after": " — закреслене синім олівцем."
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "крига",
+        "ru": "лёд",
+        "en": "ice",
+        "ja": "氷",
+        "la": "glacies"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Озеро Восток»: коли зникають дати, на поверхню спливає лише ",
+      "word": "крига",
+      "after": "."
     }
   },
   {
@@ -253,10 +358,24 @@ export const ENCRYPTED_ARTICLES = [
       "dzerkalo",
       "атбаш",
       "atbash",
-      "mirror"
+      "mirror",
+      "зеркало",
+      "鏡",
+      "speculum"
     ],
     "clueSourceSlug": "phaistos",
     "clueCipher": "bacon",
+    "clueSourceSlugs": [
+      "phaistos",
+      "gobekli-tepe"
+    ],
+    "keyTranslations": {
+      "uk": "дзеркало",
+      "ru": "зеркало",
+      "en": "mirror",
+      "ja": "鏡",
+      "la": "speculum"
+    },
     "ciphers": [
       {
         "cipherType": "atbash",
@@ -286,9 +405,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Рохонцький кодекс», повторивши тихо: ",
+      "before": "У цій гілці «Рохонцький кодекс» ніхто не завершував речення — воно само дописало ",
       "word": "дзеркало",
-      "after": ". Більше нічого в протоколі немає."
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "дзеркало",
+        "ru": "зеркало",
+        "en": "mirror",
+        "ja": "鏡",
+        "la": "speculum"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Рохонцький кодекс», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "дзеркало",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -301,7 +432,10 @@ export const ENCRYPTED_ARTICLES = [
       "берлін",
       "berlin",
       "berlinclock",
-      "k4"
+      "k4",
+      "берлин",
+      "ベルリン",
+      "berolinum"
     ],
     "clueSourceSlug": "rohonc-codex",
     "clueCipher": "rot13",
@@ -310,6 +444,16 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-03",
       "token": "KRYPTOS-K4",
       "label": "Шифри й книги"
+    },
+    "clueSourceSlugs": [
+      "rohonc-codex"
+    ],
+    "keyTranslations": {
+      "uk": "берлін",
+      "ru": "берлин",
+      "en": "berlin",
+      "ja": "ベルリン",
+      "la": "berolinum"
     },
     "ciphers": [
       {
@@ -338,9 +482,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Kryptos» трапляється дивна помітка ",
+      "before": "Порівняння трьох непов'язаних копій «Kryptos» показує ту саму статистичну форму сумніву біля слова ",
       "word": "берлін",
-      "after": " без дати й підпису."
+      "after": ".",
+      "translations": {
+        "uk": "берлін",
+        "ru": "берлин",
+        "en": "berlin",
+        "ja": "ベルリン",
+        "la": "berolinum"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Kryptos», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "берлін",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -355,10 +511,23 @@ export const ENCRYPTED_ARTICLES = [
       "4",
       "11",
       "+11",
-      "flannan"
+      "flannan",
+      "beacon",
+      "灯台",
+      "pharus"
     ],
     "clueSourceSlug": "mary-celeste",
     "clueCipher": "a1z26",
+    "clueSourceSlugs": [
+      "mary-celeste"
+    ],
+    "keyTranslations": {
+      "uk": "маяк",
+      "ru": "маяк",
+      "en": "beacon",
+      "ja": "灯台",
+      "la": "pharus"
+    },
     "ciphers": [
       {
         "cipherType": "railfence",
@@ -390,9 +559,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "У копії «Маяк Фланнан» від 1998 року на цьому місці стоїть ",
+      "before": "На полі, де для «Маяк Фланнан» мало стояти ім'я, зберігся лише залишок ",
       "word": "маяк",
-      "after": ", а далі сторінка чиста."
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "маяк",
+        "ru": "маяк",
+        "en": "beacon",
+        "ja": "灯台",
+        "la": "pharus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Маяк Фланнан» через повторюване ",
+      "word": "маяк",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -405,7 +586,9 @@ export const ENCRYPTED_ARTICLES = [
       "тамам",
       "tamam",
       "tamam shud",
-      "шуд"
+      "шуд",
+      "終結",
+      "finis"
     ],
     "clueSourceSlug": "flannan-isles",
     "clueCipher": "braille",
@@ -414,6 +597,16 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-04",
       "token": "TAMAM-48",
       "label": "Зникнення"
+    },
+    "clueSourceSlugs": [
+      "flannan-isles"
+    ],
+    "keyTranslations": {
+      "uk": "тамам",
+      "ru": "тамам",
+      "en": "tamam",
+      "ja": "終結",
+      "la": "finis"
     },
     "ciphers": [
       {
@@ -444,9 +637,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Справа Тамам Шуд» виплив фрагмент із словом ",
+      "before": "Індекс для «Справа Тамам Шуд» не пам'ятає моменту створення, але утримує вагу поняття ",
       "word": "тамам",
-      "after": " у нижньому рядку."
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "тамам",
+        "ru": "тамам",
+        "en": "tamam",
+        "ja": "終結",
+        "la": "finis"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Справа Тамам Шуд» і коротке ",
+      "word": "тамам",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -460,10 +665,23 @@ export const ENCRYPTED_ARTICLES = [
       "жужалка",
       "zhuzhalka",
       "buzzer",
-      "mdzhb"
+      "mdzhb",
+      "жужжалка",
+      "雑音",
+      "stridor"
     ],
     "clueSourceSlug": "conet-project",
     "clueCipher": "morse",
+    "clueSourceSlugs": [
+      "conet-project"
+    ],
+    "keyTranslations": {
+      "uk": "жужалка",
+      "ru": "жужжалка",
+      "en": "buzzer",
+      "ja": "雑音",
+      "la": "stridor"
+    },
     "ciphers": [
       {
         "cipherType": "polybius-uk",
@@ -501,9 +719,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «UVB-76» трапляється дивна помітка ",
+      "before": "Порівняння трьох непов'язаних копій «UVB-76» показує ту саму статистичну форму сумніву біля слова ",
       "word": "жужалка",
-      "after": " без дати й підпису."
+      "after": ".",
+      "translations": {
+        "uk": "жужалка",
+        "ru": "жужжалка",
+        "en": "buzzer",
+        "ja": "雑音",
+        "la": "stridor"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «UVB-76»: коли зникають дати, на поверхню спливає лише ",
+      "word": "жужалка",
+      "after": "."
     }
   },
   {
@@ -517,7 +747,8 @@ export const ENCRYPTED_ARTICLES = [
       "tsykada",
       "3301",
       "cicada",
-      "liber primus"
+      "liber primus",
+      "蝉"
     ],
     "clueSourceSlug": "uvb76",
     "clueCipher": "octal",
@@ -526,6 +757,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-05",
       "token": "CICADA-3301",
       "label": "Радіо та інтернет"
+    },
+    "clueSourceSlugs": [
+      "uvb76",
+      "derinkuyu"
+    ],
+    "keyTranslations": {
+      "uk": "цикада",
+      "ru": "цикада",
+      "en": "cicada",
+      "ja": "蝉",
+      "la": "cicada"
     },
     "ciphers": [
       {
@@ -554,9 +796,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "У копії «Cicada 3301» від 1998 року на цьому місці стоїть ",
+      "before": "У порожньому журналі ревізій поруч із «Cicada 3301» щоразу випливає ",
       "word": "цикада",
-      "after": ", а далі сторінка чиста."
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "цикада",
+        "ru": "цикада",
+        "en": "cicada",
+        "ja": "蝉",
+        "la": "cicada"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Cicada 3301» через повторюване ",
+      "word": "цикада",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -568,10 +822,23 @@ export const ENCRYPTED_ARTICLES = [
     "acceptedKeys": [
       "тунель",
       "tunel",
-      "tunnel"
+      "tunnel",
+      "тоннель",
+      "坑道",
+      "cuniculus"
     ],
     "clueSourceSlug": "gobekli-tepe",
     "clueCipher": "binary",
+    "clueSourceSlugs": [
+      "gobekli-tepe"
+    ],
+    "keyTranslations": {
+      "uk": "тунель",
+      "ru": "тоннель",
+      "en": "tunnel",
+      "ja": "坑道",
+      "la": "cuniculus"
+    },
     "ciphers": [
       {
         "cipherType": "scytale",
@@ -603,9 +870,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Дерінкую» трапляється дивна помітка ",
+      "before": "Під час звірки «Дерінкую» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
       "word": "тунель",
-      "after": " без дати й підпису."
+      "after": ".",
+      "translations": {
+        "uk": "тунель",
+        "ru": "тоннель",
+        "en": "tunnel",
+        "ja": "坑道",
+        "la": "cuniculus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Дерінкую» через повторюване ",
+      "word": "тунель",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -620,7 +899,10 @@ export const ENCRYPTED_ARTICLES = [
       "5",
       "+5",
       "1513",
-      "piri"
+      "piri",
+      "chart",
+      "海図",
+      "tabula"
     ],
     "clueSourceSlug": "derinkuyu",
     "clueCipher": "nato",
@@ -629,6 +911,16 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-06",
       "token": "PIRI-1513",
       "label": "Артефакти"
+    },
+    "clueSourceSlugs": [
+      "derinkuyu"
+    ],
+    "keyTranslations": {
+      "uk": "карта",
+      "ru": "карта",
+      "en": "chart",
+      "ja": "海図",
+      "la": "tabula"
     },
     "ciphers": [
       {
@@ -659,9 +951,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "У копії «Карта Пірі-реїса» від 1998 року на цьому місці стоїть ",
+      "before": "У цій гілці «Карта Пірі-реїса» ніхто не завершував речення — воно само дописало ",
       "word": "карта",
-      "after": ", а далі сторінка чиста."
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "карта",
+        "ru": "карта",
+        "en": "chart",
+        "ja": "海図",
+        "la": "tabula"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Карта Пірі-реїса» і коротке ",
+      "word": "карта",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -675,10 +979,22 @@ export const ENCRYPTED_ARTICLES = [
       "hul",
       "56",
       "hum",
-      "таос"
+      "таос",
+      "低音",
+      "murmur"
     ],
     "clueSourceSlug": "dancing-plague-1518",
     "clueCipher": "atbash",
+    "clueSourceSlugs": [
+      "dancing-plague-1518"
+    ],
+    "keyTranslations": {
+      "uk": "гул",
+      "ru": "гул",
+      "en": "hum",
+      "ja": "低音",
+      "la": "murmur"
+    },
     "ciphers": [
       {
         "cipherType": "cyrillic-rot16",
@@ -716,9 +1032,21 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Гул Таоса» виплив фрагмент із словом ",
+      "before": "Збіг для «Гул Таоса» не пояснюється випадковістю: нульовий рядок журналу повертає ",
       "word": "гул",
-      "after": " у нижньому рядку."
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "гул",
+        "ru": "гул",
+        "en": "hum",
+        "ja": "低音",
+        "la": "murmur"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Гул Таоса», індекс фіксує однаковий акцент на слові ",
+      "word": "гул",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -732,7 +1060,11 @@ export const ENCRYPTED_ARTICLES = [
       "tin",
       "v1",
       "blindsight",
-      "сліпозір"
+      "сліпозір",
+      "тень",
+      "shadow",
+      "影",
+      "umbra"
     ],
     "clueSourceSlug": "taos-hum",
     "clueCipher": "reverse",
@@ -741,6 +1073,17 @@ export const ENCRYPTED_ARTICLES = [
       "sector": "SEC-07",
       "token": "V1-SHADOW",
       "label": "Біологія і розум"
+    },
+    "clueSourceSlugs": [
+      "taos-hum",
+      "oumuamua"
+    ],
+    "keyTranslations": {
+      "uk": "тінь",
+      "ru": "тень",
+      "en": "shadow",
+      "ja": "影",
+      "la": "umbra"
     },
     "ciphers": [
       {
@@ -769,24 +1112,59 @@ export const ENCRYPTED_ARTICLES = [
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Сліпозір» зберегла єдиний рядок зі словом ",
+      "before": "Збіг для «Сліпозір» не пояснюється випадковістю: нульовий рядок журналу повертає ",
       "word": "тінь",
-      "after": " і печаткою без номера."
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "тінь",
+        "ru": "тень",
+        "en": "shadow",
+        "ja": "影",
+        "la": "umbra"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Сліпозір»: коли зникають дати, на поверхню спливає лише ",
+      "word": "тінь",
+      "after": "."
     }
   },
   {
     "slug": "rockall",
     "sector": "SEC-02",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "rot13",
     "cipherParam": null,
     "acceptedKeys": [
-      "горизонт",
-      "horyzont",
+      "нуль",
+      "nul",
+      "ноль",
+      "null",
+      "零",
+      "nihil",
       "rockall"
     ],
     "clueSourceSlug": "tardigrada",
+    "clueSourceSlugs": [
+      "tardigrada",
+      "discordianism",
+      "classic-space"
+    ],
     "clueCipher": "base64",
+    "sharedClusterId": "CL-01",
+    "sharedClusterPeers": [
+      "dunningkruger",
+      "tavolara",
+      "great-attractor",
+      "codex-seraphinianus"
+    ],
+    "keyTranslations": {
+      "uk": "нуль",
+      "ru": "ноль",
+      "en": "null",
+      "ja": "零",
+      "la": "nihil"
+    },
     "ciphers": [
       {
         "cipherType": "rot13",
@@ -809,31 +1187,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "AABBB ABBBA BAAAB BBAAA BBAAB ABBBA ABBAB BAABB",
-        "expected": "HORYZONT",
+        "encoded": "ABBAB BABAA ABABB",
+        "expected": "NUL",
         "cipherType": "bacon",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Острів Рокелл» виплив фрагмент із словом ",
-      "word": "горизонт",
-      "after": " у нижньому рядку."
+      "before": "У записі «Острів Рокелл» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "нуль",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "нуль",
+        "ru": "ноль",
+        "en": "null",
+        "ja": "零",
+        "la": "nihil"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Острів Рокелл», індекс фіксує однаковий акцент на слові ",
+      "word": "нуль",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "dunningkruger",
     "sector": "SEC-07",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "rot47",
     "cipherParam": null,
     "acceptedKeys": [
-      "безодня",
-      "bezodnya",
+      "нуль",
+      "nul",
+      "ноль",
+      "null",
+      "零",
+      "nihil",
       "dunningkruger"
     ],
-    "clueSourceSlug": "tardigrada",
+    "clueSourceSlug": "voynich",
+    "clueSourceSlugs": [
+      "voynich",
+      "conet-project",
+      "classic-space"
+    ],
     "clueCipher": "base32",
+    "sharedClusterId": "CL-01",
+    "sharedClusterPeers": [
+      "rockall",
+      "tavolara",
+      "great-attractor",
+      "codex-seraphinianus"
+    ],
+    "keyTranslations": {
+      "uk": "нуль",
+      "ru": "ноль",
+      "en": "null",
+      "ja": "零",
+      "la": "nihil"
+    },
     "ciphers": [
       {
         "cipherType": "rot47",
@@ -862,31 +1275,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "YVALWMBZ",
-        "expected": "BEZODNYA",
+        "encoded": "MFO",
+        "expected": "NUL",
         "cipherType": "atbash",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Ефект Даннінга — Крюгера» від 1998 року на цьому місці стоїть ",
-      "word": "безодня",
-      "after": ", а далі сторінка чиста."
+      "before": "Якщо зняти власні назви з «Ефект Даннінга — Крюгера», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "нуль",
+      "after": ".",
+      "translations": {
+        "uk": "нуль",
+        "ru": "ноль",
+        "en": "null",
+        "ja": "零",
+        "la": "nihil"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Ефект Даннінга — Крюгера», індекс фіксує однаковий акцент на слові ",
+      "word": "нуль",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "tavolara",
     "sector": "SEC-06",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "base64",
     "cipherParam": null,
     "acceptedKeys": [
-      "пергамент",
-      "perhament",
+      "нуль",
+      "nul",
+      "ноль",
+      "null",
+      "零",
+      "nihil",
       "tavolara"
     ],
-    "clueSourceSlug": "voynich",
+    "clueSourceSlug": "tardigrada",
+    "clueSourceSlugs": [
+      "tardigrada",
+      "flannan-isles",
+      "voynich"
+    ],
     "clueCipher": "hex",
+    "sharedClusterId": "CL-01",
+    "sharedClusterPeers": [
+      "rockall",
+      "dunningkruger",
+      "great-attractor",
+      "codex-seraphinianus"
+    ],
+    "keyTranslations": {
+      "uk": "нуль",
+      "ru": "ноль",
+      "en": "null",
+      "ja": "零",
+      "la": "nihil"
+    },
     "ciphers": [
       {
         "cipherType": "base64",
@@ -907,31 +1355,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "16-5-18-8-1-13-5-14-20",
-        "expected": "PERHAMENT",
+        "encoded": "14-21-12",
+        "expected": "NUL",
         "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Королівство Таволара» виплив фрагмент із словом ",
-      "word": "пергамент",
-      "after": " у нижньому рядку."
+      "before": "У записі «Королівство Таволара» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "нуль",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "нуль",
+        "ru": "ноль",
+        "en": "null",
+        "ja": "零",
+        "la": "nihil"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Королівство Таволара» і коротке ",
+      "word": "нуль",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "sponge",
     "sector": "SEC-07",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "hex",
     "cipherParam": null,
     "acceptedKeys": [
-      "компас",
-      "kompas",
+      "луна",
+      "luna",
+      "эхо",
+      "echo",
+      "反響",
+      "resonantia",
       "sponge"
     ],
     "clueSourceSlug": "voynich",
+    "clueSourceSlugs": [
+      "voynich",
+      "bloop",
+      "dyatlov-pass"
+    ],
     "clueCipher": "binary",
+    "sharedClusterId": "CL-02",
+    "sharedClusterPeers": [
+      "roanoke-colony",
+      "lincolnshire-poacher",
+      "julia-sound"
+    ],
+    "keyTranslations": {
+      "uk": "луна",
+      "ru": "эхо",
+      "en": "echo",
+      "ja": "反響",
+      "la": "resonantia"
+    },
     "ciphers": [
       {
         "cipherType": "hex",
@@ -952,31 +1434,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠅⠕⠍⠏⠁⠎",
-        "expected": "KOMPAS",
+        "encoded": "⠇⠥⠝⠁",
+        "expected": "LUNA",
         "cipherType": "braille",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Океанічна Губка» виплив фрагмент із словом ",
-      "word": "компас",
-      "after": " у нижньому рядку."
+      "before": "Індекс для «Океанічна Губка» не пам'ятає моменту створення, але утримує вагу поняття ",
+      "word": "луна",
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "луна",
+        "ru": "эхо",
+        "en": "echo",
+        "ja": "反響",
+        "la": "resonantia"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Океанічна Губка» через повторюване ",
+      "word": "луна",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "great-attractor",
     "sector": "SEC-01",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "binary",
     "cipherParam": null,
     "acceptedKeys": [
-      "частота",
-      "chastota",
+      "нуль",
+      "nul",
+      "ноль",
+      "null",
+      "零",
+      "nihil",
       "great-attractor"
     ],
     "clueSourceSlug": "movile",
+    "clueSourceSlugs": [
+      "movile",
+      "max-headroom",
+      "kryptos"
+    ],
     "clueCipher": "octal",
+    "sharedClusterId": "CL-01",
+    "sharedClusterPeers": [
+      "rockall",
+      "dunningkruger",
+      "tavolara",
+      "codex-seraphinianus"
+    ],
+    "keyTranslations": {
+      "uk": "нуль",
+      "ru": "ноль",
+      "en": "null",
+      "ja": "零",
+      "la": "nihil"
+    },
     "ciphers": [
       {
         "cipherType": "binary",
@@ -1003,31 +1520,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "-.-. .... .- ... - --- - .-",
-        "expected": "CHASTOTA",
+        "encoded": "-. ..- .-..",
+        "expected": "NUL",
         "cipherType": "morse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Великий Атрактор» виплив фрагмент із словом ",
-      "word": "частота",
-      "after": " у нижньому рядку."
+      "before": "У записі «Великий Атрактор» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "нуль",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "нуль",
+        "ru": "ноль",
+        "en": "null",
+        "ja": "零",
+        "la": "nihil"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Великий Атрактор» і коротке ",
+      "word": "нуль",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "bootes-void",
     "sector": "SEC-01",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "octal",
     "cipherParam": null,
     "acceptedKeys": [
-      "мегаліт",
-      "mehalit",
+      "зріз",
+      "zriz",
+      "срез",
+      "slice",
+      "断面",
+      "sectio",
       "bootes-void"
     ],
     "clueSourceSlug": "movile",
+    "clueSourceSlugs": [
+      "movile",
+      "piri-reis-map",
+      "upsweep-sound"
+    ],
     "clueCipher": "morse",
+    "sharedClusterId": "CL-03",
+    "sharedClusterPeers": [
+      "baghdad-battery",
+      "dorabella-cipher",
+      "flight-19",
+      "swedish-rhapsody"
+    ],
+    "keyTranslations": {
+      "uk": "зріз",
+      "ru": "срез",
+      "en": "slice",
+      "ja": "断面",
+      "la": "sectio"
+    },
     "ciphers": [
       {
         "cipherType": "octal",
@@ -1056,31 +1608,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠍⠑⠓⠁⠇⠊⠞",
-        "expected": "MEHALIT",
+        "encoded": "⠵⠗⠊⠵",
+        "expected": "ZRIZ",
         "cipherType": "braille",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Войд Волопаса» усе трималося на понятті ",
-      "word": "мегаліт",
-      "after": ", хоча в друку воно зникло."
+      "before": "Якщо зняти власні назви з «Войд Волопаса», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "зріз",
+      "after": ".",
+      "translations": {
+        "uk": "зріз",
+        "ru": "срез",
+        "en": "slice",
+        "ja": "断面",
+        "la": "sectio"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Войд Волопаса», індекс фіксує однаковий акцент на слові ",
+      "word": "зріз",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "tabbys-star",
     "sector": "SEC-01",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "morse",
     "cipherParam": null,
     "acceptedKeys": [
-      "імпульс",
-      "impuls",
+      "відбиток",
+      "vidbytok",
+      "слепок",
+      "trace",
+      "痕跡",
+      "vestigium",
       "tabbys-star"
     ],
     "clueSourceSlug": "tenere",
+    "clueSourceSlugs": [
+      "tenere",
+      "kryptos",
+      "tardigrada"
+    ],
     "clueCipher": "bacon",
+    "sharedClusterId": "CL-04",
+    "sharedClusterPeers": [
+      "slow-down-sound",
+      "tanganyika-laughter",
+      "iron-pillar-delhi"
+    ],
+    "keyTranslations": {
+      "uk": "відбиток",
+      "ru": "слепок",
+      "en": "trace",
+      "ja": "痕跡",
+      "la": "vestigium"
+    },
     "ciphers": [
       {
         "cipherType": "morse",
@@ -1111,31 +1697,64 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "SLUPMI",
-        "expected": "IMPULS",
+        "encoded": "KOTYBDIV",
+        "expected": "VIDBYTOK",
         "cipherType": "reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Зоря Таббі» зберегла єдиний рядок зі словом ",
-      "word": "імпульс",
-      "after": " і печаткою без номера."
+      "before": "Збіг для «Зоря Таббі» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "відбиток",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "відбиток",
+        "ru": "слепок",
+        "en": "trace",
+        "ja": "痕跡",
+        "la": "vestigium"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Зоря Таббі», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "відбиток",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
     "slug": "fast-radio-bursts",
     "sector": "SEC-01",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "bacon",
     "cipherParam": null,
     "acceptedKeys": [
-      "орбіта",
-      "orbita",
+      "дрейф",
+      "dreyf",
+      "drift",
+      "漂流",
+      "error",
       "fast-radio-bursts"
     ],
     "clueSourceSlug": "tenere",
+    "clueSourceSlugs": [
+      "tenere",
+      "rohonc-codex",
+      "blindsight"
+    ],
     "clueCipher": "atbash",
+    "sharedClusterId": "CL-06",
+    "sharedClusterPeers": [
+      "capgras-cotard",
+      "nan-madol",
+      "shugborough-inscription"
+    ],
+    "keyTranslations": {
+      "uk": "дрейф",
+      "ru": "дрейф",
+      "en": "drift",
+      "ja": "漂流",
+      "la": "error"
+    },
     "ciphers": [
       {
         "cipherType": "bacon",
@@ -1168,31 +1787,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "OSCAR ROMEO BRAVO INDIA TANGO ALPHA",
-        "expected": "ORBITA",
+        "encoded": "DELTA ROMEO ECHO YANKEE FOXTROT",
+        "expected": "DREYF",
         "cipherType": "nato",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Швидкі радіосплески» виплив фрагмент із словом ",
-      "word": "орбіта",
-      "after": " у нижньому рядку."
+      "before": "Збіг для «Швидкі радіосплески» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "дрейф",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "дрейф",
+        "ru": "дрейф",
+        "en": "drift",
+        "ja": "漂流",
+        "la": "error"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Швидкі радіосплески», індекс фіксує однаковий акцент на слові ",
+      "word": "дрейф",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "black-knight",
     "sector": "SEC-01",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "polybius",
     "cipherParam": null,
     "acceptedKeys": [
-      "айсберг",
-      "aysberh",
+      "вага",
+      "vaha",
+      "вес",
+      "weight",
+      "重み",
+      "pondus",
       "black-knight"
     ],
     "clueSourceSlug": "discordianism",
+    "clueSourceSlugs": [
+      "discordianism",
+      "movile",
+      "somerton-man"
+    ],
     "clueCipher": "caesar",
+    "sharedClusterId": "CL-08",
+    "sharedClusterPeers": [
+      "puma-punku",
+      "linear-a",
+      "ourang-medan"
+    ],
+    "keyTranslations": {
+      "uk": "вага",
+      "ru": "вес",
+      "en": "weight",
+      "ja": "重み",
+      "la": "pondus"
+    },
     "ciphers": [
       {
         "cipherType": "polybius",
@@ -1213,16 +1866,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 19
       },
       {
-        "encoded": "HREBSYA",
-        "expected": "AYSBERH",
+        "encoded": "AHAV",
+        "expected": "VAHA",
         "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Супутник «Чорний лицар»» усе трималося на понятті ",
-      "word": "айсберг",
-      "after": ", хоча в друку воно зникло."
+      "before": "На полі, де для «Супутник «Чорний лицар»» мало стояти ім'я, зберігся лише залишок ",
+      "word": "вага",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "вага",
+        "ru": "вес",
+        "en": "weight",
+        "ja": "重み",
+        "la": "pondus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Супутник «Чорний лицар»» через повторюване ",
+      "word": "вага",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -1232,12 +1897,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "tapcode",
     "cipherParam": null,
     "acceptedKeys": [
-      "символ",
-      "symvol",
+      "горизонт",
+      "horyzont",
+      "horizon",
+      "地平線",
+      "horizontem",
       "dark-flow"
     ],
     "clueSourceSlug": "discordianism",
+    "clueSourceSlugs": [
+      "discordianism"
+    ],
     "clueCipher": "rot13",
+    "keyTranslations": {
+      "uk": "горизонт",
+      "ru": "горизонт",
+      "en": "horizon",
+      "ja": "地平線",
+      "la": "horizontem"
+    },
     "ciphers": [
       {
         "cipherType": "tapcode",
@@ -1266,16 +1944,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "$*|'~{",
-        "expected": "SYMVOL",
+        "encoded": "w~#*+~}%",
+        "expected": "HORYZONT",
         "cipherType": "rot47",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Темний потік» востаннє, підкреслив лише ",
-      "word": "символ",
-      "after": " на звороті квитанції."
+      "before": "Серед розбіжних копій «Темний потік» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "горизонт",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "горизонт",
+        "ru": "горизонт",
+        "en": "horizon",
+        "ja": "地平線",
+        "la": "horizontem"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Темний потік»: коли зникають дати, на поверхню спливає лише ",
+      "word": "горизонт",
+      "after": "."
     }
   },
   {
@@ -1285,12 +1975,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "a1z26",
     "cipherParam": null,
     "acceptedKeys": [
-      "слід",
-      "slid",
+      "безодня",
+      "bezodnya",
+      "бездна",
+      "abyss",
+      "深淵",
+      "abyssus",
       "time-slips"
     ],
     "clueSourceSlug": "balllightning",
+    "clueSourceSlugs": [
+      "balllightning"
+    ],
     "clueCipher": "rot47",
+    "keyTranslations": {
+      "uk": "безодня",
+      "ru": "бездна",
+      "en": "abyss",
+      "ja": "深淵",
+      "la": "abyssus"
+    },
     "ciphers": [
       {
         "cipherType": "a1z26",
@@ -1315,16 +2019,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᛋᛚᛁᛞ",
-        "expected": "SLID",
+        "encoded": "ᛒᛖᛇᛟᛞᚾᚣᚨ",
+        "expected": "BEZODNYA",
         "cipherType": "runes",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Часові зсуви», повторивши тихо: ",
-      "word": "слід",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "У порожньому журналі ревізій поруч із «Часові зсуви» щоразу випливає ",
+      "word": "безодня",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "безодня",
+        "ru": "бездна",
+        "en": "abyss",
+        "ja": "深淵",
+        "la": "abyssus"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Часові зсуви», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "безодня",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -1334,12 +2050,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "cyrillic-num",
     "cipherParam": null,
     "acceptedKeys": [
-      "сигнал",
-      "syhnal",
+      "пергамент",
+      "perhament",
+      "vellum",
+      "羊皮紙",
+      "membrana",
       "axis-of-evil-cmb"
     ],
     "clueSourceSlug": "balllightning",
+    "clueSourceSlugs": [
+      "balllightning"
+    ],
     "clueCipher": "reverse",
+    "keyTranslations": {
+      "uk": "пергамент",
+      "ru": "пергамент",
+      "en": "vellum",
+      "ja": "羊皮紙",
+      "la": "membrana"
+    },
     "ciphers": [
       {
         "cipherType": "cyrillic-num",
@@ -1368,16 +2097,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "BAABA BBAAA AABBB ABBAB AAAAA ABABB",
-        "expected": "SYHNAL",
+        "encoded": "ABBBB AABAA BAAAB AABBB AAAAA ABBAA AABAA ABBAB BAABB",
+        "expected": "PERHAMENT",
         "cipherType": "bacon",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Вісь зла CMB» востаннє, підкреслив лише ",
-      "word": "сигнал",
-      "after": " на звороті квитанції."
+      "before": "Серед розбіжних копій «Вісь зла CMB» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "пергамент",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "пергамент",
+        "ru": "пергамент",
+        "en": "vellum",
+        "ja": "羊皮紙",
+        "la": "membrana"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Вісь зла CMB» через повторюване ",
+      "word": "пергамент",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -1387,12 +2128,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "braille",
     "cipherParam": null,
     "acceptedKeys": [
-      "камінь",
-      "kamin",
+      "компас",
+      "kompas",
+      "compass",
+      "羅針盤",
+      "pyxis",
       "oh-my-god-particle"
     ],
     "clueSourceSlug": "explodinghead",
+    "clueSourceSlugs": [
+      "explodinghead"
+    ],
     "clueCipher": "word-reverse",
+    "keyTranslations": {
+      "uk": "компас",
+      "ru": "компас",
+      "en": "compass",
+      "ja": "羅針盤",
+      "la": "pyxis"
+    },
     "ciphers": [
       {
         "cipherType": "braille",
@@ -1413,16 +2167,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "KILO ALPHA MIKE INDIA NOVEMBER",
-        "expected": "KAMIN",
+        "encoded": "KILO OSCAR MIKE PAPA ALPHA SIERRA",
+        "expected": "KOMPAS",
         "cipherType": "nato",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Частинка Oh-My-God» зберегла єдиний рядок зі словом ",
-      "word": "камінь",
-      "after": " і печаткою без номера."
+      "before": "Порівняння трьох непов'язаних копій «Частинка Oh-My-God» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "компас",
+      "after": ".",
+      "translations": {
+        "uk": "компас",
+        "ru": "компас",
+        "en": "compass",
+        "ja": "羅針盤",
+        "la": "pyxis"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Частинка Oh-My-God»: коли зникають дати, на поверхню спливає лише ",
+      "word": "компас",
+      "after": "."
     }
   },
   {
@@ -1432,12 +2198,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "nato",
     "cipherParam": null,
     "acceptedKeys": [
-      "рефлекс",
-      "refleks",
+      "частота",
+      "chastota",
+      "frequency",
+      "周波数",
+      "frequentia",
       "flyby-anomaly"
     ],
     "clueSourceSlug": "explodinghead",
+    "clueSourceSlugs": [
+      "explodinghead",
+      "rohonc-codex"
+    ],
     "clueCipher": "a1z26",
+    "keyTranslations": {
+      "uk": "частота",
+      "ru": "частота",
+      "en": "frequency",
+      "ja": "周波数",
+      "la": "frequentia"
+    },
     "ciphers": [
       {
         "cipherType": "nato",
@@ -1466,16 +2246,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ROMEO ECHO FOXTROT LIMA ECHO KILO SIERRA",
-        "expected": "REFLEKS",
+        "encoded": "CHARLIE HOTEL ALPHA SIERRA TANGO OSCAR TANGO ALPHA",
+        "expected": "CHASTOTA",
         "cipherType": "nato",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Аномалія прольоту» виплив фрагмент із словом ",
-      "word": "рефлекс",
-      "after": " у нижньому рядку."
+      "before": "Індекс для «Аномалія прольоту» не пам'ятає моменту створення, але утримує вагу поняття ",
+      "word": "частота",
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "частота",
+        "ru": "частота",
+        "en": "frequency",
+        "ja": "周波数",
+        "la": "frequentia"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Аномалія прольоту» і коротке ",
+      "word": "частота",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -1485,12 +2277,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "reverse",
     "cipherParam": null,
     "acceptedKeys": [
-      "туман",
-      "tuman",
+      "мегаліт",
+      "mehalit",
+      "мегалит",
+      "monolith",
+      "巨石",
+      "megalithus",
       "pioneer-anomaly"
     ],
     "clueSourceSlug": "seborga",
+    "clueSourceSlugs": [
+      "seborga",
+      "explodinghead"
+    ],
     "clueCipher": "braille",
+    "keyTranslations": {
+      "uk": "мегаліт",
+      "ru": "мегалит",
+      "en": "monolith",
+      "ja": "巨石",
+      "la": "megalithus"
+    },
     "ciphers": [
       {
         "cipherType": "reverse",
@@ -1517,16 +2324,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "KRKU2QKO",
-        "expected": "TUMAN",
+        "encoded": "JVCUQQKMJFKA====",
+        "expected": "MEHALIT",
         "cipherType": "base32",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Аномалія Піонерів» трапляється дивна помітка ",
-      "word": "туман",
-      "after": " без дати й підпису."
+      "before": "Порівняння трьох непов'язаних копій «Аномалія Піонерів» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "мегаліт",
+      "after": ".",
+      "translations": {
+        "uk": "мегаліт",
+        "ru": "мегалит",
+        "en": "monolith",
+        "ja": "巨石",
+        "la": "megalithus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Аномалія Піонерів» через повторюване ",
+      "word": "мегаліт",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -1536,12 +2355,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "word-reverse",
     "cipherParam": null,
     "acceptedKeys": [
-      "пульсар",
-      "pulsar",
+      "імпульс",
+      "impuls",
+      "импульс",
+      "pulse",
+      "脈拍",
+      "impulsus",
       "iapetus-ridge"
     ],
     "clueSourceSlug": "seborga",
+    "clueSourceSlugs": [
+      "seborga"
+    ],
     "clueCipher": "nato",
+    "keyTranslations": {
+      "uk": "імпульс",
+      "ru": "импульс",
+      "en": "pulse",
+      "ja": "脈拍",
+      "la": "impulsus"
+    },
     "ciphers": [
       {
         "cipherType": "word-reverse",
@@ -1576,31 +2409,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "61 66 7D 60 70 61",
-        "expected": "PULSAR",
+        "encoded": "78 7E 61 66 7D 60",
+        "expected": "IMPULS",
         "cipherType": "xor-hex",
         "cipherParam": "13"
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Хребет Япета» усе трималося на понятті ",
-      "word": "пульсар",
-      "after": ", хоча в друку воно зникло."
+      "before": "Серед розбіжних копій «Хребет Япета» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "імпульс",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "імпульс",
+        "ru": "импульс",
+        "en": "pulse",
+        "ja": "脈拍",
+        "la": "impulsus"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Хребет Япета» і коротке ",
+      "word": "імпульс",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "julia-sound",
     "sector": "SEC-02",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "keyboard-uk",
     "cipherParam": null,
     "acceptedKeys": [
-      "віхра",
-      "vikhra",
+      "луна",
+      "luna",
+      "эхо",
+      "echo",
+      "反響",
+      "resonantia",
       "julia-sound"
     ],
     "clueSourceSlug": "kukulkan",
+    "clueSourceSlugs": [
+      "kukulkan",
+      "gobekli-tepe",
+      "tunguska"
+    ],
     "clueCipher": "railfence",
+    "sharedClusterId": "CL-02",
+    "sharedClusterPeers": [
+      "roanoke-colony",
+      "lincolnshire-poacher",
+      "sponge"
+    ],
+    "keyTranslations": {
+      "uk": "луна",
+      "ru": "эхо",
+      "en": "echo",
+      "ja": "反響",
+      "la": "resonantia"
+    },
     "ciphers": [
       {
         "cipherType": "keyboard-uk",
@@ -1635,31 +2502,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᚡᛁᚳᚺᚱᚨ",
-        "expected": "VIKHRA",
+        "encoded": "ᛚᚢᚾᚨ",
+        "expected": "LUNA",
         "cipherType": "runes",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Звук Julia» від 1998 року на цьому місці стоїть ",
-      "word": "віхра",
-      "after": ", а далі сторінка чиста."
+      "before": "У цій гілці «Звук Julia» ніхто не завершував речення — воно само дописало ",
+      "word": "луна",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "луна",
+        "ru": "эхо",
+        "en": "echo",
+        "ja": "反響",
+        "la": "resonantia"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Звук Julia» і коротке ",
+      "word": "луна",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "slow-down-sound",
     "sector": "SEC-02",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "glagolitic",
     "cipherParam": null,
     "acceptedKeys": [
-      "скриня",
-      "skrynya",
+      "відбиток",
+      "vidbytok",
+      "слепок",
+      "trace",
+      "痕跡",
+      "vestigium",
       "slow-down-sound"
     ],
     "clueSourceSlug": "kukulkan",
+    "clueSourceSlugs": [
+      "kukulkan",
+      "derinkuyu",
+      "balllightning"
+    ],
     "clueCipher": "scytale",
+    "sharedClusterId": "CL-04",
+    "sharedClusterPeers": [
+      "tanganyika-laughter",
+      "iron-pillar-delhi",
+      "tabbys-star"
+    ],
+    "keyTranslations": {
+      "uk": "відбиток",
+      "ru": "слепок",
+      "en": "trace",
+      "ja": "痕跡",
+      "la": "vestigium"
+    },
     "ciphers": [
       {
         "cipherType": "glagolitic",
@@ -1694,31 +2595,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "HPIBMBZ",
-        "expected": "SKRYNYA",
+        "encoded": "ERWYBGLP",
+        "expected": "VIDBYTOK",
         "cipherType": "atbash",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Звуки Slow Down та Whistle» трапляється дивна помітка ",
-      "word": "скриня",
-      "after": " без дати й підпису."
+      "before": "Збіг для «Звуки Slow Down та Whistle» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "відбиток",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "відбиток",
+        "ru": "слепок",
+        "en": "trace",
+        "ja": "痕跡",
+        "la": "vestigium"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Звуки Slow Down та Whistle» через повторюване ",
+      "word": "відбиток",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "baltic-sea-anomaly",
     "sector": "SEC-02",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "runes",
     "cipherParam": null,
     "acceptedKeys": [
-      "порог",
-      "poroh",
+      "тиша",
+      "tysha",
+      "тишина",
+      "silence",
+      "静寂",
+      "silentium",
       "baltic-sea-anomaly"
     ],
     "clueSourceSlug": "antikythera",
+    "clueSourceSlugs": [
+      "antikythera",
+      "classic-space",
+      "discordianism"
+    ],
     "clueCipher": "glagolitic",
+    "sharedClusterId": "CL-05",
+    "sharedClusterPeers": [
+      "beale-ciphers",
+      "mh370",
+      "webdriver-torso"
+    ],
+    "keyTranslations": {
+      "uk": "тиша",
+      "ru": "тишина",
+      "en": "silence",
+      "ja": "静寂",
+      "la": "silentium"
+    },
     "ciphers": [
       {
         "cipherType": "runes",
@@ -1735,31 +2670,64 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "16-15-18-15-8",
-        "expected": "POROH",
+        "encoded": "20-25-19-8-1",
+        "expected": "TYSHA",
         "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Балтійська морська аномалія», повторивши тихо: ",
-      "word": "порог",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "У порожньому журналі ревізій поруч із «Балтійська морська аномалія» щоразу випливає ",
+      "word": "тиша",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "тиша",
+        "ru": "тишина",
+        "en": "silence",
+        "ja": "静寂",
+        "la": "silentium"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Балтійська морська аномалія», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "тиша",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
     "slug": "yonaguni-monument",
     "sector": "SEC-02",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "atbash",
     "cipherParam": null,
     "acceptedKeys": [
-      "маятник",
-      "mayatnyk",
+      "шов",
+      "shov",
+      "seam",
+      "継目",
+      "sutura",
       "yonaguni-monument"
     ],
     "clueSourceSlug": "antikythera",
+    "clueSourceSlugs": [
+      "antikythera",
+      "derinkuyu",
+      "balllightning"
+    ],
     "clueCipher": "runes",
+    "sharedClusterId": "CL-07",
+    "sharedClusterPeers": [
+      "sodder-children",
+      "markovian-parallax",
+      "havana-syndrome"
+    ],
+    "keyTranslations": {
+      "uk": "шов",
+      "ru": "шов",
+      "en": "seam",
+      "ja": "継目",
+      "la": "sutura"
+    },
     "ciphers": [
       {
         "cipherType": "atbash",
@@ -1780,16 +2748,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "MAYATNYK",
-        "expected": "MAYATNYK",
+        "encoded": "SHOV",
+        "expected": "SHOV",
         "cipherType": "glagolitic",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Монумент Йонаґуні» зберегла єдиний рядок зі словом ",
-      "word": "маятник",
-      "after": " і печаткою без номера."
+      "before": "У записі «Монумент Йонаґуні» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "шов",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "шов",
+        "ru": "шов",
+        "en": "seam",
+        "ja": "継目",
+        "la": "sutura"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Монумент Йонаґуні», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "шов",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -1799,14 +2779,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "caesar",
     "cipherParam": 29,
     "acceptedKeys": [
-      "дзвін",
-      "dzvin",
+      "орбіта",
+      "orbita",
+      "орбита",
+      "orbit",
+      "軌道",
       "door-to-hell",
       "29",
       "+29"
     ],
     "clueSourceSlug": "wow",
+    "clueSourceSlugs": [
+      "wow"
+    ],
     "clueCipher": "xor-hex",
+    "keyTranslations": {
+      "uk": "орбіта",
+      "ru": "орбита",
+      "en": "orbit",
+      "ja": "軌道",
+      "la": "orbita"
+    },
     "ciphers": [
       {
         "cipherType": "caesar",
@@ -1823,16 +2816,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": "42"
       },
       {
-        "encoded": "WAERM",
-        "expected": "DZVIN",
+        "encoded": "LIYRGZ",
+        "expected": "ORBITA",
         "cipherType": "atbash",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Кратер Дарваза» виплив фрагмент із словом ",
-      "word": "дзвін",
-      "after": " у нижньому рядку."
+      "before": "Порівняння трьох непов'язаних копій «Кратер Дарваза» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "орбіта",
+      "after": ".",
+      "translations": {
+        "uk": "орбіта",
+        "ru": "орбита",
+        "en": "orbit",
+        "ja": "軌道",
+        "la": "orbita"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Кратер Дарваза»: коли зникають дати, на поверхню спливає лише ",
+      "word": "орбіта",
+      "after": "."
     }
   },
   {
@@ -1842,12 +2847,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "cyrillic-rot16",
     "cipherParam": null,
     "acceptedKeys": [
-      "печатка",
-      "pechatka",
+      "айсберг",
+      "aysberh",
+      "iceberg",
+      "氷山",
+      "glacies",
       "blood-falls"
     ],
     "clueSourceSlug": "wow",
+    "clueSourceSlugs": [
+      "wow",
+      "classic-space"
+    ],
     "clueCipher": "base64",
+    "keyTranslations": {
+      "uk": "айсберг",
+      "ru": "айсберг",
+      "en": "iceberg",
+      "ja": "氷山",
+      "la": "glacies"
+    },
     "ciphers": [
       {
         "cipherType": "cyrillic-rot16",
@@ -1870,16 +2889,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "SHFKDWND",
-        "expected": "PECHATKA",
+        "encoded": "DBVEHUK",
+        "expected": "AYSBERH",
         "cipherType": "caesar",
         "cipherParam": 3
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Кривавий водоспад» востаннє, підкреслив лише ",
-      "word": "печатка",
-      "after": " на звороті квитанції."
+      "before": "На полі, де для «Кривавий водоспад» мало стояти ім'я, зберігся лише залишок ",
+      "word": "айсберг",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "айсберг",
+        "ru": "айсберг",
+        "en": "iceberg",
+        "ja": "氷山",
+        "la": "glacies"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Кривавий водоспад» і коротке ",
+      "word": "айсберг",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -1887,18 +2918,31 @@ export const ENCRYPTED_ARTICLES = [
     "sector": "SEC-02",
     "tier": "web",
     "cipherType": "vigenere",
-    "cipherParam": "РУЇНА",
+    "cipherParam": "СИМВОЛ",
     "acceptedKeys": [
-      "руїна",
-      "ruyina",
+      "символ",
+      "symvol",
+      "glyph",
+      "記号",
+      "signum",
       "sailing-stones"
     ],
-    "clueSourceSlug": "bloop",
+    "clueSourceSlug": "classic-space",
+    "clueSourceSlugs": [
+      "classic-space"
+    ],
     "clueCipher": "base32",
+    "keyTranslations": {
+      "uk": "символ",
+      "ru": "символ",
+      "en": "glyph",
+      "ja": "記号",
+      "la": "signum"
+    },
     "ciphers": [
       {
         "cipherType": "vigenere",
-        "cipherParam": "РУЇНА"
+        "cipherParam": "СИМВОЛ"
       },
       {
         "cipherType": "autokey",
@@ -1919,16 +2963,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "QTXHMZ",
-        "expected": "RUYINA",
+        "encoded": "RXLUNK",
+        "expected": "SYMVOL",
         "cipherType": "caesar",
         "cipherParam": 25
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Рухомі камені» трапляється дивна помітка ",
-      "word": "руїна",
-      "after": " без дати й підпису."
+      "before": "Порівняння трьох непов'язаних копій «Рухомі камені» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "символ",
+      "after": ".",
+      "translations": {
+        "uk": "символ",
+        "ru": "символ",
+        "en": "glyph",
+        "ja": "記号",
+        "la": "signum"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Рухомі камені» і коротке ",
+      "word": "символ",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -1936,18 +2992,33 @@ export const ENCRYPTED_ARTICLES = [
     "sector": "SEC-02",
     "tier": "web",
     "cipherType": "beaufort",
-    "cipherParam": "ШИФР",
+    "cipherParam": "СЛІД",
     "acceptedKeys": [
-      "шифр",
-      "shyfr",
+      "слід",
+      "slid",
+      "след",
+      "mark",
+      "跡",
+      "nota",
       "kola-superdeep"
     ],
-    "clueSourceSlug": "bloop",
+    "clueSourceSlug": "classic-space",
+    "clueSourceSlugs": [
+      "classic-space",
+      "conet-project"
+    ],
     "clueCipher": "hex",
+    "keyTranslations": {
+      "uk": "слід",
+      "ru": "след",
+      "en": "mark",
+      "ja": "跡",
+      "la": "nota"
+    },
     "ciphers": [
       {
         "cipherType": "beaufort",
-        "cipherParam": "ШИФР"
+        "cipherParam": "СЛІД"
       },
       {
         "cipherType": "vigenere",
@@ -1964,16 +3035,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "BAABA AABBB BBAAA AABAB BAAAB",
-        "expected": "SHYFR",
+        "encoded": "BAABA ABABB ABAAA AAABB",
+        "expected": "SLID",
         "cipherType": "bacon",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Кольська свердловина» востаннє, підкреслив лише ",
-      "word": "шифр",
-      "after": " на звороті квитанції."
+      "before": "На полі, де для «Кольська свердловина» мало стояти ім'я, зберігся лише залишок ",
+      "word": "слід",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "слід",
+        "ru": "след",
+        "en": "mark",
+        "ja": "跡",
+        "la": "nota"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Кольська свердловина», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "слід",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -1981,18 +3064,32 @@ export const ENCRYPTED_ARTICLES = [
     "sector": "SEC-02",
     "tier": "web",
     "cipherType": "autokey",
-    "cipherParam": "ТРАСА",
+    "cipherParam": "СИГНАЛ",
     "acceptedKeys": [
-      "траса",
-      "trasa",
+      "сигнал",
+      "syhnal",
+      "signal",
+      "信号",
+      "signalis",
       "point-nemo"
     ],
-    "clueSourceSlug": "bouvet",
+    "clueSourceSlug": "fermi-paradox",
+    "clueSourceSlugs": [
+      "fermi-paradox",
+      "antikythera"
+    ],
     "clueCipher": "binary",
+    "keyTranslations": {
+      "uk": "сигнал",
+      "ru": "сигнал",
+      "en": "signal",
+      "ja": "信号",
+      "la": "signalis"
+    },
     "ciphers": [
       {
         "cipherType": "autokey",
-        "cipherParam": "ТРАСА"
+        "cipherParam": "СИГНАЛ"
       },
       {
         "cipherType": "affine",
@@ -2017,16 +3114,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠞⠗⠁⠎⠁",
-        "expected": "TRASA",
+        "encoded": "⠎⠽⠓⠝⠁⠇",
+        "expected": "SYHNAL",
         "cipherType": "braille",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Точка Немо» трапляється дивна помітка ",
-      "word": "траса",
-      "after": " без дати й підпису."
+      "before": "Під час звірки «Точка Немо» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "сигнал",
+      "after": ".",
+      "translations": {
+        "uk": "сигнал",
+        "ru": "сигнал",
+        "en": "signal",
+        "ja": "信号",
+        "la": "signalis"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Точка Немо» через повторюване ",
+      "word": "сигнал",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -2036,12 +3145,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "affine",
     "cipherParam": "17,5",
     "acceptedKeys": [
-      "шторм",
-      "shtorm",
+      "камінь",
+      "kamin",
+      "камень",
+      "stone",
+      "石",
+      "lapis",
       "zone-of-silence"
     ],
-    "clueSourceSlug": "bouvet",
+    "clueSourceSlug": "tunguska",
+    "clueSourceSlugs": [
+      "tunguska"
+    ],
     "clueCipher": "octal",
+    "keyTranslations": {
+      "uk": "камінь",
+      "ru": "камень",
+      "en": "stone",
+      "ja": "石",
+      "la": "lapis"
+    },
     "ciphers": [
       {
         "cipherType": "affine",
@@ -2068,16 +3191,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "SHTORM",
-        "expected": "SHTORM",
+        "encoded": "KAMIN",
+        "expected": "KAMIN",
         "cipherType": "glagolitic",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Зона тиші Мапімі» трапляється дивна помітка ",
-      "word": "шторм",
-      "after": " без дати й підпису."
+      "before": "У записі «Зона тиші Мапімі» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "камінь",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "камінь",
+        "ru": "камень",
+        "en": "stone",
+        "ja": "石",
+        "la": "lapis"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Зона тиші Мапімі», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "камінь",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -2087,12 +3222,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "base32",
     "cipherParam": null,
     "acceptedKeys": [
-      "войд",
-      "voyd",
+      "рефлекс",
+      "refleks",
+      "reflex",
+      "反射",
+      "reflexus",
       "eye-of-sahara"
     ],
-    "clueSourceSlug": "classic-space",
+    "clueSourceSlug": "tunguska",
+    "clueSourceSlugs": [
+      "tunguska",
+      "max-headroom"
+    ],
     "clueCipher": "morse",
+    "keyTranslations": {
+      "uk": "рефлекс",
+      "ru": "рефлекс",
+      "en": "reflex",
+      "ja": "反射",
+      "la": "reflexus"
+    },
     "ciphers": [
       {
         "cipherType": "base32",
@@ -2109,16 +3258,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "UNXC",
-        "expected": "VOYD",
+        "encoded": "QDEKDJR",
+        "expected": "REFLEKS",
         "cipherType": "caesar",
         "cipherParam": 25
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Структура Рішат» трапляється дивна помітка ",
-      "word": "войд",
-      "after": " без дати й підпису."
+      "before": "У записі «Структура Рішат» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "рефлекс",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "рефлекс",
+        "ru": "рефлекс",
+        "en": "reflex",
+        "ja": "反射",
+        "la": "reflexus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Структура Рішат»: коли зникають дати, на поверхню спливає лише ",
+      "word": "рефлекс",
+      "after": "."
     }
   },
   {
@@ -2128,12 +3289,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "xor-hex",
     "cipherParam": "00",
     "acceptedKeys": [
-      "ефір",
-      "efir",
+      "туман",
+      "tuman",
+      "fog",
+      "霧",
+      "nebula",
       "boiling-river"
     ],
-    "clueSourceSlug": "classic-space",
+    "clueSourceSlug": "phaistos",
+    "clueSourceSlugs": [
+      "phaistos"
+    ],
     "clueCipher": "bacon",
+    "keyTranslations": {
+      "uk": "туман",
+      "ru": "туман",
+      "en": "fog",
+      "ja": "霧",
+      "la": "nebula"
+    },
     "ciphers": [
       {
         "cipherType": "xor-hex",
@@ -2172,31 +3346,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "TUXG",
-        "expected": "EFIR",
+        "encoded": "IJBPC",
+        "expected": "TUMAN",
         "cipherType": "caesar",
         "cipherParam": 15
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Кипляча річка», повторивши тихо: ",
-      "word": "ефір",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "У порожньому журналі ревізій поруч із «Кипляча річка» щоразу випливає ",
+      "word": "туман",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "туман",
+        "ru": "туман",
+        "en": "fog",
+        "ja": "霧",
+        "la": "nebula"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Кипляча річка» і коротке ",
+      "word": "туман",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "codex-seraphinianus",
     "sector": "SEC-03",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "railfence",
     "cipherParam": 5,
     "acceptedKeys": [
-      "лабіринт",
-      "labirynt",
+      "нуль",
+      "nul",
+      "ноль",
+      "null",
+      "零",
+      "nihil",
       "codex-seraphinianus"
     ],
-    "clueSourceSlug": "fermi-paradox",
+    "clueSourceSlug": "bloop",
+    "clueSourceSlugs": [
+      "bloop",
+      "vela-incident",
+      "derinkuyu"
+    ],
     "clueCipher": "atbash",
+    "sharedClusterId": "CL-01",
+    "sharedClusterPeers": [
+      "rockall",
+      "dunningkruger",
+      "tavolara",
+      "great-attractor"
+    ],
+    "keyTranslations": {
+      "uk": "нуль",
+      "ru": "ноль",
+      "en": "null",
+      "ja": "零",
+      "la": "nihil"
+    },
     "ciphers": [
       {
         "cipherType": "railfence",
@@ -2223,35 +3432,70 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 3
       },
       {
-        "encoded": "{pqx#*}%",
-        "expected": "LABIRYNT",
+        "encoded": "}&{",
+        "expected": "NUL",
         "cipherType": "rot47",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Codex Seraphinianus» на полях лишилося єдине слово — ",
-      "word": "лабіринт",
-      "after": " — закреслене синім олівцем."
+      "before": "Під час звірки «Codex Seraphinianus» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "нуль",
+      "after": ".",
+      "translations": {
+        "uk": "нуль",
+        "ru": "ноль",
+        "en": "null",
+        "ja": "零",
+        "la": "nihil"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Codex Seraphinianus» через повторюване ",
+      "word": "нуль",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "dorabella-cipher",
     "sector": "SEC-03",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "columnar",
-    "cipherParam": "ЗСУВ",
+    "cipherParam": "ЗРІЗ",
     "acceptedKeys": [
-      "зсув",
-      "zsuv",
+      "зріз",
+      "zriz",
+      "срез",
+      "slice",
+      "断面",
+      "sectio",
       "dorabella-cipher"
     ],
-    "clueSourceSlug": "tunguska",
+    "clueSourceSlug": "bloop",
+    "clueSourceSlugs": [
+      "bloop",
+      "somerton-man",
+      "movile"
+    ],
     "clueCipher": "caesar",
+    "sharedClusterId": "CL-03",
+    "sharedClusterPeers": [
+      "baghdad-battery",
+      "bootes-void",
+      "flight-19",
+      "swedish-rhapsody"
+    ],
+    "keyTranslations": {
+      "uk": "зріз",
+      "ru": "срез",
+      "en": "slice",
+      "ja": "断面",
+      "la": "sectio"
+    },
     "ciphers": [
       {
         "cipherType": "columnar",
-        "cipherParam": "ЗСУВ"
+        "cipherParam": "ЗРІЗ"
       },
       {
         "cipherType": "railfence",
@@ -2268,31 +3512,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 17
       },
       {
-        "encoded": "+$&'",
-        "expected": "ZSUV",
+        "encoded": "+#x+",
+        "expected": "ZRIZ",
         "cipherType": "rot47",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Шифр Дорабелли» зберегла єдиний рядок зі словом ",
-      "word": "зсув",
-      "after": " і печаткою без номера."
+      "before": "Порівняння трьох непов'язаних копій «Шифр Дорабелли» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "зріз",
+      "after": ".",
+      "translations": {
+        "uk": "зріз",
+        "ru": "срез",
+        "en": "slice",
+        "ja": "断面",
+        "la": "sectio"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Шифр Дорабелли» через повторюване ",
+      "word": "зріз",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "beale-ciphers",
     "sector": "SEC-03",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "scytale",
     "cipherParam": 4,
     "acceptedKeys": [
-      "спектр",
-      "spektr",
+      "тиша",
+      "tysha",
+      "тишина",
+      "silence",
+      "静寂",
+      "silentium",
       "beale-ciphers"
     ],
-    "clueSourceSlug": "tunguska",
+    "clueSourceSlug": "bouvet",
+    "clueSourceSlugs": [
+      "bouvet",
+      "bloop",
+      "dyatlov-pass"
+    ],
     "clueCipher": "rot13",
+    "sharedClusterId": "CL-05",
+    "sharedClusterPeers": [
+      "mh370",
+      "webdriver-torso",
+      "baltic-sea-anomaly"
+    ],
+    "keyTranslations": {
+      "uk": "тиша",
+      "ru": "тишина",
+      "en": "silence",
+      "ja": "静寂",
+      "la": "silentium"
+    },
     "ciphers": [
       {
         "cipherType": "scytale",
@@ -2319,35 +3597,68 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 3
       },
       {
-        "encoded": "RTKEPS",
-        "expected": "SPEKTR",
+        "encoded": "AHSYT",
+        "expected": "TYSHA",
         "cipherType": "reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Шифри Біла» зберегла єдиний рядок зі словом ",
-      "word": "спектр",
-      "after": " і печаткою без номера."
+      "before": "Індекс для «Шифри Біла» не пам'ятає моменту створення, але утримує вагу поняття ",
+      "word": "тиша",
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "тиша",
+        "ru": "тишина",
+        "en": "silence",
+        "ja": "静寂",
+        "la": "silentium"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Шифри Біла»: коли зникають дати, на поверхню спливає лише ",
+      "word": "тиша",
+      "after": "."
     }
   },
   {
     "slug": "shugborough-inscription",
     "sector": "SEC-03",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "playfair",
-    "cipherParam": "ATLAS",
+    "cipherParam": "DREYF",
     "acceptedKeys": [
-      "атлас",
-      "atlas",
+      "дрейф",
+      "dreyf",
+      "drift",
+      "漂流",
+      "error",
       "shugborough-inscription"
     ],
-    "clueSourceSlug": "mariana-trench",
+    "clueSourceSlug": "bouvet",
+    "clueSourceSlugs": [
+      "bouvet",
+      "oumuamua",
+      "cicada-3301"
+    ],
     "clueCipher": "rot47",
+    "sharedClusterId": "CL-06",
+    "sharedClusterPeers": [
+      "capgras-cotard",
+      "nan-madol",
+      "fast-radio-bursts"
+    ],
+    "keyTranslations": {
+      "uk": "дрейф",
+      "ru": "дрейф",
+      "en": "drift",
+      "ja": "漂流",
+      "la": "error"
+    },
     "ciphers": [
       {
         "cipherType": "playfair",
-        "cipherParam": "ATLAS"
+        "cipherParam": "DREYF"
       }
     ],
     "hiddenSearchSlug": "entry-32-13",
@@ -2360,37 +3671,71 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "PM SC VS TQ",
-        "expected": "QT SV CS MP",
+        "encoded": "DK HD DG KQ",
+        "expected": "QK GD DH KD",
         "cipherType": "reverse",
         "cipherParam": null
       },
       {
-        "encoded": "AAAAA BAABB ABABB AAAAA BAABA",
-        "expected": "ATLAS",
+        "encoded": "AAABB BAAAB AABAA BBAAA AABAB",
+        "expected": "DREYF",
         "cipherType": "bacon",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Напис у Шугборо» трапляється дивна помітка ",
-      "word": "атлас",
-      "after": " без дати й підпису."
+      "before": "У записі «Напис у Шугборо» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "дрейф",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "дрейф",
+        "ru": "дрейф",
+        "en": "drift",
+        "ja": "漂流",
+        "la": "error"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Напис у Шугборо» через повторюване ",
+      "word": "дрейф",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "linear-a",
     "sector": "SEC-03",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "polybius-uk",
     "cipherParam": null,
     "acceptedKeys": [
-      "шум",
-      "shum",
+      "вага",
+      "vaha",
+      "вес",
+      "weight",
+      "重み",
+      "pondus",
       "linear-a"
     ],
-    "clueSourceSlug": "bermuda-triangle",
+    "clueSourceSlug": "mariana-trench",
+    "clueSourceSlugs": [
+      "mariana-trench",
+      "somerton-man",
+      "nazca-lines"
+    ],
     "clueCipher": "reverse",
+    "sharedClusterId": "CL-08",
+    "sharedClusterPeers": [
+      "puma-punku",
+      "black-knight",
+      "ourang-medan"
+    ],
+    "keyTranslations": {
+      "uk": "вага",
+      "ru": "вес",
+      "en": "weight",
+      "ja": "重み",
+      "la": "pondus"
+    },
     "ciphers": [
       {
         "cipherType": "polybius-uk",
@@ -2429,16 +3774,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "SHUM",
-        "expected": "SHUM",
+        "encoded": "VAHA",
+        "expected": "VAHA",
         "cipherType": "glagolitic",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Лінійне письмо А», повторивши тихо: ",
-      "word": "шум",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "Якщо зняти власні назви з «Лінійне письмо А», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "вага",
+      "after": ".",
+      "translations": {
+        "uk": "вага",
+        "ru": "вес",
+        "en": "weight",
+        "ja": "重み",
+        "la": "pondus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Лінійне письмо А», індекс фіксує однаковий акцент на слові ",
+      "word": "вага",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -2448,12 +3805,24 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "rot13",
     "cipherParam": null,
     "acceptedKeys": [
-      "кристал",
-      "krystal",
+      "пульсар",
+      "pulsar",
+      "パルサー",
       "rongorongo"
     ],
     "clueSourceSlug": "bermuda-triangle",
+    "clueSourceSlugs": [
+      "bermuda-triangle",
+      "blindsight"
+    ],
     "clueCipher": "word-reverse",
+    "keyTranslations": {
+      "uk": "пульсар",
+      "ru": "пульсар",
+      "en": "pulsar",
+      "ja": "パルサー",
+      "la": "pulsar"
+    },
     "ciphers": [
       {
         "cipherType": "rot13",
@@ -2480,16 +3849,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "XELFGNY",
-        "expected": "KRYSTAL",
+        "encoded": "CHYFNE",
+        "expected": "PULSAR",
         "cipherType": "caesar",
         "cipherParam": 13
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Ронго-ронго» на полях лишилося єдине слово — ",
-      "word": "кристал",
-      "after": " — закреслене синім олівцем."
+      "before": "Індекс для «Ронго-ронго» не пам'ятає моменту створення, але утримує вагу поняття ",
+      "word": "пульсар",
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "пульсар",
+        "ru": "пульсар",
+        "en": "pulsar",
+        "ja": "パルサー",
+        "la": "pulsar"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Ронго-ронго», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "пульсар",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -2499,12 +3880,23 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "rot47",
     "cipherParam": null,
     "acceptedKeys": [
-      "плита",
-      "plyta",
+      "віхра",
+      "vikhra",
       "copiale-cipher"
     ],
-    "clueSourceSlug": "phaistos",
+    "clueSourceSlug": "bermuda-triangle",
+    "clueSourceSlugs": [
+      "bermuda-triangle",
+      "bouvet"
+    ],
     "clueCipher": "a1z26",
+    "keyTranslations": {
+      "uk": "віхра",
+      "ru": "віхра",
+      "en": "vikhra",
+      "ja": "віхра",
+      "la": "vikhra"
+    },
     "ciphers": [
       {
         "cipherType": "rot47",
@@ -2537,16 +3929,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "WSFAH",
-        "expected": "PLYTA",
+        "encoded": "CPROYH",
+        "expected": "VIKHRA",
         "cipherType": "caesar",
         "cipherParam": 7
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Шифр Копіале» востаннє, підкреслив лише ",
-      "word": "плита",
-      "after": " на звороті квитанції."
+      "before": "На полі, де для «Шифр Копіале» мало стояти ім'я, зберігся лише залишок ",
+      "word": "віхра",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "віхра",
+        "ru": "віхра",
+        "en": "vikhra",
+        "ja": "віхра",
+        "la": "vikhra"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Шифр Копіале», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "віхра",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -2556,12 +3960,22 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "base64",
     "cipherParam": null,
     "acceptedKeys": [
-      "моноліт",
-      "monolit",
+      "скриня",
+      "skrynya",
       "book-of-soyga"
     ],
-    "clueSourceSlug": "codex-gigas",
+    "clueSourceSlug": "dyatlov-pass",
+    "clueSourceSlugs": [
+      "dyatlov-pass"
+    ],
     "clueCipher": "braille",
+    "keyTranslations": {
+      "uk": "скриня",
+      "ru": "скриня",
+      "en": "skrynya",
+      "ja": "скриня",
+      "la": "skrynya"
+    },
     "ciphers": [
       {
         "cipherType": "base64",
@@ -2586,16 +4000,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "TILONOM",
-        "expected": "MONOLIT",
+        "encoded": "AYNYRKS",
+        "expected": "SKRYNYA",
         "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Книга Сойги», повторивши тихо: ",
-      "word": "моноліт",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "Якщо зняти власні назви з «Книга Сойги», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "скриня",
+      "after": ".",
+      "translations": {
+        "uk": "скриня",
+        "ru": "скриня",
+        "en": "skrynya",
+        "ja": "скриня",
+        "la": "skrynya"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Книга Сойги», індекс фіксує однаковий акцент на слові ",
+      "word": "скриня",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -2605,12 +4031,22 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "hex",
     "cipherParam": null,
     "acceptedKeys": [
-      "кратер",
-      "krater",
+      "порог",
+      "poroh",
       "indus-script"
     ],
-    "clueSourceSlug": "codex-gigas",
+    "clueSourceSlug": "dyatlov-pass",
+    "clueSourceSlugs": [
+      "dyatlov-pass"
+    ],
     "clueCipher": "nato",
+    "keyTranslations": {
+      "uk": "порог",
+      "ru": "порог",
+      "en": "poroh",
+      "ja": "порог",
+      "la": "poroh"
+    },
     "ciphers": [
       {
         "cipherType": "hex",
@@ -2631,16 +4067,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "01001011 01010010 01000001 01010100 01000101 01010010",
-        "expected": "KRATER",
+        "encoded": "01010000 01001111 01010010 01001111 01001000",
+        "expected": "POROH",
         "cipherType": "binary",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Писемність долини Інду» усе трималося на понятті ",
-      "word": "кратер",
-      "after": ", хоча в друку воно зникло."
+      "before": "На полі, де для «Писемність долини Інду» мало стояти ім'я, зберігся лише залишок ",
+      "word": "порог",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "порог",
+        "ru": "порог",
+        "en": "poroh",
+        "ja": "порог",
+        "la": "poroh"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Писемність долини Інду» і коротке ",
+      "word": "порог",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -2650,12 +4098,24 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "binary",
     "cipherParam": null,
     "acceptedKeys": [
-      "шельф",
-      "shelf",
+      "маятник",
+      "mayatnyk",
+      "pendulum",
+      "振子",
       "zodiac-ciphers"
     ],
-    "clueSourceSlug": "dyatlov-pass",
+    "clueSourceSlug": "mary-celeste",
+    "clueSourceSlugs": [
+      "mary-celeste"
+    ],
     "clueCipher": "railfence",
+    "keyTranslations": {
+      "uk": "маятник",
+      "ru": "маятник",
+      "en": "pendulum",
+      "ja": "振子",
+      "la": "pendulum"
+    },
     "ciphers": [
       {
         "cipherType": "binary",
@@ -2672,16 +4132,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 3
       },
       {
-        "encoded": "01010011 01001000 01000101 01001100 01000110",
-        "expected": "SHELF",
+        "encoded": "01001101 01000001 01011001 01000001 01010100 01001110 01011001 01001011",
+        "expected": "MAYATNYK",
         "cipherType": "binary",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Криптограми Зодіака» від 1998 року на цьому місці стоїть ",
-      "word": "шельф",
-      "after": ", а далі сторінка чиста."
+      "before": "У цій гілці «Криптограми Зодіака» ніхто не завершував речення — воно само дописало ",
+      "word": "маятник",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "маятник",
+        "ru": "маятник",
+        "en": "pendulum",
+        "ja": "振子",
+        "la": "pendulum"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Криптограми Зодіака» через повторюване ",
+      "word": "маятник",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -2691,12 +4163,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "octal",
     "cipherParam": null,
     "acceptedKeys": [
-      "світло",
-      "svitlo",
+      "дзвін",
+      "dzvin",
+      "колокол",
+      "bell",
+      "鐘",
+      "campana",
       "ricky-mccormick"
     ],
-    "clueSourceSlug": "dyatlov-pass",
+    "clueSourceSlug": "conet-project",
+    "clueSourceSlugs": [
+      "conet-project"
+    ],
     "clueCipher": "scytale",
+    "keyTranslations": {
+      "uk": "дзвін",
+      "ru": "колокол",
+      "en": "bell",
+      "ja": "鐘",
+      "la": "campana"
+    },
     "ciphers": [
       {
         "cipherType": "octal",
@@ -2725,31 +4211,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 7
       },
       {
-        "encoded": "⠎⠧⠊⠞⠇⠕",
-        "expected": "SVITLO",
+        "encoded": "⠙⠵⠧⠊⠝",
+        "expected": "DZVIN",
         "cipherType": "braille",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Записки Рікі Маккорміка» востаннє, підкреслив лише ",
-      "word": "світло",
-      "after": " на звороті квитанції."
+      "before": "Якщо зняти власні назви з «Записки Рікі Маккорміка», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "дзвін",
+      "after": ".",
+      "translations": {
+        "uk": "дзвін",
+        "ru": "колокол",
+        "en": "bell",
+        "ja": "鐘",
+        "la": "campana"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Записки Рікі Маккорміка», індекс фіксує однаковий акцент на слові ",
+      "word": "дзвін",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "roanoke-colony",
     "sector": "SEC-04",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "morse",
     "cipherParam": null,
     "acceptedKeys": [
-      "вікно",
-      "vikno",
+      "луна",
+      "luna",
+      "эхо",
+      "echo",
+      "反響",
+      "resonantia",
       "roanoke-colony"
     ],
-    "clueSourceSlug": "mary-celeste",
+    "clueSourceSlug": "codex-gigas",
+    "clueSourceSlugs": [
+      "codex-gigas",
+      "seborga",
+      "mariana-trench"
+    ],
     "clueCipher": "glagolitic",
+    "sharedClusterId": "CL-02",
+    "sharedClusterPeers": [
+      "lincolnshire-poacher",
+      "julia-sound",
+      "sponge"
+    ],
+    "keyTranslations": {
+      "uk": "луна",
+      "ru": "эхо",
+      "en": "echo",
+      "ja": "反響",
+      "la": "resonantia"
+    },
     "ciphers": [
       {
         "cipherType": "morse",
@@ -2780,31 +4300,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "VklLTk8=",
-        "expected": "VIKNO",
+        "encoded": "TFVOQQ==",
+        "expected": "LUNA",
         "cipherType": "base64",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Колонія Роанок» виплив фрагмент із словом ",
-      "word": "вікно",
-      "after": " у нижньому рядку."
+      "before": "Збіг для «Колонія Роанок» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "луна",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "луна",
+        "ru": "эхо",
+        "en": "echo",
+        "ja": "反響",
+        "la": "resonantia"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Колонія Роанок», індекс фіксує однаковий акцент на слові ",
+      "word": "луна",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "flight-19",
     "sector": "SEC-04",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "bacon",
     "cipherParam": null,
     "acceptedKeys": [
-      "потік",
-      "potik",
+      "зріз",
+      "zriz",
+      "срез",
+      "slice",
+      "断面",
+      "sectio",
       "flight-19"
     ],
-    "clueSourceSlug": "conet-project",
+    "clueSourceSlug": "codex-gigas",
+    "clueSourceSlugs": [
+      "codex-gigas",
+      "nazca-lines",
+      "mariana-trench"
+    ],
     "clueCipher": "runes",
+    "sharedClusterId": "CL-03",
+    "sharedClusterPeers": [
+      "baghdad-battery",
+      "bootes-void",
+      "dorabella-cipher",
+      "swedish-rhapsody"
+    ],
+    "keyTranslations": {
+      "uk": "зріз",
+      "ru": "срез",
+      "en": "slice",
+      "ja": "断面",
+      "la": "sectio"
+    },
     "ciphers": [
       {
         "cipherType": "bacon",
@@ -2829,31 +4384,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "PAPA OSCAR TANGO INDIA KILO",
-        "expected": "POTIK",
+        "encoded": "ZULU ROMEO INDIA ZULU",
+        "expected": "ZRIZ",
         "cipherType": "nato",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Рейс 19» востаннє, підкреслив лише ",
-      "word": "потік",
-      "after": " на звороті квитанції."
+      "before": "У порожньому журналі ревізій поруч із «Рейс 19» щоразу випливає ",
+      "word": "зріз",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "зріз",
+        "ru": "срез",
+        "en": "slice",
+        "ja": "断面",
+        "la": "sectio"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Рейс 19» через повторюване ",
+      "word": "зріз",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "mh370",
     "sector": "SEC-04",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "polybius",
     "cipherParam": null,
     "acceptedKeys": [
-      "магніт",
-      "mahnit",
+      "тиша",
+      "tysha",
+      "тишина",
+      "silence",
+      "静寂",
+      "silentium",
       "mh370"
     ],
     "clueSourceSlug": "max-headroom",
+    "clueSourceSlugs": [
+      "max-headroom",
+      "conet-project",
+      "bloop"
+    ],
     "clueCipher": "xor-hex",
+    "sharedClusterId": "CL-05",
+    "sharedClusterPeers": [
+      "beale-ciphers",
+      "webdriver-torso",
+      "baltic-sea-anomaly"
+    ],
+    "keyTranslations": {
+      "uk": "тиша",
+      "ru": "тишина",
+      "en": "silence",
+      "ja": "静寂",
+      "la": "silentium"
+    },
     "ciphers": [
       {
         "cipherType": "polybius",
@@ -2896,31 +4485,64 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "PDKQLW",
-        "expected": "MAHNIT",
+        "encoded": "WBVKD",
+        "expected": "TYSHA",
         "cipherType": "caesar",
         "cipherParam": 29
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Рейс MH370» усе трималося на понятті ",
-      "word": "магніт",
-      "after": ", хоча в друку воно зникло."
+      "before": "У цій гілці «Рейс MH370» ніхто не завершував речення — воно само дописало ",
+      "word": "тиша",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "тиша",
+        "ru": "тишина",
+        "en": "silence",
+        "ja": "静寂",
+        "la": "silentium"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Рейс MH370» і коротке ",
+      "word": "тиша",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "sodder-children",
     "sector": "SEC-04",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "tapcode",
     "cipherParam": null,
     "acceptedKeys": [
-      "протокол",
-      "protokol",
+      "шов",
+      "shov",
+      "seam",
+      "継目",
+      "sutura",
       "sodder-children"
     ],
     "clueSourceSlug": "max-headroom",
+    "clueSourceSlugs": [
+      "max-headroom",
+      "mariana-trench",
+      "seborga"
+    ],
     "clueCipher": "base64",
+    "sharedClusterId": "CL-07",
+    "sharedClusterPeers": [
+      "markovian-parallax",
+      "yonaguni-monument",
+      "havana-syndrome"
+    ],
+    "keyTranslations": {
+      "uk": "шов",
+      "ru": "шов",
+      "en": "seam",
+      "ja": "継目",
+      "la": "sutura"
+    },
     "ciphers": [
       {
         "cipherType": "tapcode",
@@ -2947,31 +4569,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "PAPA ROMEO OSCAR TANGO OSCAR KILO OSCAR LIMA",
-        "expected": "PROTOKOL",
+        "encoded": "SIERRA HOTEL OSCAR VICTOR",
+        "expected": "SHOV",
         "cipherType": "nato",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Діти Соддерів» від 1998 року на цьому місці стоїть ",
-      "word": "протокол",
-      "after": ", а далі сторінка чиста."
+      "before": "У порожньому журналі ревізій поруч із «Діти Соддерів» щоразу випливає ",
+      "word": "шов",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "шов",
+        "ru": "шов",
+        "en": "seam",
+        "ja": "継目",
+        "la": "sutura"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Діти Соддерів», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "шов",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
     "slug": "ourang-medan",
     "sector": "SEC-04",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "a1z26",
     "cipherParam": null,
     "acceptedKeys": [
-      "сфера",
-      "sfera",
+      "вага",
+      "vaha",
+      "вес",
+      "weight",
+      "重み",
+      "pondus",
       "ourang-medan"
     ],
     "clueSourceSlug": "gobekli-tepe",
+    "clueSourceSlugs": [
+      "gobekli-tepe",
+      "conet-project",
+      "rohonc-codex"
+    ],
     "clueCipher": "base32",
+    "sharedClusterId": "CL-08",
+    "sharedClusterPeers": [
+      "puma-punku",
+      "black-knight",
+      "linear-a"
+    ],
+    "keyTranslations": {
+      "uk": "вага",
+      "ru": "вес",
+      "en": "weight",
+      "ja": "重み",
+      "la": "pondus"
+    },
     "ciphers": [
       {
         "cipherType": "a1z26",
@@ -3002,16 +4658,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "U0ZFUkE=",
-        "expected": "SFERA",
+        "encoded": "VkFIQQ==",
+        "expected": "VAHA",
         "cipherType": "base64",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «SS Ourang Medan» виплив фрагмент із словом ",
-      "word": "сфера",
-      "after": " у нижньому рядку."
+      "before": "Збіг для «SS Ourang Medan» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "вага",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "вага",
+        "ru": "вес",
+        "en": "weight",
+        "ja": "重み",
+        "la": "pondus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «SS Ourang Medan», індекс фіксує однаковий акцент на слові ",
+      "word": "вага",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -3021,12 +4689,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "cyrillic-num",
     "cipherParam": null,
     "acceptedKeys": [
-      "резонанс",
-      "rezonans",
+      "печатка",
+      "pechatka",
+      "печать",
+      "seal",
+      "印章",
+      "sigillum",
       "hinterkaifeck"
     ],
     "clueSourceSlug": "nazca-lines",
+    "clueSourceSlugs": [
+      "nazca-lines"
+    ],
     "clueCipher": "hex",
+    "keyTranslations": {
+      "uk": "печатка",
+      "ru": "печать",
+      "en": "seal",
+      "ja": "印章",
+      "la": "sigillum"
+    },
     "ciphers": [
       {
         "cipherType": "cyrillic-num",
@@ -3059,16 +4741,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᚱᛖᛇᛟᚾᚨᚾᛋ",
-        "expected": "REZONANS",
+        "encoded": "ᛈᛖᚲᚺᚨᛏᚳᚨ",
+        "expected": "PECHATKA",
         "cipherType": "runes",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Гінтеркайфек» трапляється дивна помітка ",
-      "word": "резонанс",
-      "after": " без дати й підпису."
+      "before": "Під час звірки «Гінтеркайфек» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "печатка",
+      "after": ".",
+      "translations": {
+        "uk": "печатка",
+        "ru": "печать",
+        "en": "seal",
+        "ja": "印章",
+        "la": "sigillum"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Гінтеркайфек»: коли зникають дати, на поверхню спливає лише ",
+      "word": "печатка",
+      "after": "."
     }
   },
   {
@@ -3078,12 +4772,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "braille",
     "cipherParam": null,
     "acceptedKeys": [
-      "долина",
-      "dolyna",
+      "руїна",
+      "ruyina",
+      "руина",
+      "ruin",
+      "廃墟",
+      "ruina",
       "db-cooper"
     ],
     "clueSourceSlug": "nazca-lines",
+    "clueSourceSlugs": [
+      "nazca-lines"
+    ],
     "clueCipher": "binary",
+    "keyTranslations": {
+      "uk": "руїна",
+      "ru": "руина",
+      "en": "ruin",
+      "ja": "廃墟",
+      "la": "ruina"
+    },
     "ciphers": [
       {
         "cipherType": "braille",
@@ -3104,16 +4812,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "s~{*}p",
-        "expected": "DOLYNA",
+        "encoded": "#&*x}p",
+        "expected": "RUYINA",
         "cipherType": "rot47",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Д. Б. Купер» востаннє, підкреслив лише ",
-      "word": "долина",
-      "after": " на звороті квитанції."
+      "before": "У цій гілці «Д. Б. Купер» ніхто не завершував речення — воно само дописало ",
+      "word": "руїна",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "руїна",
+        "ru": "руина",
+        "en": "ruin",
+        "ja": "廃墟",
+        "la": "ruina"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Д. Б. Купер», індекс фіксує однаковий акцент на слові ",
+      "word": "руїна",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -3123,12 +4843,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "nato",
     "cipherParam": null,
     "acceptedKeys": [
-      "міраж",
-      "mirazh",
+      "шифр",
+      "shyfr",
+      "cipher",
+      "暗号",
+      "cifra",
       "isdal-woman"
     ],
     "clueSourceSlug": "dancing-plague-1518",
+    "clueSourceSlugs": [
+      "dancing-plague-1518"
+    ],
     "clueCipher": "octal",
+    "keyTranslations": {
+      "uk": "шифр",
+      "ru": "шифр",
+      "en": "cipher",
+      "ja": "暗号",
+      "la": "cifra"
+    },
     "ciphers": [
       {
         "cipherType": "nato",
@@ -3145,16 +4878,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "HZARIM",
-        "expected": "MIRAZH",
+        "encoded": "RFYHS",
+        "expected": "SHYFR",
         "cipherType": "reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Жінка з долини Ісдал» трапляється дивна помітка ",
-      "word": "міраж",
-      "after": " без дати й підпису."
+      "before": "У записі «Жінка з долини Ісдал» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "шифр",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "шифр",
+        "ru": "шифр",
+        "en": "cipher",
+        "ja": "暗号",
+        "la": "cifra"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Жінка з долини Ісдал», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "шифр",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -3164,12 +4909,22 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "reverse",
     "cipherParam": null,
     "acceptedKeys": [
-      "індекс",
-      "indeks",
+      "траса",
+      "trasa",
       "lead-masks-case"
     ],
     "clueSourceSlug": "oumuamua",
+    "clueSourceSlugs": [
+      "oumuamua"
+    ],
     "clueCipher": "morse",
+    "keyTranslations": {
+      "uk": "траса",
+      "ru": "траса",
+      "en": "trasa",
+      "ja": "траса",
+      "la": "trasa"
+    },
     "ciphers": [
       {
         "cipherType": "reverse",
@@ -3190,16 +4945,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "IKNSDE",
-        "expected": "INDEKS",
+        "encoded": "TARAS",
+        "expected": "TRASA",
         "cipherType": "scytale",
         "cipherParam": 4
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Справа свинцевих масок», повторивши тихо: ",
-      "word": "індекс",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "Якщо зняти власні назви з «Справа свинцевих масок», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "траса",
+      "after": ".",
+      "translations": {
+        "uk": "траса",
+        "ru": "траса",
+        "en": "trasa",
+        "ja": "траса",
+        "la": "trasa"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Справа свинцевих масок», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "траса",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -3209,12 +4976,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "word-reverse",
     "cipherParam": null,
     "acceptedKeys": [
-      "примара",
-      "prymara",
+      "шторм",
+      "shtorm",
+      "storm",
+      "嵐",
+      "tempestas",
       "yuba-county-five"
     ],
     "clueSourceSlug": "vela-incident",
+    "clueSourceSlugs": [
+      "vela-incident"
+    ],
     "clueCipher": "bacon",
+    "keyTranslations": {
+      "uk": "шторм",
+      "ru": "шторм",
+      "en": "storm",
+      "ja": "嵐",
+      "la": "tempestas"
+    },
     "ciphers": [
       {
         "cipherType": "word-reverse",
@@ -3231,16 +5011,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "EGNBPGP",
-        "expected": "PRYMARA",
+        "encoded": "HWIDGB",
+        "expected": "SHTORM",
         "cipherType": "caesar",
         "cipherParam": 15
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «П'ятірка з округу Юба», повторивши тихо: ",
-      "word": "примара",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "На полі, де для «П'ятірка з округу Юба» мало стояти ім'я, зберігся лише залишок ",
+      "word": "шторм",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "шторм",
+        "ru": "шторм",
+        "en": "storm",
+        "ja": "嵐",
+        "la": "tempestas"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «П'ятірка з округу Юба», індекс фіксує однаковий акцент на слові ",
+      "word": "шторм",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -3250,12 +5042,22 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "keyboard-uk",
     "cipherParam": null,
     "acceptedKeys": [
-      "свідок",
-      "svidok",
+      "войд",
+      "voyd",
       "man-from-taured"
     ],
     "clueSourceSlug": "vela-incident",
+    "clueSourceSlugs": [
+      "vela-incident"
+    ],
     "clueCipher": "atbash",
+    "keyTranslations": {
+      "uk": "войд",
+      "ru": "войд",
+      "en": "voyd",
+      "ja": "войд",
+      "la": "voyd"
+    },
     "ciphers": [
       {
         "cipherType": "keyboard-uk",
@@ -3290,16 +5092,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "VYLGRN",
-        "expected": "SVIDOK",
+        "encoded": "YRBG",
+        "expected": "VOYD",
         "cipherType": "caesar",
         "cipherParam": 3
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Людина з Тауреда» востаннє, підкреслив лише ",
-      "word": "свідок",
-      "after": " на звороті квитанції."
+      "before": "У порожньому журналі ревізій поруч із «Людина з Тауреда» щоразу випливає ",
+      "word": "войд",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "войд",
+        "ru": "войд",
+        "en": "voyd",
+        "ja": "войд",
+        "la": "voyd"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Людина з Тауреда» через повторюване ",
+      "word": "войд",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -3309,12 +5123,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "glagolitic",
     "cipherParam": null,
     "acceptedKeys": [
-      "глибина",
-      "hlybyna",
+      "ефір",
+      "efir",
+      "эфир",
+      "ether",
+      "空域",
+      "aether",
       "bennington-triangle"
     ],
     "clueSourceSlug": "upsweep-sound",
+    "clueSourceSlugs": [
+      "upsweep-sound",
+      "fermi-paradox"
+    ],
     "clueCipher": "caesar",
+    "keyTranslations": {
+      "uk": "ефір",
+      "ru": "эфир",
+      "en": "ether",
+      "ja": "空域",
+      "la": "aether"
+    },
     "ciphers": [
       {
         "cipherType": "glagolitic",
@@ -3347,31 +5176,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 13
       },
       {
-        "encoded": "110 114 131 102 131 116 101",
-        "expected": "HLYBYNA",
+        "encoded": "105 106 111 122",
+        "expected": "EFIR",
         "cipherType": "octal",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Беннінгтонський трикутник» востаннє, підкреслив лише ",
-      "word": "глибина",
-      "after": " на звороті квитанції."
+      "before": "У порожньому журналі ревізій поруч із «Беннінгтонський трикутник» щоразу випливає ",
+      "word": "ефір",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "ефір",
+        "ru": "эфир",
+        "en": "ether",
+        "ja": "空域",
+        "la": "aether"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Беннінгтонський трикутник» через повторюване ",
+      "word": "ефір",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "lincolnshire-poacher",
     "sector": "SEC-05",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "runes",
     "cipherParam": null,
     "acceptedKeys": [
-      "дрейф",
-      "dreyf",
+      "луна",
+      "luna",
+      "эхо",
+      "echo",
+      "反響",
+      "resonantia",
       "lincolnshire-poacher"
     ],
     "clueSourceSlug": "lake-vostok",
+    "clueSourceSlugs": [
+      "lake-vostok",
+      "mary-celeste",
+      "bouvet"
+    ],
     "clueCipher": "rot13",
+    "sharedClusterId": "CL-02",
+    "sharedClusterPeers": [
+      "roanoke-colony",
+      "julia-sound",
+      "sponge"
+    ],
+    "keyTranslations": {
+      "uk": "луна",
+      "ru": "эхо",
+      "en": "echo",
+      "ja": "反響",
+      "la": "resonantia"
+    },
     "ciphers": [
       {
         "cipherType": "runes",
@@ -3400,31 +5263,66 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "DELTA ROMEO ECHO YANKEE FOXTROT",
-        "expected": "DREYF",
+        "encoded": "LIMA UNIFORM NOVEMBER ALPHA",
+        "expected": "LUNA",
         "cipherType": "nato",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Lincolnshire Poacher», повторивши тихо: ",
-      "word": "дрейф",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "На полі, де для «Lincolnshire Poacher» мало стояти ім'я, зберігся лише залишок ",
+      "word": "луна",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "луна",
+        "ru": "эхо",
+        "en": "echo",
+        "ja": "反響",
+        "la": "resonantia"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Lincolnshire Poacher», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "луна",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
     "slug": "swedish-rhapsody",
     "sector": "SEC-05",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "atbash",
     "cipherParam": null,
     "acceptedKeys": [
-      "сойга",
-      "soyha",
+      "зріз",
+      "zriz",
+      "срез",
+      "slice",
+      "断面",
+      "sectio",
       "swedish-rhapsody"
     ],
     "clueSourceSlug": "lake-vostok",
+    "clueSourceSlugs": [
+      "lake-vostok",
+      "wow",
+      "codex-gigas"
+    ],
     "clueCipher": "rot47",
+    "sharedClusterId": "CL-03",
+    "sharedClusterPeers": [
+      "baghdad-battery",
+      "bootes-void",
+      "dorabella-cipher",
+      "flight-19"
+    ],
+    "keyTranslations": {
+      "uk": "зріз",
+      "ru": "срез",
+      "en": "slice",
+      "ja": "断面",
+      "la": "sectio"
+    },
     "ciphers": [
       {
         "cipherType": "atbash",
@@ -3445,33 +5343,67 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "AHYOS",
-        "expected": "SOYHA",
+        "encoded": "ZIRZ",
+        "expected": "ZRIZ",
         "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Swedish Rhapsody» на полях лишилося єдине слово — ",
-      "word": "сойга",
-      "after": " — закреслене синім олівцем."
+      "before": "Індекс для «Swedish Rhapsody» не пам'ятає моменту створення, але утримує вагу поняття ",
+      "word": "зріз",
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "зріз",
+        "ru": "срез",
+        "en": "slice",
+        "ja": "断面",
+        "la": "sectio"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Swedish Rhapsody» і коротке ",
+      "word": "зріз",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "webdriver-torso",
     "sector": "SEC-05",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "caesar",
     "cipherParam": 17,
     "acceptedKeys": [
-      "берген",
-      "berhen",
+      "тиша",
+      "tysha",
+      "тишина",
+      "silence",
+      "静寂",
+      "silentium",
       "webdriver-torso",
       "17",
       "+17"
     ],
     "clueSourceSlug": "rohonc-codex",
+    "clueSourceSlugs": [
+      "rohonc-codex",
+      "mary-celeste",
+      "lake-vostok"
+    ],
     "clueCipher": "reverse",
+    "sharedClusterId": "CL-05",
+    "sharedClusterPeers": [
+      "beale-ciphers",
+      "mh370",
+      "baltic-sea-anomaly"
+    ],
+    "keyTranslations": {
+      "uk": "тиша",
+      "ru": "тишина",
+      "en": "silence",
+      "ja": "静寂",
+      "la": "silentium"
+    },
     "ciphers": [
       {
         "cipherType": "caesar",
@@ -3502,31 +5434,64 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "42 45 52 48 45 4E",
-        "expected": "BERHEN",
+        "encoded": "54 59 53 48 41",
+        "expected": "TYSHA",
         "cipherType": "hex",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Webdriver Torso» трапляється дивна помітка ",
-      "word": "берген",
-      "after": " без дати й підпису."
+      "before": "У записі «Webdriver Torso» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "тиша",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "тиша",
+        "ru": "тишина",
+        "en": "silence",
+        "ja": "静寂",
+        "la": "silentium"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Webdriver Torso», індекс фіксує однаковий акцент на слові ",
+      "word": "тиша",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
     "slug": "markovian-parallax",
     "sector": "SEC-05",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "cyrillic-rot16",
     "cipherParam": null,
     "acceptedKeys": [
-      "вулкан",
-      "vulkan",
+      "шов",
+      "shov",
+      "seam",
+      "継目",
+      "sutura",
       "markovian-parallax"
     ],
     "clueSourceSlug": "kryptos",
+    "clueSourceSlugs": [
+      "kryptos",
+      "vela-incident",
+      "derinkuyu"
+    ],
     "clueCipher": "word-reverse",
+    "sharedClusterId": "CL-07",
+    "sharedClusterPeers": [
+      "sodder-children",
+      "yonaguni-monument",
+      "havana-syndrome"
+    ],
+    "keyTranslations": {
+      "uk": "шов",
+      "ru": "шов",
+      "en": "seam",
+      "ja": "継目",
+      "la": "sutura"
+    },
     "ciphers": [
       {
         "cipherType": "cyrillic-rot16",
@@ -3547,16 +5512,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "64 60 7E 7E 73 7B",
-        "expected": "VULKAN",
+        "encoded": "61 7D 7D 63",
+        "expected": "SHOV",
         "cipherType": "xor-hex",
         "cipherParam": "25"
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Markovian Parallax Denigrate» трапляється дивна помітка ",
-      "word": "вулкан",
-      "after": " без дати й підпису."
+      "before": "Порівняння трьох непов'язаних копій «Markovian Parallax Denigrate» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "шов",
+      "after": ".",
+      "translations": {
+        "uk": "шов",
+        "ru": "шов",
+        "en": "seam",
+        "ja": "継目",
+        "la": "sutura"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Markovian Parallax Denigrate» і коротке ",
+      "word": "шов",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -3564,18 +5541,33 @@ export const ENCRYPTED_ARTICLES = [
     "sector": "SEC-05",
     "tier": "web",
     "cipherType": "vigenere",
-    "cipherParam": "КОРДОН",
+    "cipherParam": "ЛАБІРИНТ",
     "acceptedKeys": [
-      "кордон",
-      "kordon",
+      "лабіринт",
+      "labirynt",
+      "лабиринт",
+      "maze",
+      "迷宮",
+      "labyrinthus",
       "lake-city-quiet-pills"
     ],
     "clueSourceSlug": "kryptos",
+    "clueSourceSlugs": [
+      "kryptos",
+      "blindsight"
+    ],
     "clueCipher": "a1z26",
+    "keyTranslations": {
+      "uk": "лабіринт",
+      "ru": "лабиринт",
+      "en": "maze",
+      "ja": "迷宮",
+      "la": "labyrinthus"
+    },
     "ciphers": [
       {
         "cipherType": "vigenere",
-        "cipherParam": "КОРДОН"
+        "cipherParam": "ЛАБІРИНТ"
       },
       {
         "cipherType": "keyboard-uk",
@@ -3592,16 +5584,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "KORDON",
-        "expected": "KORDON",
+        "encoded": "LABIRYNT",
+        "expected": "LABIRYNT",
         "cipherType": "glagolitic",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Lake City Quiet Pills», повторивши тихо: ",
-      "word": "кордон",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "У порожньому журналі ревізій поруч із «Lake City Quiet Pills» щоразу випливає ",
+      "word": "лабіринт",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "лабіринт",
+        "ru": "лабиринт",
+        "en": "maze",
+        "ja": "迷宮",
+        "la": "labyrinthus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Lake City Quiet Pills», індекс фіксує однаковий акцент на слові ",
+      "word": "лабіринт",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -3609,18 +5613,32 @@ export const ENCRYPTED_ARTICLES = [
     "sector": "SEC-05",
     "tier": "web",
     "cipherType": "beaufort",
-    "cipherParam": "ПІРАМІДА",
+    "cipherParam": "ЗСУВ",
     "acceptedKeys": [
-      "піраміда",
-      "piramida",
+      "зсув",
+      "zsuv",
+      "сдвиг",
+      "shift",
+      "変位",
+      "lapsus",
       "a858-reddit"
     ],
     "clueSourceSlug": "flannan-isles",
+    "clueSourceSlugs": [
+      "flannan-isles"
+    ],
     "clueCipher": "braille",
+    "keyTranslations": {
+      "uk": "зсув",
+      "ru": "сдвиг",
+      "en": "shift",
+      "ja": "変位",
+      "la": "lapsus"
+    },
     "ciphers": [
       {
         "cipherType": "beaufort",
-        "cipherParam": "ПІРАМІДА"
+        "cipherParam": "ЗСУВ"
       },
       {
         "cipherType": "binary",
@@ -3645,22 +5663,34 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "SHUGLXOH",
-        "expected": "SHUGLXOH",
+        "encoded": "IRXIEHGJ",
+        "expected": "IRXIEHGJ",
         "cipherType": "glagolitic",
         "cipherParam": null
       },
       {
-        "encoded": "01010000 01001001 01010010 01000001 01001101 01001001 01000100 01000001",
-        "expected": "PIRAMIDA",
+        "encoded": "01011010 01010011 01010101 01010110",
+        "expected": "ZSUV",
         "cipherType": "binary",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «A858DE45F56D9BC9» востаннє, підкреслив лише ",
-      "word": "піраміда",
-      "after": " на звороті квитанції."
+      "before": "Якщо зняти власні назви з «A858DE45F56D9BC9», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "зсув",
+      "after": ".",
+      "translations": {
+        "uk": "зсув",
+        "ru": "сдвиг",
+        "en": "shift",
+        "ja": "変位",
+        "la": "lapsus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «A858DE45F56D9BC9»: коли зникають дати, на поверхню спливає лише ",
+      "word": "зсув",
+      "after": "."
     }
   },
   {
@@ -3668,18 +5698,31 @@ export const ENCRYPTED_ARTICLES = [
     "sector": "SEC-05",
     "tier": "web",
     "cipherType": "autokey",
-    "cipherParam": "КОДЕКС",
+    "cipherParam": "СПЕКТР",
     "acceptedKeys": [
-      "кодекс",
-      "kodeks",
+      "спектр",
+      "spektr",
+      "spectrum",
+      "分光",
       "polybius-arcade"
     ],
     "clueSourceSlug": "somerton-man",
+    "clueSourceSlugs": [
+      "somerton-man",
+      "balllightning"
+    ],
     "clueCipher": "nato",
+    "keyTranslations": {
+      "uk": "спектр",
+      "ru": "спектр",
+      "en": "spectrum",
+      "ja": "分光",
+      "la": "spectrum"
+    },
     "ciphers": [
       {
         "cipherType": "autokey",
-        "cipherParam": "КОДЕКС"
+        "cipherParam": "СПЕКТР"
       }
     ],
     "hiddenSearchSlug": "entry-404-999",
@@ -3692,16 +5735,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "113 117 104 105 113 123",
-        "expected": "KODEKS",
+        "encoded": "123 120 105 113 124 122",
+        "expected": "SPEKTR",
         "cipherType": "octal",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Автомат Polybius» трапляється дивна помітка ",
-      "word": "кодекс",
-      "after": " без дати й підпису."
+      "before": "Збіг для «Автомат Polybius» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "спектр",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "спектр",
+        "ru": "спектр",
+        "en": "spectrum",
+        "ja": "分光",
+        "la": "spectrum"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Автомат Polybius» через повторюване ",
+      "word": "спектр",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -3711,12 +5766,24 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "affine",
     "cipherParam": "23,20",
     "acceptedKeys": [
-      "маршрут",
-      "marshrut",
+      "атлас",
+      "atlas",
+      "図録",
       "most-mysterious-song"
     ],
     "clueSourceSlug": "somerton-man",
+    "clueSourceSlugs": [
+      "somerton-man",
+      "bouvet"
+    ],
     "clueCipher": "railfence",
+    "keyTranslations": {
+      "uk": "атлас",
+      "ru": "атлас",
+      "en": "atlas",
+      "ja": "図録",
+      "la": "atlas"
+    },
     "ciphers": [
       {
         "cipherType": "affine",
@@ -3743,16 +5810,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "01001101 01000001 01010010 01010011 01001000 01010010 01010101 01010100",
-        "expected": "MARSHRUT",
+        "encoded": "01000001 01010100 01001100 01000001 01010011",
+        "expected": "ATLAS",
         "cipherType": "binary",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Найзагадковіша пісня» на полях лишилося єдине слово — ",
-      "word": "маршрут",
-      "after": " — закреслене синім олівцем."
+      "before": "Збіг для «Найзагадковіша пісня» не пояснюється випадковістю: нульовий рядок журналу повертає ",
+      "word": "атлас",
+      "after": " незалежно від часу перегляду.",
+      "translations": {
+        "uk": "атлас",
+        "ru": "атлас",
+        "en": "atlas",
+        "ja": "図録",
+        "la": "atlas"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Найзагадковіша пісня», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "атлас",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -3762,12 +5841,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "base32",
     "cipherParam": null,
     "acceptedKeys": [
-      "антена",
-      "antena",
+      "шум",
+      "shum",
+      "noise",
+      "雑音",
+      "strepitus",
       "the-pip-squeaky-wheel"
     ],
-    "clueSourceSlug": "uvb76",
+    "clueSourceSlug": "derinkuyu",
+    "clueSourceSlugs": [
+      "derinkuyu",
+      "phaistos"
+    ],
     "clueCipher": "scytale",
+    "keyTranslations": {
+      "uk": "шум",
+      "ru": "шум",
+      "en": "noise",
+      "ja": "雑音",
+      "la": "strepitus"
+    },
     "ciphers": [
       {
         "cipherType": "base32",
@@ -3790,16 +5883,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "NAGRAN",
-        "expected": "ANTENA",
+        "encoded": "FUHZ",
+        "expected": "SHUM",
         "cipherType": "rot13",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Пищалка та Скрипуче колесо» усе трималося на понятті ",
-      "word": "антена",
-      "after": ", хоча в друку воно зникло."
+      "before": "У цій гілці «Пищалка та Скрипуче колесо» ніхто не завершував речення — воно само дописало ",
+      "word": "шум",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "шум",
+        "ru": "шум",
+        "en": "noise",
+        "ja": "雑音",
+        "la": "strepitus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Пищалка та Скрипуче колесо»: коли зникають дати, на поверхню спливає лише ",
+      "word": "шум",
+      "after": "."
     }
   },
   {
@@ -3809,12 +5914,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "xor-hex",
     "cipherParam": "99",
     "acceptedKeys": [
-      "острів",
-      "ostriv",
+      "кристал",
+      "krystal",
+      "кристалл",
+      "crystal",
+      "結晶",
+      "crystallum",
       "vrillon-broadcast"
     ],
-    "clueSourceSlug": "cicada-3301",
+    "clueSourceSlug": "piri-reis-map",
+    "clueSourceSlugs": [
+      "piri-reis-map",
+      "tunguska"
+    ],
     "clueCipher": "glagolitic",
+    "keyTranslations": {
+      "uk": "кристал",
+      "ru": "кристалл",
+      "en": "crystal",
+      "ja": "結晶",
+      "la": "crystallum"
+    },
     "ciphers": [
       {
         "cipherType": "xor-hex",
@@ -3845,16 +5965,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ABBBA BAABA BAABB BAAAB ABAAA BABAB",
-        "expected": "OSTRIV",
+        "encoded": "ABABA BAAAB BBAAA BAABA BAABB AAAAA ABABB",
+        "expected": "KRYSTAL",
         "cipherType": "bacon",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Перехоплення Vrillon» виплив фрагмент із словом ",
-      "word": "острів",
-      "after": " у нижньому рядку."
+      "before": "Під час звірки «Перехоплення Vrillon» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "кристал",
+      "after": ".",
+      "translations": {
+        "uk": "кристал",
+        "ru": "кристалл",
+        "en": "crystal",
+        "ja": "結晶",
+        "la": "crystallum"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Перехоплення Vrillon» і коротке ",
+      "word": "кристал",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -3864,12 +5996,23 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "railfence",
     "cipherParam": 6,
     "acceptedKeys": [
-      "печера",
-      "pechera",
+      "плита",
+      "plyta",
       "dead-internet-theory"
     ],
-    "clueSourceSlug": "cicada-3301",
+    "clueSourceSlug": "piri-reis-map",
+    "clueSourceSlugs": [
+      "piri-reis-map",
+      "derinkuyu"
+    ],
     "clueCipher": "runes",
+    "keyTranslations": {
+      "uk": "плита",
+      "ru": "плита",
+      "en": "plyta",
+      "ja": "плита",
+      "la": "plyta"
+    },
     "ciphers": [
       {
         "cipherType": "railfence",
@@ -3892,35 +6035,70 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "PCEAEHR",
-        "expected": "PECHERA",
+        "encoded": "PYALT",
+        "expected": "PLYTA",
         "cipherType": "railfence",
         "cipherParam": 2
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Гіпотеза мертвого інтернету» виплив фрагмент із словом ",
-      "word": "печера",
-      "after": " у нижньому рядку."
+      "before": "Під час звірки «Гіпотеза мертвого інтернету» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "плита",
+      "after": ".",
+      "translations": {
+        "uk": "плита",
+        "ru": "плита",
+        "en": "plyta",
+        "ja": "плита",
+        "la": "plyta"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Гіпотеза мертвого інтернету» через повторюване ",
+      "word": "плита",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "baghdad-battery",
     "sector": "SEC-06",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "columnar",
-    "cipherParam": "КЛІТИНА",
+    "cipherParam": "ЗРІЗ",
     "acceptedKeys": [
-      "клітина",
-      "klityna",
+      "зріз",
+      "zriz",
+      "срез",
+      "slice",
+      "断面",
+      "sectio",
       "baghdad-battery"
     ],
-    "clueSourceSlug": "derinkuyu",
+    "clueSourceSlug": "uvb76",
+    "clueSourceSlugs": [
+      "uvb76",
+      "movile",
+      "somerton-man"
+    ],
     "clueCipher": "xor-hex",
+    "sharedClusterId": "CL-03",
+    "sharedClusterPeers": [
+      "bootes-void",
+      "dorabella-cipher",
+      "flight-19",
+      "swedish-rhapsody"
+    ],
+    "keyTranslations": {
+      "uk": "зріз",
+      "ru": "срез",
+      "en": "slice",
+      "ja": "断面",
+      "la": "sectio"
+    },
     "ciphers": [
       {
         "cipherType": "columnar",
-        "cipherParam": "КЛІТИНА"
+        "cipherParam": "ЗРІЗ"
       },
       {
         "cipherType": "reverse",
@@ -3953,31 +6131,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": "77"
       },
       {
-        "encoded": "S0xJVFlOQQ==",
-        "expected": "KLITYNA",
+        "encoded": "WlJJWg==",
+        "expected": "ZRIZ",
         "cipherType": "base64",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Багдадська батарейка» від 1998 року на цьому місці стоїть ",
-      "word": "клітина",
-      "after": ", а далі сторінка чиста."
+      "before": "На полі, де для «Багдадська батарейка» мало стояти ім'я, зберігся лише залишок ",
+      "word": "зріз",
+      "after": " і рівномірна тиша.",
+      "translations": {
+        "uk": "зріз",
+        "ru": "срез",
+        "en": "slice",
+        "ja": "断面",
+        "la": "sectio"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Багдадська батарейка» і коротке ",
+      "word": "зріз",
+      "after": " у кінці рядка."
     }
   },
   {
     "slug": "iron-pillar-delhi",
     "sector": "SEC-06",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "scytale",
     "cipherParam": 6,
     "acceptedKeys": [
-      "матриця",
-      "matrytsya",
+      "відбиток",
+      "vidbytok",
+      "слепок",
+      "trace",
+      "痕跡",
+      "vestigium",
       "iron-pillar-delhi"
     ],
-    "clueSourceSlug": "piri-reis-map",
+    "clueSourceSlug": "cicada-3301",
+    "clueSourceSlugs": [
+      "cicada-3301",
+      "tardigrada",
+      "wow"
+    ],
     "clueCipher": "base64",
+    "sharedClusterId": "CL-04",
+    "sharedClusterPeers": [
+      "slow-down-sound",
+      "tanganyika-laughter",
+      "tabbys-star"
+    ],
+    "keyTranslations": {
+      "uk": "відбиток",
+      "ru": "слепок",
+      "en": "trace",
+      "ja": "痕跡",
+      "la": "vestigium"
+    },
     "ciphers": [
       {
         "cipherType": "scytale",
@@ -3998,35 +6210,68 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᛗᚨᛏᚱᚣᛏᛋᚣᚨ",
-        "expected": "MATRYTSYA",
+        "encoded": "ᚡᛁᛞᛒᚣᛏᛟᚳ",
+        "expected": "VIDBYTOK",
         "cipherType": "runes",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Залізна колона в Делі» зберегла єдиний рядок зі словом ",
-      "word": "матриця",
-      "after": " і печаткою без номера."
+      "before": "Під час звірки «Залізна колона в Делі» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "відбиток",
+      "after": ".",
+      "translations": {
+        "uk": "відбиток",
+        "ru": "слепок",
+        "en": "trace",
+        "ja": "痕跡",
+        "la": "vestigium"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Залізна колона в Делі» через повторюване ",
+      "word": "відбиток",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "nan-madol",
     "sector": "SEC-06",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "playfair",
-    "cipherParam": "SEKTOR",
+    "cipherParam": "DREYF",
     "acceptedKeys": [
-      "сектор",
-      "sektor",
+      "дрейф",
+      "dreyf",
+      "drift",
+      "漂流",
+      "error",
       "nan-madol"
     ],
-    "clueSourceSlug": "piri-reis-map",
+    "clueSourceSlug": "cicada-3301",
+    "clueSourceSlugs": [
+      "cicada-3301",
+      "dyatlov-pass",
+      "bloop"
+    ],
     "clueCipher": "base32",
+    "sharedClusterId": "CL-06",
+    "sharedClusterPeers": [
+      "capgras-cotard",
+      "fast-radio-bursts",
+      "shugborough-inscription"
+    ],
+    "keyTranslations": {
+      "uk": "дрейф",
+      "ru": "дрейф",
+      "en": "drift",
+      "ja": "漂流",
+      "la": "error"
+    },
     "ciphers": [
       {
         "cipherType": "playfair",
-        "cipherParam": "SEKTOR"
+        "cipherParam": "DREYF"
       },
       {
         "cipherType": "base32",
@@ -4043,31 +6288,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "63 75 7B 64 7F 62",
-        "expected": "SEKTOR",
+        "encoded": "74 62 75 69 76",
+        "expected": "DREYF",
         "cipherType": "xor-hex",
         "cipherParam": "00"
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Нан-Мадол» усе трималося на понятті ",
-      "word": "сектор",
-      "after": ", хоча в друку воно зникло."
+      "before": "Серед розбіжних копій «Нан-Мадол» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "дрейф",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "дрейф",
+        "ru": "дрейф",
+        "en": "drift",
+        "ja": "漂流",
+        "la": "error"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Нан-Мадол» через повторюване ",
+      "word": "дрейф",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "puma-punku",
     "sector": "SEC-06",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "polybius-uk",
     "cipherParam": null,
     "acceptedKeys": [
-      "північ",
-      "pivnich",
+      "вага",
+      "vaha",
+      "вес",
+      "weight",
+      "重み",
+      "pondus",
       "puma-punku"
     ],
     "clueSourceSlug": "taos-hum",
+    "clueSourceSlugs": [
+      "taos-hum",
+      "kryptos",
+      "max-headroom"
+    ],
     "clueCipher": "hex",
+    "sharedClusterId": "CL-08",
+    "sharedClusterPeers": [
+      "black-knight",
+      "linear-a",
+      "ourang-medan"
+    ],
+    "keyTranslations": {
+      "uk": "вага",
+      "ru": "вес",
+      "en": "weight",
+      "ja": "重み",
+      "la": "pondus"
+    },
     "ciphers": [
       {
         "cipherType": "polybius-uk",
@@ -4110,16 +6389,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": "86"
       },
       {
-        "encoded": "120 111 126 116 111 103 110",
-        "expected": "PIVNICH",
+        "encoded": "126 101 110 101",
+        "expected": "VAHA",
         "cipherType": "octal",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Пума-Пунку», повторивши тихо: ",
-      "word": "північ",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "Серед розбіжних копій «Пума-Пунку» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "вага",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "вага",
+        "ru": "вес",
+        "en": "weight",
+        "ja": "重み",
+        "la": "pondus"
+      }
+    },
+    "inTextSeam": {
+      "before": "У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «Пума-Пунку» і коротке ",
+      "word": "вага",
+      "after": " у кінці рядка."
     }
   },
   {
@@ -4129,12 +6420,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "rot13",
     "cipherParam": null,
     "acceptedKeys": [
-      "розлом",
-      "rozlom",
+      "моноліт",
+      "monolit",
+      "монолит",
+      "slab",
+      "一枚岩",
+      "monolithus",
       "terracotta-mercury"
     ],
     "clueSourceSlug": "blindsight",
+    "clueSourceSlugs": [
+      "blindsight"
+    ],
     "clueCipher": "binary",
+    "keyTranslations": {
+      "uk": "моноліт",
+      "ru": "монолит",
+      "en": "slab",
+      "ja": "一枚岩",
+      "la": "monolithus"
+    },
     "ciphers": [
       {
         "cipherType": "rot13",
@@ -4159,16 +6464,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "WTEQTR",
-        "expected": "ROZLOM",
+        "encoded": "RTSTQNY",
+        "expected": "MONOLIT",
         "cipherType": "caesar",
         "cipherParam": 5
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Ртутні ріки Цінь Ши Хуанді» усе трималося на понятті ",
-      "word": "розлом",
-      "after": ", хоча в друку воно зникло."
+      "before": "У порожньому журналі ревізій поруч із «Ртутні ріки Цінь Ши Хуанді» щоразу випливає ",
+      "word": "моноліт",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "моноліт",
+        "ru": "монолит",
+        "en": "slab",
+        "ja": "一枚岩",
+        "la": "monolithus"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Ртутні ріки Цінь Ши Хуанді»: коли зникають дати, на поверхню спливає лише ",
+      "word": "моноліт",
+      "after": "."
     }
   },
   {
@@ -4178,12 +6495,24 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "rot47",
     "cipherParam": null,
     "acceptedKeys": [
-      "гідрофон",
-      "hidrofon",
+      "кратер",
+      "krater",
+      "crater",
+      "火口",
       "roman-dodecahedron"
     ],
     "clueSourceSlug": "blindsight",
+    "clueSourceSlugs": [
+      "blindsight"
+    ],
     "clueCipher": "octal",
+    "keyTranslations": {
+      "uk": "кратер",
+      "ru": "кратер",
+      "en": "crater",
+      "ja": "火口",
+      "la": "crater"
+    },
     "ciphers": [
       {
         "cipherType": "rot47",
@@ -4226,16 +6555,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "UVQEBSBA",
-        "expected": "HIDROFON",
+        "encoded": "XENGRE",
+        "expected": "KRATER",
         "cipherType": "rot13",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Римські додекаедри» на полях лишилося єдине слово — ",
-      "word": "гідрофон",
-      "after": " — закреслене синім олівцем."
+      "before": "Порівняння трьох непов'язаних копій «Римські додекаедри» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "кратер",
+      "after": ".",
+      "translations": {
+        "uk": "кратер",
+        "ru": "кратер",
+        "en": "crater",
+        "ja": "火口",
+        "la": "crater"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Римські додекаедри»: коли зникають дати, на поверхню спливає лише ",
+      "word": "кратер",
+      "after": "."
     }
   },
   {
@@ -4245,12 +6586,23 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "base64",
     "cipherParam": null,
     "acceptedKeys": [
-      "метеор",
-      "meteor",
+      "шельф",
+      "shelf",
       "klerksdorp-spheres"
     ],
     "clueSourceSlug": "rockall",
+    "clueSourceSlugs": [
+      "rockall",
+      "bermuda-triangle"
+    ],
     "clueCipher": "morse",
+    "keyTranslations": {
+      "uk": "шельф",
+      "ru": "шельф",
+      "en": "shelf",
+      "ja": "шельф",
+      "la": "shelf"
+    },
     "ciphers": [
       {
         "cipherType": "base64",
@@ -4281,16 +6633,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ABBAA AABAA BAABB AABAA ABBBA BAAAB",
-        "expected": "METEOR",
+        "encoded": "BAABA AABBB AABAA ABABB AABAB",
+        "expected": "SHELF",
         "cipherType": "bacon",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Клерксдорпські сфери» виплив фрагмент із словом ",
-      "word": "метеор",
-      "after": " у нижньому рядку."
+      "before": "У записі «Клерксдорпські сфери» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "шельф",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "шельф",
+        "ru": "шельф",
+        "en": "shelf",
+        "ja": "шельф",
+        "la": "shelf"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Клерксдорпські сфери» через повторюване ",
+      "word": "шельф",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -4300,12 +6664,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "hex",
     "cipherParam": null,
     "acceptedKeys": [
-      "супутник",
-      "suputnyk",
+      "світло",
+      "svitlo",
+      "свет",
+      "light",
+      "光",
+      "lux",
       "costa-rica-spheres"
     ],
     "clueSourceSlug": "rockall",
+    "clueSourceSlugs": [
+      "rockall",
+      "bermuda-triangle"
+    ],
     "clueCipher": "bacon",
+    "keyTranslations": {
+      "uk": "світло",
+      "ru": "свет",
+      "en": "light",
+      "ja": "光",
+      "la": "lux"
+    },
     "ciphers": [
       {
         "cipherType": "hex",
@@ -4328,16 +6707,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "KYNTUPUS",
-        "expected": "SUPUTNYK",
+        "encoded": "OLTIVS",
+        "expected": "SVITLO",
         "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Кам'яні сфери Коста-Рики» від 1998 року на цьому місці стоїть ",
-      "word": "супутник",
-      "after": ", а далі сторінка чиста."
+      "before": "У цій гілці «Кам'яні сфери Коста-Рики» ніхто не завершував речення — воно само дописало ",
+      "word": "світло",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "світло",
+        "ru": "свет",
+        "en": "light",
+        "ja": "光",
+        "la": "lux"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Кам'яні сфери Коста-Рики»: коли зникають дати, на поверхню спливає лише ",
+      "word": "світло",
+      "after": "."
     }
   },
   {
@@ -4347,12 +6738,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "binary",
     "cipherParam": null,
     "acceptedKeys": [
-      "папірус",
-      "papirus",
+      "вікно",
+      "vikno",
+      "окно",
+      "window",
+      "窓",
+      "fenestra",
       "london-hammer"
     ],
     "clueSourceSlug": "dunningkruger",
+    "clueSourceSlugs": [
+      "dunningkruger"
+    ],
     "clueCipher": "atbash",
+    "keyTranslations": {
+      "uk": "вікно",
+      "ru": "окно",
+      "en": "window",
+      "ja": "窓",
+      "la": "fenestra"
+    },
     "ciphers": [
       {
         "cipherType": "binary",
@@ -4387,16 +6792,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "01010000 01000001 01010000 01001001 01010010 01010101 01010011",
-        "expected": "PAPIRUS",
+        "encoded": "01010110 01001001 01001011 01001110 01001111",
+        "expected": "VIKNO",
         "cipherType": "binary",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Дослідник, який звіряв «Лондонський молоток» востаннє, підкреслив лише ",
-      "word": "папірус",
-      "after": " на звороті квитанції."
+      "before": "У порожньому журналі ревізій поруч із «Лондонський молоток» щоразу випливає ",
+      "word": "вікно",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "вікно",
+        "ru": "окно",
+        "en": "window",
+        "ja": "窓",
+        "la": "fenestra"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Лондонський молоток»: коли зникають дати, на поверхню спливає лише ",
+      "word": "вікно",
+      "after": "."
     }
   },
   {
@@ -4406,12 +6823,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "octal",
     "cipherParam": null,
     "acceptedKeys": [
-      "хроніка",
-      "khronika",
+      "потік",
+      "potik",
+      "поток",
+      "stream",
+      "流束",
+      "fluxus",
       "sacsayhuaman"
     ],
     "clueSourceSlug": "dunningkruger",
+    "clueSourceSlugs": [
+      "dunningkruger"
+    ],
     "clueCipher": "caesar",
+    "keyTranslations": {
+      "uk": "потік",
+      "ru": "поток",
+      "en": "stream",
+      "ja": "流束",
+      "la": "fluxus"
+    },
     "ciphers": [
       {
         "cipherType": "octal",
@@ -4440,16 +6871,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 21
       },
       {
-        "encoded": "AKINORHK",
-        "expected": "KHRONIKA",
+        "encoded": "KITOP",
+        "expected": "POTIK",
         "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Саксайуаман» на полях лишилося єдине слово — ",
-      "word": "хроніка",
-      "after": " — закреслене синім олівцем."
+      "before": "У записі «Саксайуаман» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "потік",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "потік",
+        "ru": "поток",
+        "en": "stream",
+        "ja": "流束",
+        "la": "fluxus"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Саксайуаман», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "потік",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -4459,12 +6902,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "morse",
     "cipherParam": null,
     "acceptedKeys": [
-      "шлюпка",
-      "shlyupka",
+      "магніт",
+      "mahnit",
+      "магнит",
+      "magnet",
+      "磁石",
+      "magnes",
       "shroud-of-turin"
     ],
-    "clueSourceSlug": "tavolara",
+    "clueSourceSlug": "sponge",
+    "clueSourceSlugs": [
+      "sponge",
+      "oumuamua"
+    ],
     "clueCipher": "rot13",
+    "keyTranslations": {
+      "uk": "магніт",
+      "ru": "магнит",
+      "en": "magnet",
+      "ja": "磁石",
+      "la": "magnes"
+    },
     "ciphers": [
       {
         "cipherType": "morse",
@@ -4501,16 +6959,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "19-8-12-25-21-16-11-1",
-        "expected": "SHLYUPKA",
+        "encoded": "13-1-8-14-9-20",
+        "expected": "MAHNIT",
         "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Туринська плащаниця» виплив фрагмент із словом ",
-      "word": "шлюпка",
-      "after": " у нижньому рядку."
+      "before": "У записі «Туринська плащаниця» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "магніт",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "магніт",
+        "ru": "магнит",
+        "en": "magnet",
+        "ja": "磁石",
+        "la": "magnes"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Туринська плащаниця», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "магніт",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -4520,12 +6990,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "bacon",
     "cipherParam": null,
     "acceptedKeys": [
-      "радар",
-      "radar",
+      "протокол",
+      "protokol",
+      "protocol",
+      "手順",
+      "protocollum",
       "oak-island-money-pit"
     ],
-    "clueSourceSlug": "tavolara",
+    "clueSourceSlug": "sponge",
+    "clueSourceSlugs": [
+      "sponge",
+      "blindsight"
+    ],
     "clueCipher": "rot47",
+    "keyTranslations": {
+      "uk": "протокол",
+      "ru": "протокол",
+      "en": "protocol",
+      "ja": "手順",
+      "la": "protocollum"
+    },
     "ciphers": [
       {
         "cipherType": "bacon",
@@ -4564,31 +7048,65 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ENQNE",
-        "expected": "RADAR",
+        "encoded": "CEBGBXBY",
+        "expected": "PROTOKOL",
         "cipherType": "rot13",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Острів Оук» трапляється дивна помітка ",
-      "word": "радар",
-      "after": " без дати й підпису."
+      "before": "Під час звірки «Острів Оук» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "протокол",
+      "after": ".",
+      "translations": {
+        "uk": "протокол",
+        "ru": "протокол",
+        "en": "protocol",
+        "ja": "手順",
+        "la": "protocollum"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Острів Оук», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "протокол",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
     "slug": "tanganyika-laughter",
     "sector": "SEC-07",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "polybius",
     "cipherParam": null,
     "acceptedKeys": [
-      "вежа",
-      "vezha",
+      "відбиток",
+      "vidbytok",
+      "слепок",
+      "trace",
+      "痕跡",
+      "vestigium",
       "tanganyika-laughter"
     ],
-    "clueSourceSlug": "sponge",
+    "clueSourceSlug": "tavolara",
+    "clueSourceSlugs": [
+      "tavolara",
+      "seborga",
+      "fermi-paradox"
+    ],
     "clueCipher": "reverse",
+    "sharedClusterId": "CL-04",
+    "sharedClusterPeers": [
+      "slow-down-sound",
+      "iron-pillar-delhi",
+      "tabbys-star"
+    ],
+    "keyTranslations": {
+      "uk": "відбиток",
+      "ru": "слепок",
+      "en": "trace",
+      "ja": "痕跡",
+      "la": "vestigium"
+    },
     "ciphers": [
       {
         "cipherType": "polybius",
@@ -4609,31 +7127,64 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "...- . --.. .... .-",
-        "expected": "VEZHA",
+        "encoded": "...- .. -.. -... -.-- - --- -.-",
+        "expected": "VIDBYTOK",
         "cipherType": "morse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Епідемія сміху» виплив фрагмент із словом ",
-      "word": "вежа",
-      "after": " у нижньому рядку."
+      "before": "Порівняння трьох непов'язаних копій «Епідемія сміху» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "відбиток",
+      "after": ".",
+      "translations": {
+        "uk": "відбиток",
+        "ru": "слепок",
+        "en": "trace",
+        "ja": "痕跡",
+        "la": "vestigium"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Епідемія сміху»: коли зникають дати, на поверхню спливає лише ",
+      "word": "відбиток",
+      "after": "."
     }
   },
   {
     "slug": "capgras-cotard",
     "sector": "SEC-07",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "tapcode",
     "cipherParam": null,
     "acceptedKeys": [
-      "канал",
-      "kanal",
+      "дрейф",
+      "dreyf",
+      "drift",
+      "漂流",
+      "error",
       "capgras-cotard"
     ],
-    "clueSourceSlug": "sponge",
+    "clueSourceSlug": "tavolara",
+    "clueSourceSlugs": [
+      "tavolara",
+      "tenere",
+      "uvb76"
+    ],
     "clueCipher": "word-reverse",
+    "sharedClusterId": "CL-06",
+    "sharedClusterPeers": [
+      "nan-madol",
+      "fast-radio-bursts",
+      "shugborough-inscription"
+    ],
+    "keyTranslations": {
+      "uk": "дрейф",
+      "ru": "дрейф",
+      "en": "drift",
+      "ja": "漂流",
+      "la": "error"
+    },
     "ciphers": [
       {
         "cipherType": "tapcode",
@@ -4656,31 +7207,64 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "DTGTE",
-        "expected": "KANAL",
+        "encoded": "WKXRY",
+        "expected": "DREYF",
         "cipherType": "caesar",
         "cipherParam": 19
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Синдроми Капгра та Котара», повторивши тихо: ",
-      "word": "канал",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "У порожньому журналі ревізій поруч із «Синдроми Капгра та Котара» щоразу випливає ",
+      "word": "дрейф",
+      "after": " без зовнішнього запиту.",
+      "translations": {
+        "uk": "дрейф",
+        "ru": "дрейф",
+        "en": "drift",
+        "ja": "漂流",
+        "la": "error"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Синдроми Капгра та Котара» через повторюване ",
+      "word": "дрейф",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
     "slug": "havana-syndrome",
     "sector": "SEC-07",
-    "tier": "web",
+    "tier": "cluster",
     "cipherType": "a1z26",
     "cipherParam": null,
     "acceptedKeys": [
-      "турбіна",
-      "turbina",
+      "шов",
+      "shov",
+      "seam",
+      "継目",
+      "sutura",
       "havana-syndrome"
     ],
     "clueSourceSlug": "great-attractor",
+    "clueSourceSlugs": [
+      "great-attractor",
+      "nazca-lines",
+      "mariana-trench"
+    ],
     "clueCipher": "a1z26",
+    "sharedClusterId": "CL-07",
+    "sharedClusterPeers": [
+      "sodder-children",
+      "markovian-parallax",
+      "yonaguni-monument"
+    ],
+    "keyTranslations": {
+      "uk": "шов",
+      "ru": "шов",
+      "en": "seam",
+      "ja": "継目",
+      "la": "sutura"
+    },
     "ciphers": [
       {
         "cipherType": "a1z26",
@@ -4703,16 +7287,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "⠞⠥⠗⠃⠊⠝⠁",
-        "expected": "TURBINA",
+        "encoded": "⠎⠓⠕⠧",
+        "expected": "SHOV",
         "cipherType": "braille",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Гаванський синдром» усе трималося на понятті ",
-      "word": "турбіна",
-      "after": ", хоча в друку воно зникло."
+      "before": "Серед розбіжних копій «Гаванський синдром» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "шов",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "шов",
+        "ru": "шов",
+        "en": "seam",
+        "ja": "継目",
+        "la": "sutura"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Гаванський синдром»: коли зникають дати, на поверхню спливає лише ",
+      "word": "шов",
+      "after": "."
     }
   },
   {
@@ -4722,12 +7318,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "cyrillic-num",
     "cipherParam": null,
     "acceptedKeys": [
-      "корона",
-      "korona",
+      "сфера",
+      "sfera",
+      "sphere",
+      "球体",
+      "sphaera",
       "spontaneous-combustion"
     ],
     "clueSourceSlug": "great-attractor",
+    "clueSourceSlugs": [
+      "great-attractor"
+    ],
     "clueCipher": "braille",
+    "keyTranslations": {
+      "uk": "сфера",
+      "ru": "сфера",
+      "en": "sphere",
+      "ja": "球体",
+      "la": "sphaera"
+    },
     "ciphers": [
       {
         "cipherType": "cyrillic-num",
@@ -4744,16 +7353,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "ᚳᛟᚱᛟᚾᚨ",
-        "expected": "KORONA",
+        "encoded": "ᛋᚠᛖᚱᚨ",
+        "expected": "SFERA",
         "cipherType": "runes",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Спонтанне самозаймання» усе трималося на понятті ",
-      "word": "корона",
-      "after": ", хоча в друку воно зникло."
+      "before": "Якщо зняти власні назви з «Спонтанне самозаймання», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "сфера",
+      "after": ".",
+      "translations": {
+        "uk": "сфера",
+        "ru": "сфера",
+        "en": "sphere",
+        "ja": "球体",
+        "la": "sphaera"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Спонтанне самозаймання»: коли зникають дати, на поверхню спливає лише ",
+      "word": "сфера",
+      "after": "."
     }
   },
   {
@@ -4763,12 +7384,25 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "braille",
     "cipherParam": null,
     "acceptedKeys": [
-      "скеля",
-      "skelya",
+      "резонанс",
+      "rezonans",
+      "resonance",
+      "共鳴",
+      "resonus",
       "hessdalen"
     ],
     "clueSourceSlug": "bootes-void",
+    "clueSourceSlugs": [
+      "bootes-void"
+    ],
     "clueCipher": "nato",
+    "keyTranslations": {
+      "uk": "резонанс",
+      "ru": "резонанс",
+      "en": "resonance",
+      "ja": "共鳴",
+      "la": "resonus"
+    },
     "ciphers": [
       {
         "cipherType": "braille",
@@ -4799,16 +7433,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 2
       },
       {
-        "encoded": "64 7C 72 7B 6E 76",
-        "expected": "SKELYA",
+        "encoded": "65 72 6D 78 79 76 79 64",
+        "expected": "REZONANS",
         "cipherType": "xor-hex",
         "cipherParam": "77"
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Вогні Гессдалена», повторивши тихо: ",
-      "word": "скеля",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "У цій гілці «Вогні Гессдалена» ніхто не завершував речення — воно само дописало ",
+      "word": "резонанс",
+      "after": " і перейшло далі.",
+      "translations": {
+        "uk": "резонанс",
+        "ru": "резонанс",
+        "en": "resonance",
+        "ja": "共鳴",
+        "la": "resonus"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Вогні Гессдалена», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "резонанс",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -4818,12 +7464,22 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "nato",
     "cipherParam": null,
     "acceptedKeys": [
-      "рейс",
-      "reys",
+      "долина",
+      "dolyna",
       "turritopsis-dohrnii"
     ],
     "clueSourceSlug": "bootes-void",
+    "clueSourceSlugs": [
+      "bootes-void"
+    ],
     "clueCipher": "railfence",
+    "keyTranslations": {
+      "uk": "долина",
+      "ru": "долина",
+      "en": "dolyna",
+      "ja": "долина",
+      "la": "dolyna"
+    },
     "ciphers": [
       {
         "cipherType": "nato",
@@ -4844,16 +7500,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 6
       },
       {
-        "encoded": ".-. . -.-- ...",
-        "expected": "REYS",
+        "encoded": "-.. --- .-.. -.-- -. .-",
+        "expected": "DOLYNA",
         "cipherType": "morse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Серед пошкоджених карток теки «Turritopsis dohrnii» трапляється дивна помітка ",
-      "word": "рейс",
-      "after": " без дати й підпису."
+      "before": "Під час звірки «Turritopsis dohrnii» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося ",
+      "word": "долина",
+      "after": ".",
+      "translations": {
+        "uk": "долина",
+        "ru": "долина",
+        "en": "dolyna",
+        "ja": "долина",
+        "la": "dolyna"
+      }
+    },
+    "inTextSeam": {
+      "before": "Порівнюючи ритм пауз у цій нотатці з віддаленим записом «Turritopsis dohrnii», індекс фіксує однаковий акцент на слові ",
+      "word": "долина",
+      "after": ", хоча жодної спільної редакції між ними ніколи не було."
     }
   },
   {
@@ -4863,12 +7531,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "reverse",
     "cipherParam": null,
     "acceptedKeys": [
-      "архів",
-      "arkhiv",
+      "міраж",
+      "mirazh",
+      "мираж",
+      "mirage",
+      "蜃気楼",
+      "species",
       "kalachi-sleep"
     ],
     "clueSourceSlug": "tabbys-star",
+    "clueSourceSlugs": [
+      "tabbys-star",
+      "fermi-paradox"
+    ],
     "clueCipher": "scytale",
+    "keyTranslations": {
+      "uk": "міраж",
+      "ru": "мираж",
+      "en": "mirage",
+      "ja": "蜃気楼",
+      "la": "species"
+    },
     "ciphers": [
       {
         "cipherType": "reverse",
@@ -4889,16 +7572,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": 7
       },
       {
-        "encoded": "NEXUVI",
-        "expected": "ARKHIV",
+        "encoded": "ZVENMU",
+        "expected": "MIRAZH",
         "cipherType": "rot13",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Черговий архівіст згадав запис «Сонна хвороба Калачів», повторивши тихо: ",
-      "word": "архів",
-      "after": ". Більше нічого в протоколі немає."
+      "before": "Якщо зняти власні назви з «Сонна хвороба Калачів», залишиться ритм людини, якої не було, й одне слово — ",
+      "word": "міраж",
+      "after": ".",
+      "translations": {
+        "uk": "міраж",
+        "ru": "мираж",
+        "en": "mirage",
+        "ja": "蜃気楼",
+        "la": "species"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Сонна хвороба Калачів» через повторюване ",
+      "word": "міраж",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -4908,12 +7603,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "word-reverse",
     "cipherParam": null,
     "acceptedKeys": [
-      "тиша",
-      "tysha",
+      "індекс",
+      "indeks",
+      "индекс",
+      "index",
+      "索引",
       "encephalitis-lethargica"
     ],
     "clueSourceSlug": "tabbys-star",
+    "clueSourceSlugs": [
+      "tabbys-star",
+      "antikythera"
+    ],
     "clueCipher": "glagolitic",
+    "keyTranslations": {
+      "uk": "індекс",
+      "ru": "индекс",
+      "en": "index",
+      "ja": "索引",
+      "la": "index"
+    },
     "ciphers": [
       {
         "cipherType": "word-reverse",
@@ -4944,16 +7653,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "%*$wp",
-        "expected": "TYSHA",
+        "encoded": "x}stz$",
+        "expected": "INDEKS",
         "cipherType": "rot47",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Летаргічний енцефаліт» зберегла єдиний рядок зі словом ",
-      "word": "тиша",
-      "after": " і печаткою без номера."
+      "before": "Порівняння трьох непов'язаних копій «Летаргічний енцефаліт» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "індекс",
+      "after": ".",
+      "translations": {
+        "uk": "індекс",
+        "ru": "индекс",
+        "en": "index",
+        "ja": "索引",
+        "la": "index"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Летаргічний енцефаліт»: коли зникають дати, на поверхню спливає лише ",
+      "word": "індекс",
+      "after": "."
     }
   },
   {
@@ -4963,12 +7684,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "keyboard-uk",
     "cipherParam": null,
     "acceptedKeys": [
-      "пульс",
-      "puls",
+      "примара",
+      "prymara",
+      "призрак",
+      "phantom",
+      "幻影",
+      "spectrum",
       "mandela-effect"
     ],
     "clueSourceSlug": "fast-radio-bursts",
+    "clueSourceSlugs": [
+      "fast-radio-bursts"
+    ],
     "clueCipher": "runes",
+    "keyTranslations": {
+      "uk": "примара",
+      "ru": "призрак",
+      "en": "phantom",
+      "ja": "幻影",
+      "la": "spectrum"
+    },
     "ciphers": [
       {
         "cipherType": "keyboard-uk",
@@ -4993,16 +7728,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "16-21-12-19",
-        "expected": "PULS",
+        "encoded": "16-18-25-13-1-18-1",
+        "expected": "PRYMARA",
         "cipherType": "a1z26",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Під час повторної інвентаризації «Ефект Мандели» виплив фрагмент із словом ",
-      "word": "пульс",
-      "after": " у нижньому рядку."
+      "before": "Індекс для «Ефект Мандели» не пам'ятає моменту створення, але утримує вагу поняття ",
+      "word": "примара",
+      "after": " у кожному наступному зрізі.",
+      "translations": {
+        "uk": "примара",
+        "ru": "призрак",
+        "en": "phantom",
+        "ja": "幻影",
+        "la": "spectrum"
+      }
+    },
+    "inTextSeam": {
+      "before": "Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «Ефект Мандели» через повторюване ",
+      "word": "примара",
+      "after": ", якого немає у друкованих джерелах."
     }
   },
   {
@@ -5012,12 +7759,22 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "glagolitic",
     "cipherParam": null,
     "acceptedKeys": [
-      "колона",
-      "kolona",
+      "свідок",
+      "svidok",
       "star-jelly"
     ],
     "clueSourceSlug": "fast-radio-bursts",
+    "clueSourceSlugs": [
+      "fast-radio-bursts"
+    ],
     "clueCipher": "xor-hex",
+    "keyTranslations": {
+      "uk": "свідок",
+      "ru": "свідок",
+      "en": "svidok",
+      "ja": "свідок",
+      "la": "svidok"
+    },
     "ciphers": [
       {
         "cipherType": "glagolitic",
@@ -5046,16 +7803,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": "99"
       },
       {
-        "encoded": "ANOLOK",
-        "expected": "KOLONA",
+        "encoded": "KODIVS",
+        "expected": "SVIDOK",
         "cipherType": "reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У копії «Зоряне желе» від 1998 року на цьому місці стоїть ",
-      "word": "колона",
-      "after": ", а далі сторінка чиста."
+      "before": "Серед розбіжних копій «Зоряне желе» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "свідок",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "свідок",
+        "ru": "свідок",
+        "en": "svidok",
+        "ja": "свідок",
+        "la": "svidok"
+      }
+    },
+    "inTextSeam": {
+      "before": "У паралельній картці «Зоряне желе», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом ",
+      "word": "свідок",
+      "after": " — наче два тексти збиралися з однієї матриці непевності."
     }
   },
   {
@@ -5065,12 +7834,27 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "runes",
     "cipherParam": null,
     "acceptedKeys": [
-      "батарея",
-      "batareya",
+      "глибина",
+      "hlybyna",
+      "глубина",
+      "depth",
+      "深度",
+      "altitudo",
       "naga-fireballs"
     ],
     "clueSourceSlug": "black-knight",
+    "clueSourceSlugs": [
+      "black-knight",
+      "wow"
+    ],
     "clueCipher": "base64",
+    "keyTranslations": {
+      "uk": "глибина",
+      "ru": "глубина",
+      "en": "depth",
+      "ja": "深度",
+      "la": "altitudo"
+    },
     "ciphers": [
       {
         "cipherType": "runes",
@@ -5109,16 +7893,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "AYERATAB",
-        "expected": "BATAREYA",
+        "encoded": "ANYBYLH",
+        "expected": "HLYBYNA",
         "cipherType": "word-reverse",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "У робочому примірнику каталогу «Вогняні кулі Нагів» на полях лишилося єдине слово — ",
-      "word": "батарея",
-      "after": " — закреслене синім олівцем."
+      "before": "У записі «Вогняні кулі Нагів» немає дати першого входу — лише повторене в порожньому полі ",
+      "word": "глибина",
+      "after": " без підпису й джерела.",
+      "translations": {
+        "uk": "глибина",
+        "ru": "глубина",
+        "en": "depth",
+        "ja": "深度",
+        "la": "altitudo"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Вогняні кулі Нагів»: коли зникають дати, на поверхню спливає лише ",
+      "word": "глибина",
+      "after": "."
     }
   },
   {
@@ -5128,12 +7924,26 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "atbash",
     "cipherParam": null,
     "acceptedKeys": [
-      "ртуть",
-      "rtut",
+      "дрейф",
+      "dreyf",
+      "drift",
+      "漂流",
+      "error",
       "earthquake-lights"
     ],
     "clueSourceSlug": "black-knight",
+    "clueSourceSlugs": [
+      "black-knight",
+      "voynich"
+    ],
     "clueCipher": "base32",
+    "keyTranslations": {
+      "uk": "дрейф",
+      "ru": "дрейф",
+      "en": "drift",
+      "ja": "漂流",
+      "la": "error"
+    },
     "ciphers": [
       {
         "cipherType": "atbash",
@@ -5168,16 +7978,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "IGFG",
-        "expected": "RTUT",
+        "encoded": "WIVBU",
+        "expected": "DREYF",
         "cipherType": "atbash",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Свідок стверджував, що у тексті про «Вогні землетрусів» усе трималося на понятті ",
-      "word": "ртуть",
-      "after": ", хоча в друку воно зникло."
+      "before": "Серед розбіжних копій «Вогні землетрусів» усі свідчення закінчуються однаковою паузою навколо слова ",
+      "word": "дрейф",
+      "after": ", наче текст шукає продовження.",
+      "translations": {
+        "uk": "дрейф",
+        "ru": "дрейф",
+        "en": "drift",
+        "ja": "漂流",
+        "la": "error"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Вогні землетрусів»: коли зникають дати, на поверхню спливає лише ",
+      "word": "дрейф",
+      "after": "."
     }
   },
   {
@@ -5187,14 +8009,24 @@ export const ENCRYPTED_ARTICLES = [
     "cipherType": "caesar",
     "cipherParam": 13,
     "acceptedKeys": [
-      "шахта",
-      "shakhta",
+      "сойга",
+      "soyha",
       "baader-meinhof",
       "13",
       "+13"
     ],
     "clueSourceSlug": "dark-flow",
+    "clueSourceSlugs": [
+      "dark-flow"
+    ],
     "clueCipher": "hex",
+    "keyTranslations": {
+      "uk": "сойга",
+      "ru": "сойга",
+      "en": "soyha",
+      "ja": "сойга",
+      "la": "soyha"
+    },
     "ciphers": [
       {
         "cipherType": "caesar",
@@ -5221,16 +8053,28 @@ export const ENCRYPTED_ARTICLES = [
         "cipherParam": null
       },
       {
-        "encoded": "HSZPSGZ",
-        "expected": "SHAKHTA",
+        "encoded": "HLBSZ",
+        "expected": "SOYHA",
         "cipherType": "atbash",
         "cipherParam": null
       }
     ],
     "clueNote": {
-      "before": "Бібліографічна картка «Феномен Баадера — Майнгоф» зберегла єдиний рядок зі словом ",
-      "word": "шахта",
-      "after": " і печаткою без номера."
+      "before": "Порівняння трьох непов'язаних копій «Феномен Баадера — Майнгоф» показує ту саму статистичну форму сумніву біля слова ",
+      "word": "сойга",
+      "after": ".",
+      "translations": {
+        "uk": "сойга",
+        "ru": "сойга",
+        "en": "soyha",
+        "ja": "сойга",
+        "la": "soyha"
+      }
+    },
+    "inTextSeam": {
+      "before": "Статистична перевірка показує дивну близькість до сторінки «Феномен Баадера — Майнгоф»: коли зникають дати, на поверхню спливає лише ",
+      "word": "сойга",
+      "after": "."
     }
   }
 ]

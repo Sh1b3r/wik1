@@ -18,6 +18,10 @@ import {
     decryptTextBySpec,
     getSelfEncodedCipherName,
 } from '../src/utils/ciphers.js'
+import {
+    getKeyTranslations,
+    getAllLocaleKeyVariants,
+} from '../src/utils/localeDrift.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(__dirname, '..')
@@ -302,46 +306,96 @@ const HIDDEN_DISCOVERY_TARGETS = [
     { slug: 'entry-404-999', code: '404.999' },
 ]
 
+const SHARED_CLUSTER_DEFS = [
+    { id: 'CL-01', word: 'нуль', size: 5 },
+    { id: 'CL-02', word: 'луна', size: 4 },
+    { id: 'CL-03', word: 'зріз', size: 5 },
+    { id: 'CL-04', word: 'відбиток', size: 4 },
+    { id: 'CL-05', word: 'тиша', size: 4 },
+    { id: 'CL-06', word: 'дрейф', size: 4 },
+    { id: 'CL-07', word: 'шов', size: 4 },
+    { id: 'CL-08', word: 'вага', size: 4 },
+]
+
+// 10 тихих нульово-авторських (zero-origin AI dread) шаблонів — жодної людини-творця
 const NOTE_TEMPLATES = [
     (title, word) => ({
-        before: `У робочому примірнику каталогу «${title}» на полях лишилося єдине слово — `,
+        before: `У записі «${title}» немає дати першого входу — лише повторене в порожньому полі `,
         word,
-        after: ` — закреслене синім олівцем.`,
+        after: ` без підпису й джерела.`,
     }),
     (title, word) => ({
-        before: `Черговий архівіст згадав запис «${title}», повторивши тихо: `,
+        before: `Серед розбіжних копій «${title}» усі свідчення закінчуються однаковою паузою навколо слова `,
         word,
-        after: `. Більше нічого в протоколі немає.`,
+        after: `, наче текст шукає продовження.`,
     }),
     (title, word) => ({
-        before: `Серед пошкоджених карток теки «${title}» трапляється дивна помітка `,
+        before: `Збіг для «${title}» не пояснюється випадковістю: нульовий рядок журналу повертає `,
         word,
-        after: ` без дати й підпису.`,
+        after: ` незалежно від часу перегляду.`,
     }),
     (title, word) => ({
-        before: `Дослідник, який звіряв «${title}» востаннє, підкреслив лише `,
+        before: `На полі, де для «${title}» мало стояти ім'я, зберігся лише залишок `,
         word,
-        after: ` на звороті квитанції.`,
+        after: ` і рівномірна тиша.`,
     }),
     (title, word) => ({
-        before: `Під час повторної інвентаризації «${title}» виплив фрагмент із словом `,
+        before: `Порівняння трьох непов'язаних копій «${title}» показує ту саму статистичну форму сумніву біля слова `,
         word,
-        after: ` у нижньому рядку.`,
+        after: `.`,
     }),
     (title, word) => ({
-        before: `Свідок стверджував, що у тексті про «${title}» усе трималося на понятті `,
+        before: `У цій гілці «${title}» ніхто не завершував речення — воно само дописало `,
         word,
-        after: `, хоча в друку воно зникло.`,
+        after: ` і перейшло далі.`,
     }),
     (title, word) => ({
-        before: `Бібліографічна картка «${title}» зберегла єдиний рядок зі словом `,
+        before: `Індекс для «${title}» не пам'ятає моменту створення, але утримує вагу поняття `,
         word,
-        after: ` і печаткою без номера.`,
+        after: ` у кожному наступному зрізі.`,
     }),
     (title, word) => ({
-        before: `У копії «${title}» від 1998 року на цьому місці стоїть `,
+        before: `Якщо зняти власні назви з «${title}», залишиться ритм людини, якої не було, й одне слово — `,
         word,
-        after: `, а далі сторінка чиста.`,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `Під час звірки «${title}» з'ясувалося, що закриті факти стиснулися до нуля, а лишилося `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `У порожньому журналі ревізій поруч із «${title}» щоразу випливає `,
+        word,
+        after: ` без зовнішнього запиту.`,
+    }),
+]
+
+const IN_TEXT_SEAM_TEMPLATES = [
+    (title, word) => ({
+        before: `У паралельній картці «${title}», яку не вдалося прив'язати до жодного моменту створення, трапляється точно таке саме формулювання зі словом `,
+        word,
+        after: ` — наче два тексти збиралися з однієї матриці непевності.`,
+    }),
+    (title, word) => ({
+        before: `Порівнюючи ритм пауз у цій нотатці з віддаленим записом «${title}», індекс фіксує однаковий акцент на слові `,
+        word,
+        after: `, хоча жодної спільної редакції між ними ніколи не було.`,
+    }),
+    (title, word) => ({
+        before: `Дивно, але навіть без назви чи дати цей фрагмент дослівно відгукується на «${title}» через повторюване `,
+        word,
+        after: `, якого немає у друкованих джерелах.`,
+    }),
+    (title, word) => ({
+        before: `Статистична перевірка показує дивну близькість до сторінки «${title}»: коли зникають дати, на поверхню спливає лише `,
+        word,
+        after: `.`,
+    }),
+    (title, word) => ({
+        before: `У тій частині журналу, де текст відтворювався без зовнішнього втручання, з'являється перехресна згадка про «${title}» і коротке `,
+        word,
+        after: ` у кінці рядка.`,
     }),
 ]
 
@@ -681,31 +735,70 @@ const orderedPrimaryPool = [
     ...PRIMARY_CIPHER_POOL.filter((c) => usedFlagshipCiphers.has(c)),
 ]
 
+// 4a. Group 34 articles from DIFFERENT categories into 8 shared-key clusters (CL-01..CL-08)
+const categoryBuckets = new Map()
+for (const art of remainingArticles) {
+    if (!categoryBuckets.has(art.category)) categoryBuckets.set(art.category, [])
+    categoryBuckets.get(art.category).push(art)
+}
+const categoryNames = Array.from(categoryBuckets.keys())
+const clusteredAssignment = new Map() // slug -> { id, word }
+const clusterMemberSlugs = new Map()  // clusterId -> [slug...]
+
+let catCursor = 0
+for (const cluster of SHARED_CLUSTER_DEFS) {
+    const picked = []
+    let safety = 0
+    while (picked.length < cluster.size && safety < 200) {
+        safety++
+        const cat = categoryNames[catCursor % categoryNames.length]
+        catCursor++
+        const bucket = categoryBuckets.get(cat) || []
+        const candidate = bucket.find((a) => !clusteredAssignment.has(a.slug))
+        if (candidate) {
+            clusteredAssignment.set(candidate.slug, { id: cluster.id, word: cluster.word })
+            picked.push(candidate.slug)
+        }
+    }
+    clusterMemberSlugs.set(cluster.id, picked)
+}
+
+const articleCatMap = new Map(allFullArticles.map((a) => [a.slug, a.category]))
+
 let lexIdx = 0
 for (let i = 0; i < remainingArticles.length; i++) {
     const art = remainingArticles[i]
-    const keyword = LEXICON[lexIdx % LEXICON.length]
-    lexIdx++
+    const clusterInfo = clusteredAssignment.get(art.slug) || null
+    const keyword = clusterInfo ? clusterInfo.word.toUpperCase() : LEXICON[lexIdx % LEXICON.length]
+    if (!clusterInfo) lexIdx++
 
     const cipherType = orderedPrimaryPool[i % orderedPrimaryPool.length]
     const cipherParam = pickParamForCipher(cipherType, `${art.slug}:prim:${i}`, keyword)
 
     const clueCipher = CLUE_CHIP_CIPHERS[i % CLUE_CHIP_CIPHERS.length]
-    const asciiKey = translitUk(keyword).toLowerCase()
+    const localeVariants = getAllLocaleKeyVariants(keyword)
     const acceptedKeys = Array.from(new Set([
-        keyword.toLowerCase(),
-        asciiKey,
+        ...localeVariants,
         art.slug.toLowerCase(),
         ...(cipherType === 'caesar' ? [String(cipherParam), `+${cipherParam}`] : []),
     ]))
 
-    // Pick first parent with < 2 outgoing clues
+    // Pick first parent with < 2 outgoing clues (preferring cross-category hosts!)
     let clueSourceSlug = null
     for (const candidate of parentQueue) {
         if (candidate === art.slug) continue
-        if ((outgoingCounts.get(candidate) || 0) < 2) {
+        if ((outgoingCounts.get(candidate) || 0) < 2 && articleCatMap.get(candidate) !== art.category) {
             clueSourceSlug = candidate
             break
+        }
+    }
+    if (!clueSourceSlug) {
+        for (const candidate of parentQueue) {
+            if (candidate === art.slug) continue
+            if ((outgoingCounts.get(candidate) || 0) < 2) {
+                clueSourceSlug = candidate
+                break
+            }
         }
     }
     if (!clueSourceSlug) {
@@ -715,26 +808,66 @@ for (let i = 0; i < remainingArticles.length; i++) {
     outgoingCounts.set(clueSourceSlug, (outgoingCounts.get(clueSourceSlug) || 0) + 1)
     parentQueue.push(art.slug)
 
-    encryptedEntries.push({
+    const entryObj = {
         slug: art.slug,
         sector: CATEGORY_TO_SECTOR[art.category] || 'SEC-00',
-        tier: 'web',
+        tier: clusterInfo ? 'cluster' : 'web',
         cipherType,
         cipherParam,
         keyWord: keyword.toLowerCase(),
         acceptedKeys,
         clueSourceSlug,
+        clueSourceSlugs: [clueSourceSlug],
         clueCipher,
-    })
+    }
+    if (clusterInfo) {
+        entryObj.sharedClusterId = clusterInfo.id
+        entryObj.sharedClusterPeers = (clusterMemberSlugs.get(clusterInfo.id) || []).filter((s) => s !== art.slug)
+    }
+    encryptedEntries.push(entryObj)
 }
 
-// 4b. Assign organic variable number of active ciphers (1..6), hidden search discovery target, and zero-hint clue chains
+// 4b. Assign organic variable ciphers (1..6), multilingual keyTranslations, non-linear multi-host web,
+//     shared-cluster cross-sector convergence, hidden search discovery, and zero-origin clue chains + in-text seams
 const articleBySlug = new Map(allFullArticles.map((a) => [a.slug, a]))
 const cipherCountDist = new Map()
 const distinctPrimaryCiphers = new Set()
 
+// Build secondary cross-sector clue hosts so ~42% of entries + all clusters have non-linear convergence
+const reachableHostPool = [...ROOT_UNWRAPPED_SLUGS, ...CURATED_FLAGSHIPS.map((e) => e.slug)]
 for (let i = 0; i < encryptedEntries.length; i++) {
     const entry = encryptedEntries[i]
+    if (!Array.isArray(entry.clueSourceSlugs)) {
+        entry.clueSourceSlugs = [entry.clueSourceSlug]
+    }
+    // Expand flagship keys with all 5 locale variants
+    const word = entry.keyWord || entry.acceptedKeys[0]
+    const keyTranslations = getKeyTranslations(word)
+    entry.keyTranslations = keyTranslations
+    entry.acceptedKeys = Array.from(new Set([
+        ...entry.acceptedKeys,
+        ...getAllLocaleKeyVariants(word),
+    ]))
+
+    const myCat = articleCatMap.get(entry.slug)
+    const wantsExtraHost = Boolean(entry.sharedClusterId) || (hashSlug(`${entry.slug}:nl`) % 100) < 42
+    if (wantsExtraHost) {
+        const extraHostsNeeded = entry.sharedClusterId ? 2 : 1
+        for (let k = 0; k < extraHostsNeeded; k++) {
+            const startIdx = hashSlug(`${entry.slug}:eh:${k}`) % reachableHostPool.length
+            for (let step = 0; step < reachableHostPool.length; step++) {
+                const cand = reachableHostPool[(startIdx + step) % reachableHostPool.length]
+                if (cand === entry.slug) continue
+                if (entry.clueSourceSlugs.includes(cand)) continue
+                if (entry.sharedClusterPeers && entry.sharedClusterPeers.includes(cand)) continue
+                if (articleCatMap.get(cand) === myCat && step < reachableHostPool.length / 2) continue
+                entry.clueSourceSlugs.push(cand)
+                break
+            }
+        }
+    }
+    entry.clueSourceSlug = entry.clueSourceSlugs[0]
+
     distinctPrimaryCiphers.add(entry.cipherType)
     entry.ciphers = buildOrganicCiphers(entry)
     const cLen = entry.ciphers.length
@@ -746,10 +879,12 @@ for (let i = 0; i < encryptedEntries.length; i++) {
 
     const targetArt = articleBySlug.get(entry.slug)
     const targetTitle = targetArt ? targetArt.id : entry.slug
-    const word = entry.keyWord || entry.acceptedKeys[0]
-    const { clueChain, clueNote } = buildClueChain(entry, targetTitle, word)
+    const { clueChain, clueNote } = buildClueChain(entry, targetTitle, keyTranslations.uk)
     entry.clueChain = clueChain
-    entry.clueNote = clueNote
+    entry.clueNote = { ...clueNote, translations: keyTranslations }
+
+    const seamTmpl = IN_TEXT_SEAM_TEMPLATES[hashSlug(`${entry.slug}:seam`) % IN_TEXT_SEAM_TEMPLATES.length]
+    entry.inTextSeam = seamTmpl(targetTitle, keyTranslations.uk)
     delete entry.keyWord
 }
 
@@ -761,15 +896,22 @@ if (distinctPrimaryCiphers.size < 25) {
     console.error(`[ERROR] Expected >= 25 distinct primary cipher types, got ${distinctPrimaryCiphers.size}`)
     process.exit(1)
 }
+const activeClusterIds = new Set(encryptedEntries.map((e) => e.sharedClusterId).filter(Boolean))
+if (activeClusterIds.size < 8) {
+    console.error(`[ERROR] Expected 8 shared-key clusters, got ${activeClusterIds.size}`)
+    process.exit(1)
+}
 
-// 5. Strict validation + BFS reachability check (must hit 100% of encryptedEntries!)
+// 5. Strict non-linear hypergraph validation + BFS reachability check (must hit 100% of encryptedEntries!)
 const argSlugSet = new Set()
 const brokenArg = []
 for (const entry of encryptedEntries) {
     if (argSlugSet.has(entry.slug)) brokenArg.push(`duplicate ARG slug: ${entry.slug}`)
     argSlugSet.add(entry.slug)
     if (!seenSlugs.has(entry.slug)) brokenArg.push(`missing ARG target slug: ${entry.slug}`)
-    if (!seenSlugs.has(entry.clueSourceSlug)) brokenArg.push(`missing ARG clueSourceSlug: ${entry.clueSourceSlug}`)
+    for (const host of entry.clueSourceSlugs || [entry.clueSourceSlug]) {
+        if (!seenSlugs.has(host)) brokenArg.push(`missing ARG clue host slug: ${entry.slug} <- ${host}`)
+    }
 }
 if (brokenArg.length > 0) {
     console.error('[ERROR] Broken ARG network definitions:\n  ' + brokenArg.join('\n  '))
@@ -777,11 +919,19 @@ if (brokenArg.length > 0) {
 }
 
 const bySource = new Map()
+const byCluster = new Map()
 for (const entry of encryptedEntries) {
-    if (!bySource.has(entry.clueSourceSlug)) bySource.set(entry.clueSourceSlug, [])
-    bySource.get(entry.clueSourceSlug).push(entry.slug)
+    for (const host of entry.clueSourceSlugs || [entry.clueSourceSlug]) {
+        if (!bySource.has(host)) bySource.set(host, [])
+        bySource.get(host).push(entry.slug)
+    }
+    if (entry.sharedClusterId) {
+        if (!byCluster.has(entry.sharedClusterId)) byCluster.set(entry.sharedClusterId, [])
+        byCluster.get(entry.sharedClusterId).push(entry.slug)
+    }
 }
 
+const entryBySlug = new Map(encryptedEntries.map((e) => [e.slug, e]))
 const visited = new Set(ROOT_UNWRAPPED_SLUGS)
 const bfsQueue = [...ROOT_UNWRAPPED_SLUGS]
 while (bfsQueue.length > 0) {
@@ -791,6 +941,16 @@ while (bfsQueue.length > 0) {
         if (!visited.has(child)) {
             visited.add(child)
             bfsQueue.push(child)
+        }
+        // Shared-key cascade: unlocking one cluster member unlocks the entire cluster!
+        const cEntry = entryBySlug.get(child)
+        if (cEntry?.sharedClusterId) {
+            for (const peer of byCluster.get(cEntry.sharedClusterId) || []) {
+                if (!visited.has(peer)) {
+                    visited.add(peer)
+                    bfsQueue.push(peer)
+                }
+            }
         }
     }
 }
@@ -880,6 +1040,8 @@ const distSummary = Array.from(cipherCountDist.entries())
     .sort((a, b) => a[0] - b[0])
     .map(([k, v]) => `${k}:${v}`)
     .join(', ')
+const clusteredTotal = encryptedEntries.filter((e) => e.sharedClusterId).length
+const multiHostTotal = encryptedEntries.filter((e) => (e.clueSourceSlugs || []).length > 1).length
 console.log(
-    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), ${distinctPrimaryCiphers.size} distinct primary ciphers, BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). Cipher layers distribution (${distSummary}). 0 plain-text leaks, 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
+    `[OK] ${publicArticles.length} public articles (gen avg ${genAvgLen} chars), ${hiddenArticles.length} hidden articles, ${encryptedEntries.length} ARG encrypted entries (${pct}%), ${distinctPrimaryCiphers.size} distinct primary ciphers, ${activeClusterIds.size} shared-key clusters (${clusteredTotal} clustered, ${multiHostTotal} multi-host), BFS reachability: ${encryptedEntries.length}/${encryptedEntries.length} (100%). Cipher layers distribution (${distSummary}). 0 plain-text leaks, 0 broken links, 0 standalone redactions, 0 duplicates, 0 cycles.`
 )

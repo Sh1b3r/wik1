@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { searchArticles, findSecretSearchMatch, getCategoryMeta } from '../data/catalog.js'
 import { searchPlaceholders } from '../data/fun.js'
 import { pick } from '../utils/random.js'
+import { pickDriftedUiText } from '../utils/localeDrift.js'
 import { withFriction } from '../utils/friction.js'
 
 export default function SearchForm({ open, onNavigate }) {
@@ -13,7 +14,10 @@ export default function SearchForm({ open, onNavigate }) {
     const location = useLocation()
     const formRef = useRef(null)
 
-    const placeholder = useMemo(() => pick(searchPlaceholders), [location.pathname])
+    const placeholder = useMemo(
+        () => (Math.random() < 0.3 ? pickDriftedUiText('searchPlaceholder', { driftChance: 0.85 }) : pick(searchPlaceholders)),
+        [location.pathname]
+    )
 
     const suggestions = useMemo(() => {
         const q = query.trim()

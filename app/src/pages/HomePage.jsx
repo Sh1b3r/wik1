@@ -13,6 +13,7 @@ import {
 import { getRandomElementsWithMaxRepeat, pick, randomInt } from '../utils/random.js'
 import { shouldTriggerAnomaly, checkPrefersReducedMotion } from '../utils/anomaly.js'
 import { HOME_MUTATION_MS, pickMinoritySet } from '../utils/mutation.js'
+import { pickDriftedUiText } from '../utils/localeDrift.js'
 import { MutatingText, RouletteNumber } from '../components/MutatingSlot.jsx'
 import WikiCard from '../components/WikiCard.jsx'
 
@@ -35,7 +36,9 @@ const HOME_NUM_KEYS = [
 function createInitialHeroState() {
     return {
         heading: pick(welcomeHeadingVariants),
-        subtitle: pick(welcomeSubVariants),
+        subtitle: Math.random() < 0.3
+            ? pickDriftedUiText('welcomeSub', { driftChance: 0.7 })
+            : pick(welcomeSubVariants),
         day: String(randomInt(365)),
         year: String(randomInt(3000)),
         month: pick(months),
@@ -97,7 +100,9 @@ export default function HomePage() {
                     ? pick(welcomeHeadingVariants)
                     : prev.heading
                 const nextSubtitle = rotateText && Math.random() < 0.55
-                    ? pick(welcomeSubVariants)
+                    ? (Math.random() < 0.35
+                        ? pickDriftedUiText('welcomeSub', { driftChance: 0.75 })
+                        : pick(welcomeSubVariants))
                     : prev.subtitle
 
                 return {

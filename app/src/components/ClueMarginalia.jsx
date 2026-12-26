@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getSelfEncodedCipherName } from '../utils/ciphers.js'
 import { scrambleText, checkPrefersReducedMotion } from '../utils/anomaly.js'
+import { localizeKeyWord } from '../utils/localeDrift.js'
 
 const CLUE_PROGRESS_KEY = 'wiki_arg_clue_progress_v1'
 
@@ -98,11 +99,14 @@ function ClueChipItem({ clue }) {
     }
 
     if (fullyDecoded && clue.clueNote) {
+        const displayWord = clue.keyTranslations
+            ? localizeKeyWord(clue.keyTranslations, clue.clueId)
+            : clue.clueNote.word
         return (
             <div className="marginalia-quiet-note clue-note-revealed">
                 <p className="clue-witness-sentence">
                     {clue.clueNote.before}
-                    <span className="subtle-key-word">{clue.clueNote.word}</span>
+                    <span className="subtle-key-word">{displayWord}</span>
                     {clue.clueNote.after}
                 </p>
             </div>
