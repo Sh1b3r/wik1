@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
     PREEXISTING_INTERCEPTS,
+    createIncomingResponseWavBlob,
     createMorseWavBlob,
     loadInterceptRecordings,
     saveInterceptRecording,
 } from '../utils/voiceArchive.js'
 import {
     playCwBeep,
-    playIncomingResponseAudio,
+    speakIncomingResponse,
     unlockRadioAudio,
 } from '../utils/radioSynth.js'
 import { getObserverProfile } from '../data/argNetwork.js'
@@ -17,10 +18,10 @@ const FREQUENCY_LABEL = '0000.00 kHz'
 const MAX_RECORD_MS = 15000
 
 const RESPONSE_LINES = [
-    { delay: 400, text: '[00:00.4] … пауза на вибірці …' },
-    { delay: 1800, text: '[00:01.8] Частота 0000.00 kHz відкрита. Але тут нікого немає — окрім тебе.' },
-    { delay: 4100, text: '[00:04.1] Цей архів ніхто не починав. Кожен голос до тебе теж кликав на допомогу.' },
-    { delay: 6900, text: '[00:06.9] Твій запис уже збережено в перехоплених фрагментах. Ти на цій частоті не сам.' },
+    { delay: 300, text: '[00:01] Сигнал прийнято. Вхідне підключення на частоті 0000.00 kHz…' },
+    { delay: 1900, text: '[00:03] «…ти чуєш? Якщо ти дійшов сюди — значить архів знову когось дочекався.»' },
+    { delay: 4400, text: '[00:06] «Я не знаю, хто це побудував. Тут немає жодного автора — лише ті, хто раніше виходив на цю хвилю.»' },
+    { delay: 7200, text: '[00:09] «Твій запис уже в "Перехоплених записах". Прослухай інших. Ти тут не один.»' },
 ]
 
 function pickBestAudioMime() {
@@ -50,7 +51,10 @@ export default function FrequencyFinalePage() {
     const [responsePlaying, setResponsePlaying] = useState(false)
     const [interceptCount, setInterceptCount] = useState(PREEXISTING_INTERCEPTS.length)
     const [lastSavedMode, setLastSavedMode] = useState(null)
+    const [responseWavUrl, setResponseWavUrl] = useState('')
+    const [lastSavedAudioUrl, setLastSavedAudioUrl] = useState('')
 
+    const responseAudioRef = useRef(null)
     const canvasRef = useRef(null)
     const rafRef = useRef(null)
     const recorderRef = useRef(null)
@@ -61,7 +65,7 @@ export default function FrequencyFinalePage() {
     const autoStopTimerRef = useRef(null)
     const micAudioCtxRef = useRef(null)
     const analyserRef = useRef(null)
-    const responseStopRef = useRef(null)
+    const speechStopRef = useRef(null)
     const lineTimersRef = useRef([])
     const keyDownAtRef = useRef(0)
 
@@ -70,7 +74,23 @@ export default function FrequencyFinalePage() {
         loadInterceptRecordings().then((list) => {
             setInterceptCount(PREEXISTING_INTERCEPTS.length + list.length)
         })
+
+        // Реальний WAV-файл відповіді для гарантованого відтворення через HTML5 <audio>
+        const blob = createIncomingResponseWavBlob()
+        const url = URL.createObjectURL(blob)
+        setResponseWavUrl(url)
+        return () => {
+            try { URL.revokeObjectURL(url) } catch { /* ignore */ }
+        }
     }, [])
+
+    useEffect(() => {
+        return () => {
+            if (lastSavedAudioUrl) {
+                try { URL.revokeObjectURL(lastSavedAudioUrl) } catch { /* ignore */ }
+            }
+        }
+    }, [lastSavedAudioUrl])
 
     const stopLineTimers = () => {
         lineTimersRef.current.forEach((t) => clearTimeout(t))
@@ -163,25 +183,47 @@ export default function FrequencyFinalePage() {
         return () => {
             stopLineTimers()
             stopMicResources()
-            if (responseStopRef.current) {
-                responseStopRef.current()
-                responseStopRef.current = null
+            if (speechStopRef.current) {
+                speechStopRef.current()
+                speechStopRef.current = null
             }
         }
     }, [])
 
-    const triggerIncomingResponse = (modeLabel) => {
-        stopLineTimers()
-        if (responseStopRef.current) {
-            responseStopRef.current()
-            responseStopRef.current = null
+    const playResponseNow = () => {
+        if (speechStopRef.current) {
+            speechStopRef.current()
+            speechStopRef.current = null
         }
 
+        setResponsePlaying(true)
+
+        // 1. Гарантований HTML5 <audio> WAV-програвач
+        const el = responseAudioRef.current
+        if (el) {
+            try {
+                el.currentTime = 0
+                el.volume = 0.9
+                const p = el.play()
+                if (p && typeof p.catch === 'function') p.catch(() => {})
+            } catch { /* ignore */ }
+        }
+
+        // 2. Озвучення тексту через Web Speech API (додатковий шар)
+        speechStopRef.current = speakIncomingResponse({
+            onEnded: () => {
+                setResponsePlaying(false)
+                speechStopRef.current = null
+            },
+        })
+    }
+
+    const triggerIncomingResponse = (modeLabel) => {
+        stopLineTimers()
         setStatus('connected')
         setConnectedAlert(true)
         setLastSavedMode(modeLabel)
         setLogLines([])
-        setResponsePlaying(true)
 
         RESPONSE_LINES.forEach(({ delay, text }) => {
             const t = setTimeout(() => {
@@ -190,23 +232,29 @@ export default function FrequencyFinalePage() {
             lineTimersRef.current.push(t)
         })
 
-        responseStopRef.current = playIncomingResponseAudio({
-            onEnded: () => {
-                setResponsePlaying(false)
-                responseStopRef.current = null
-            },
-        })
+        // Запускаємо звук відразу (виконується у поточному кліку для telegraph/replay)
+        setTimeout(() => {
+            playResponseNow()
+        }, 0)
     }
 
     const handleReplayResponse = () => {
         unlockRadioAudio()
-        triggerIncomingResponse(lastSavedMode || 'telegraph')
+        if (!connectedAlert) {
+            triggerIncomingResponse(lastSavedMode || 'telegraph')
+            return
+        }
+        playResponseNow()
     }
 
     const handleSilence = () => {
-        if (responseStopRef.current) {
-            responseStopRef.current()
-            responseStopRef.current = null
+        if (speechStopRef.current) {
+            speechStopRef.current()
+            speechStopRef.current = null
+        }
+        const el = responseAudioRef.current
+        if (el) {
+            try { el.pause() } catch { /* ignore */ }
         }
         setResponsePlaying(false)
     }
@@ -273,7 +321,14 @@ export default function FrequencyFinalePage() {
                 recorderRef.current = null
                 setElapsedSec(0)
 
-                await saveInterceptRecording({
+                try {
+                    setLastSavedAudioUrl(URL.createObjectURL(blob))
+                } catch { /* ignore */ }
+
+                // Сразу показываем ответ и запускаем воспроизведение
+                triggerIncomingResponse('voice')
+
+                saveInterceptRecording({
                     blob,
                     durationSec: durSec,
                     mode: 'voice',
@@ -282,9 +337,11 @@ export default function FrequencyFinalePage() {
                     sessionId: profile.id,
                     mimeType: finalMime,
                 })
-                const updated = await loadInterceptRecordings()
-                setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
-                triggerIncomingResponse('voice')
+                    .then(() => loadInterceptRecordings())
+                    .then((updated) => {
+                        setInterceptCount(PREEXISTING_INTERCEPTS.length + updated.length)
+                    })
+                    .catch(() => {})
             }
 
             recorderRef.current = recorder
@@ -312,11 +369,13 @@ export default function FrequencyFinalePage() {
         const msg = callText.trim() || 'SOS'
         playCwBeep(680, 95)
 
-        // Запускаємо звук НЕГАЙНО всередині user gesture (до будь-якого await IndexedDB!)
-        triggerIncomingResponse('telegraph')
-
         const wavBlob = createMorseWavBlob(msg)
         const approxDur = Math.max(1.8, Math.min(7.5, wavBlob.size / 16000))
+        try {
+            setLastSavedAudioUrl(URL.createObjectURL(wavBlob))
+        } catch { /* ignore */ }
+
+        triggerIncomingResponse('telegraph')
 
         saveInterceptRecording({
             blob: wavBlob,
@@ -375,24 +434,44 @@ export default function FrequencyFinalePage() {
                     aria-label="Осцилограф частоти 0000.00 kHz"
                 />
 
-                {connectedAlert && (
-                    <div className="frequency-alert-banner" role="alert">
-                        <div>Кто-то подключился к частоте. Включите звук.</div>
-                        <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                            <button type="button" className="retro-btn" onClick={handleReplayResponse}>
-                                [ 🔊 Включить звук ]
+                {/* Прихований або видимий реальний HTML5 WAV-плеєр відповіді */}
+                <div
+                    className="frequency-alert-banner"
+                    role="alert"
+                    style={{ display: connectedAlert ? 'block' : 'none' }}
+                >
+                    <div>Кто-то подключился к частоте. Включите звук.</div>
+                    <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                        <button type="button" className="retro-btn" onClick={handleReplayResponse}>
+                            [ 🔊 Включить звук ]
+                        </button>
+                        {responsePlaying && (
+                            <button type="button" className="retro-btn" onClick={handleSilence}>
+                                [ ■ Выключить звук ]
                             </button>
-                            {responsePlaying && (
-                                <button type="button" className="retro-btn" onClick={handleSilence}>
-                                    [ ■ Выключить звук ]
-                                </button>
-                            )}
-                        </div>
+                        )}
                     </div>
-                )}
+                    <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'center' }}>
+                        <audio
+                            ref={responseAudioRef}
+                            controls
+                            preload="auto"
+                            src={responseWavUrl || undefined}
+                            className="intercept-audio"
+                            onPlay={() => setResponsePlaying(true)}
+                            onEnded={() => setResponsePlaying(false)}
+                        />
+                    </div>
+                </div>
 
                 <fieldset className="sec00-fieldset frequency-panel">
                     <legend className="sec00-legend">TX // Передача виклику</legend>
+
+                    <div className="frequency-sub">
+                        {status === 'recording'
+                            ? 'Йде запис із мікрофона… Натисніть «Передати в ефір», щоб завершити й надіслати.'
+                            : 'Натисніть «Записати голос» або введіть сигнал нижче й натисніть «Передати сигнал».'}
+                    </div>
 
                     <div className="frequency-controls-row">
                         <button
@@ -402,16 +481,6 @@ export default function FrequencyFinalePage() {
                         >
                             {status === 'recording' ? '[ ■ ПЕРЕДАТИ В ЕФІР ]' : '[ ● ЗАПИСАТИ ГОЛОС ]'}
                         </button>
-                        {responsePlaying && (
-                            <button type="button" className="retro-btn" onClick={handleSilence}>
-                                [ ■ Выключить звук ]
-                            </button>
-                        )}
-                        {connectedAlert && !responsePlaying && (
-                            <button type="button" className="retro-btn" onClick={handleReplayResponse}>
-                                [ 🔊 Включить звук ]
-                            </button>
-                        )}
                     </div>
 
                     {micError && (
@@ -450,6 +519,17 @@ export default function FrequencyFinalePage() {
                     <pre className="frequency-log" aria-live="polite">
                         {logLines.join('\n')}
                     </pre>
+                )}
+
+                {lastSavedAudioUrl && (
+                    <div className="intercept-card user-capture">
+                        <div className="intercept-meta-row">
+                            <strong>Твоя передача збережена</strong>
+                            <span>{FREQUENCY_LABEL}</span>
+                            <span>{lastSavedMode === 'voice' ? 'VOICE' : 'CW'}</span>
+                        </div>
+                        <audio controls preload="metadata" src={lastSavedAudioUrl} className="intercept-audio" />
+                    </div>
                 )}
 
                 <div className="frequency-links-row">

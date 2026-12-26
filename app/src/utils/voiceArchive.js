@@ -261,6 +261,124 @@ export async function loadInterceptRecordings() {
         .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
 }
 
+export function createIncomingResponseWavBlob() {
+    const sampleRate = 16000
+    const durationSec = 8.5
+    const totalSamples = Math.floor(sampleRate * durationSec)
+    const buffer = new ArrayBuffer(44 + totalSamples * 2)
+    const view = new DataView(buffer)
+
+    writeString(view, 0, 'RIFF')
+    view.setUint32(4, 36 + totalSamples * 2, true)
+    writeString(view, 8, 'WAVE')
+    writeString(view, 12, 'fmt ')
+    view.setUint32(16, 16, true)
+    view.setUint16(20, 1, true)
+    view.setUint16(22, 1, true)
+    view.setUint32(24, sampleRate, true)
+    view.setUint32(28, sampleRate * 2, true)
+    view.setUint16(32, 2, true)
+    view.setUint16(34, 16, true)
+    writeString(view, 36, 'data')
+    view.setUint32(40, totalSamples * 2, true)
+
+    // Формантні склади для впізнаваного «примарного голосу» крізь короткохвильовий шум
+    const syllables = [
+        { t: 0.85, d: 0.24, p: 118, f1: 420, f2: 1180 },
+        { t: 1.14, d: 0.20, p: 114, f1: 540, f2: 1620 },
+        { t: 1.38, d: 0.30, p: 108, f1: 360, f2: 960 },
+        { t: 1.72, d: 0.26, p: 104, f1: 680, f2: 1240 },
+        { t: 2.35, d: 0.22, p: 116, f1: 320, f2: 2050 },
+        { t: 2.62, d: 0.28, p: 112, f1: 720, f2: 1120 },
+        { t: 2.94, d: 0.24, p: 106, f1: 480, f2: 1750 },
+        { t: 3.22, d: 0.20, p: 102, f1: 340, f2: 920 },
+        { t: 3.46, d: 0.34, p: 99,  f1: 580, f2: 1420 },
+        { t: 4.30, d: 0.22, p: 122, f1: 640, f2: 1280 },
+        { t: 4.58, d: 0.26, p: 115, f1: 380, f2: 1890 },
+        { t: 4.88, d: 0.24, p: 110, f1: 460, f2: 1040 },
+        { t: 5.16, d: 0.32, p: 105, f1: 740, f2: 1360 },
+        { t: 5.52, d: 0.26, p: 101, f1: 350, f2: 880 },
+        { t: 6.20, d: 0.25, p: 116, f1: 440, f2: 1680 },
+        { t: 6.50, d: 0.28, p: 109, f1: 620, f2: 1180 },
+        { t: 6.84, d: 0.24, p: 104, f1: 330, f2: 940 },
+        { t: 7.12, d: 0.48, p: 98,  f1: 490, f2: 1280 },
+    ]
+
+    let phaseDrop = 0
+    let phaseGlot = 0
+    let phaseCarr = 0
+    let noiseLp = 0
+    let res1 = 0, vel1 = 0
+    let res2 = 0, vel2 = 0
+
+    for (let i = 0; i < totalSamples; i++) {
+        const t = i / sampleRate
+        let sample = 0
+
+        if (t < 0.25) {
+            // 0.00–0.25s: squelch + падіння тону реле 1240 -> 310 Hz
+            const dropFreq = 1240 - (1240 - 310) * (t / 0.25)
+            phaseDrop += (2 * Math.PI * dropFreq) / sampleRate
+            const env = Math.sin((Math.PI * t) / 0.25)
+            const sqNoise = (Math.random() * 2 - 1) * 0.28
+            sample = (Math.sin(phaseDrop) * 0.48 + sqNoise) * env
+        } else if (t < 0.65) {
+            // 0.25–0.65s: коротка тиша 0.4s
+            sample = 0
+        } else {
+            const fadeIn = Math.min(1, (t - 0.65) / 0.15)
+            const fadeOut = Math.min(1, (durationSec - t) / 0.55)
+            const masterEnv = fadeIn * fadeOut
+
+            // Короткохвильовий шум (м'який фільтрований)
+            const white = (Math.random() * 2 - 1) * 0.26
+            noiseLp = noiseLp * 0.78 + white * 0.22
+            sample += noiseLp * 0.65
+
+            // Низька несуча 108 Hz (звук радіолінії)
+            const cFreq = 108 - ((t - 0.65) / durationSec) * 6
+            phaseCarr += (2 * Math.PI * cFreq) / sampleRate
+            sample += Math.sin(phaseCarr) * 0.14
+
+            // Формантні «склади» голосу
+            for (let s = 0; s < syllables.length; s++) {
+                const syl = syllables[s]
+                if (t >= syl.t && t < syl.t + syl.d) {
+                    const local = (t - syl.t) / syl.d
+                    const env = Math.sin(Math.PI * local)
+                    const pitch = syl.p * (1 - 0.05 * local)
+                    phaseGlot += (2 * Math.PI * pitch) / sampleRate
+                    // Багатий гармоніками глотальний імпульс
+                    const glot = ((phaseGlot / (2 * Math.PI)) % 1) * 2 - 1
+
+                    const w1 = (2 * Math.PI * syl.f1) / sampleRate
+                    const w2 = (2 * Math.PI * syl.f2) / sampleRate
+                    vel1 = vel1 * 0.94 + (glot - res1) * w1 * w1
+                    res1 += vel1
+                    vel2 = vel2 * 0.93 + (glot - res2) * w2 * w2
+                    res2 += vel2
+
+                    sample += (res1 * 0.28 + res2 * 0.20) * env * 1.45
+                    break
+                }
+            }
+
+            // Тихий фінальний сигнал відбою 740 Hz
+            if (t > 7.85 && t < 8.28) {
+                const endToneEnv = Math.sin((Math.PI * (t - 7.85)) / 0.43)
+                sample += Math.sin(2 * Math.PI * 740 * t) * 0.25 * endToneEnv
+            }
+
+            sample *= masterEnv
+        }
+
+        const clamped = Math.max(-1, Math.min(1, sample))
+        view.setInt16(44 + i * 2, clamped * 0x7fff, true)
+    }
+
+    return new Blob([buffer], { type: 'audio/wav' })
+}
+
 export async function clearInterceptRecordings() {
     writeMetaFallback([])
     try {

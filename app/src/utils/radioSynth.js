@@ -313,7 +313,78 @@ export function playCwBeep(freq = 680, durationMs = 110) {
 }
 
 const AI_RESPONSE_SPEECH =
-    'Кто-то подключился к частоте. Не выключай. Этот архив никто не начинал. Все голоса до тебя — лишь записи тех, кто так же звал на помощь. Посмотри в перехваченные записи. Ты здесь не один.'
+    'Ты слышишь? Если ты дошёл сюда, значит архив снова кого-то дождался. Я не знаю, кто это построил. Здесь нет ни одного автора — только те, кто раньше выходил на эту волну. Твоя запись уже в перехваченных. Послушай остальных. Ты здесь не один.'
+
+export function speakIncomingResponse({ onEnded } = {}) {
+    let stopped = false
+    let endTimer = null
+
+    try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            if (speechDelayTimer) {
+                clearTimeout(speechDelayTimer)
+                speechDelayTimer = null
+            }
+
+            const startSpeak = () => {
+                if (stopped) return
+                try {
+                    const utter = new SpeechSynthesisUtterance(AI_RESPONSE_SPEECH)
+                    utter.volume = 1.0
+                    utter.rate = 0.82
+                    utter.pitch = 0.72
+                    const voices = window.speechSynthesis.getVoices?.() || []
+                    const preferred = voices.find((v) => /^ru|^uk/i.test(v.lang))
+                    if (preferred) {
+                        utter.voice = preferred
+                        utter.lang = preferred.lang
+                    } else {
+                        utter.lang = 'ru-RU'
+                    }
+                    utter.onend = () => {
+                        if (activeUtterance === utter) activeUtterance = null
+                        if (!stopped && onEnded) onEnded()
+                    }
+                    utter.onerror = () => {
+                        if (activeUtterance === utter) activeUtterance = null
+                    }
+                    activeUtterance = utter
+                    window.speechSynthesis.speak(utter)
+                } catch {
+                    // ignore speech errors
+                }
+            }
+
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                window.speechSynthesis.cancel()
+                speechDelayTimer = setTimeout(startSpeak, 80)
+            } else {
+                startSpeak()
+            }
+        }
+    } catch {
+        // graceful fallback if speech synthesis unavailable
+    }
+
+    endTimer = setTimeout(() => {
+        if (!stopped && onEnded) onEnded()
+    }, 10500)
+
+    return () => {
+        stopped = true
+        if (endTimer) clearTimeout(endTimer)
+        if (speechDelayTimer) {
+            clearTimeout(speechDelayTimer)
+            speechDelayTimer = null
+        }
+        try {
+            if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel()
+            }
+            activeUtterance = null
+        } catch { /* ignore */ }
+    }
+}
 
 // 4 формантні фрази (імітація примарного голосу крізь SSB-перешкоди, працює навіть без OS TTS)
 const GHOST_SYLLABLES = [
