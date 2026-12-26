@@ -1394,12 +1394,31 @@ export function decryptTextBySpec(text, cipherType, cipherParam = null) {
 // РЕЗОНАНС СИГНАЛУ (0..5) ДЛЯ ГОЛОЇ КРИПТОМАШИНИ
 // =========================================================================
 
-const VOWELS_ALL = new Set('аеєиіїоуюяАЕЄИІЇОУЮЯaeiouAEIOU')
+const VOWELS_ALL = new Set('аеєиіїоуюяАЕЄИІЇОУЮЯaeiouyAEIOUY')
 const COMMON_BIGRAMS = [
-    'на', 'по', 'пр', 'ст', 'ен', 'ов', 'та', 'ні', 'і ', 'а ', 'о ', 'я ',
+    'на', 'по', 'пр', 'ст', 'ен', 'ов', 'та', 'ні', 'ар', 'хі', 'ко', 'ра', 'лі', 'но',
+    'ві', 'кі', 'пе', 'ді', 'і ', 'а ', 'о ', 'я ',
     'th', 'he', 'in', 'er', 'an', 're', 'on', 'at', 'en', 'nd', 'ti', 'es',
-    'ві', 'кі', 'пе', 'ді', 'ar', 'or', 'vi', 'ip', 'ed', 'ya',
+    'kr', 'pt', 'os', 'to', 'st', 'ro', 'co', 'de', 'ex', 'be', 'rl', 'li',
+    'ra', 'di', 'fl', 'ma', 'ou', 'ng', 'me', 'da', 'we', 'dr', 'iv', 'so',
+    'sh', 'ch', 'ha', 'la', 'pr', 'om', 'sp', 'al', 'kh', 'ar', 'or', 'vi',
+    'ip', 'ed', 'ya', 'va', 'ah', 'od', 'bu', 'ur', 'rs', 'ts', 'ry', 'yp',
 ]
+
+const RARE_LATIN_CLUSTERS = [
+    'vq', 'qv', 'qx', 'xq', 'qz', 'zq', 'jq', 'qj', 'wx', 'xw', 'zx', 'xz',
+    'vj', 'jv', 'bx', 'xb', 'cx', 'xc', 'dx', 'fx', 'gx', 'hx', 'jx', 'kx',
+    'mx', 'px', 'vx', 'bk', 'fq', 'gq', 'hq', 'kq', 'mq', 'pq', 'tq', 'wq',
+    'yq', 'cv', 'vc', 'wd', 'kb', 'bf', 'fg', 'cg', 'gb', 'vu', 'qj', 'jj',
+    'vv', 'ww', 'xx', 'zz', 'yy',
+]
+
+const PREFERRED_AUTO_CIPHERS = new Set([
+    'rot13', 'atbash', 'base64', 'base32', 'hex', 'binary', 'octal',
+    'morse', 'bacon', 'a1z26', 'cyrillic-num', 'nato', 'reverse',
+    'word-reverse', 'braille', 'polybius', 'polybius-uk', 'tapcode',
+    'glagolitic', 'runes',
+])
 
 export function scoreReadability(text) {
     const s = String(text || '').trim()
@@ -1425,7 +1444,18 @@ export function scoreReadability(text) {
         if (lower.includes(bg)) bigramHits++
     }
 
+    let penalty = 0
+    for (const bad of RARE_LATIN_CLUSTERS) {
+        if (lower.includes(bad)) penalty += 1
+    }
+    // Латинська 'q' майже завжди вимагає 'u' після себе
+    if (/q(?!u)[a-z]?/i.test(lower)) penalty += 1
+    // 4+ приголосних підряд у коротких латинських словах
     const words = s.split(/\s+/).filter(Boolean)
+    if (words.some((w) => w.length <= 12 && /[bcdfghjklmnpqrstvwxz]{4,}/i.test(w))) {
+        penalty += 1
+    }
+
     const hasReasonableWords = words.some((w) => w.length >= 2 && w.length <= 18)
 
     let score = 0
@@ -1433,9 +1463,10 @@ export function scoreReadability(text) {
     if (letterRatio >= 0.78) score += 1
     if (vowelRatio >= 0.22 && vowelRatio <= 0.58) score += 1
     if (hasReasonableWords && bigramHits >= 1) score += 1
-    if (bigramHits >= 3 || (s.length <= 24 && vowelRatio >= 0.28 && vowelRatio <= 0.52 && letterRatio >= 0.85)) {
+    if (bigramHits >= 3 || (s.length <= 24 && bigramHits >= 2 && vowelRatio >= 0.26 && vowelRatio <= 0.52 && letterRatio >= 0.85)) {
         score += 1
     }
+    score -= Math.min(3, penalty)
     return Math.max(0, Math.min(5, score))
 }
 
@@ -1457,7 +1488,7 @@ export function encryptSegments(segments, cipherType, cipherParam = null) {
     return [encryptTextBySpec(segmentsToRawText(segments), cipherType, cipherParam)]
 }
 
-export function autoScanCipherCandidates(ciphertext, limit = 4) {
+export function autoScanCipherCandidates(ciphertext, limit = 5, { bonusScorer = null } = {}) {
     const raw = String(ciphertext || '').trim()
     if (!raw) return []
 
@@ -1477,15 +1508,22 @@ export function autoScanCipherCandidates(ciphertext, limit = 4) {
         if (normOut === normInput || seen.has(normOut)) return
 
         const score = scoreReadability(decoded)
-        if (score <= 0) return
+        const bonus = typeof bonusScorer === 'function' ? Number(bonusScorer(decoded) || 0) : 0
+        if (score <= 0 && bonus <= 0) return
+
+        const prefBonus = PREFERRED_AUTO_CIPHERS.has(cipherType) ? 3 : 0
+        const rankScore = score * 10 + bonus + prefBonus
+        const meta = getMachineCipherMeta(cipherType)
 
         seen.add(normOut)
         results.push({
             cipherType,
+            name: meta?.name || cipherType,
             param: param ?? null,
             selfLabel: getSelfEncodedCipherName(cipherType, param),
             decoded,
-            score,
+            score: bonus >= 20 ? Math.max(score, 5) : score,
+            rankScore,
         })
     }
 
@@ -1504,7 +1542,7 @@ export function autoScanCipherCandidates(ciphertext, limit = 4) {
         tryCandidate('scytale', cols)
     }
 
-    results.sort((a, b) => b.score - a.score || b.decoded.length - a.decoded.length)
+    results.sort((a, b) => b.rankScore - a.rankScore || b.score - a.score || b.decoded.length - a.decoded.length)
     return results.slice(0, limit)
 }
 

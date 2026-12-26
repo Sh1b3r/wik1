@@ -137,7 +137,13 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
     }
 
     const handleAutoScan = () => {
-        const candidates = autoScanCipherCandidates(inputText, 4)
+        const candidates = autoScanCipherCandidates(inputText, 5, {
+            bonusScorer: (decoded) => {
+                if (findExactArticleMatch(decoded)) return 25
+                if (decoded.length >= 4 && searchArticles(decoded).length > 0) return 12
+                return 0
+            },
+        })
         setScanResults(candidates)
     }
 
@@ -437,7 +443,9 @@ export default function TerminalPage({ defaultTab = 'workbench' }) {
                                 ) : (
                                     scanResults.map((cand, i) => (
                                         <div key={`${cand.cipherType}-${cand.param}-${i}`} className="autoscan-row">
-                                            <span className="clue-self-sig">{cand.selfLabel}</span>
+                                            <span className="clue-self-sig">
+                                                {cand.name}{cand.param !== null ? ` (${cand.param})` : ''} · {cand.selfLabel}
+                                            </span>
                                             <span className="autoscan-score">
                                                 {'▮'.repeat(cand.score)}{'▯'.repeat(5 - cand.score)}
                                             </span>
