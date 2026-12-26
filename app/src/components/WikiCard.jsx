@@ -1,6 +1,5 @@
 import RichText from './RichText.jsx'
 import ScrambleLink from './ScrambleLink.jsx'
-import { assetUrl, isArchivalImageAllowed } from '../utils/asset.js'
 import {
     getEncryptedConfig,
     isArticleUnlocked,
@@ -17,19 +16,12 @@ export default function WikiCard({ article, variant }) {
         ? encryptSnippetOrganic(segmentsToRawText(article.cardDescription).slice(0, 150), enc, article.slug)
         : null
 
-    const showImage = isArchivalImageAllowed(article.cardImage)
-
     return (
         <div className={`grid-block-${variant}`} data-id={article.id}>
             <ScrambleLink to={`/article/${article.slug}`}>{article.cardName}</ScrambleLink>
-            <div className="block-desc-img">
-                <span className={isLocked ? 'block-desc encrypted-body-text' : 'block-desc'}>
-                    {isLocked ? snippetText : <RichText segments={article.cardDescription} />}
-                </span>
-                {showImage && (
-                    <img src={assetUrl(article.cardImage)} alt={article.cardName} className="block-img" />
-                )}
-            </div>
+            <p className={isLocked ? 'block-desc encrypted-body-text' : 'block-desc'}>
+                {isLocked ? snippetText : <RichText segments={article.cardDescription} />}
+            </p>
         </div>
     )
 }

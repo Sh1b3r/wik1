@@ -1,14 +1,8 @@
-// Сучасні мемні / watermarked-зображення, що вибиваються з архівного стилю 1998 року.
-// Файли залишаються на диску, articles.js не редагується.
-const SUPPRESSED_IMAGES = new Set([
-    'images/Губка.jpg',
-    'images/Синдром.jpg',
-])
+// 1998 plain-text / HTML mirror policy: inline article photographs are never rendered.
+// assetUrl() stays intact for the standalone /game and /logo-preview 3D routes.
 
-export function isArchivalImageAllowed(path) {
-    if (!path) return false
-    const clean = path.startsWith('/') ? path.slice(1) : path
-    return !SUPPRESSED_IMAGES.has(clean)
+export function isArchivalImageAllowed() {
+    return false
 }
 
 export function assetUrl(path) {

@@ -31,7 +31,6 @@ import DecryptorBox from '../components/DecryptorBox.jsx'
 import ClueMarginalia from '../components/ClueMarginalia.jsx'
 import ScrambleLink from '../components/ScrambleLink.jsx'
 import InterceptedRecordingsPanel from '../components/InterceptedRecordingsPanel.jsx'
-import { assetUrl, isArchivalImageAllowed } from '../utils/asset.js'
 
 const SpeederViewer = lazy(() => import('../components/SpeederViewer.jsx'))
 
@@ -228,7 +227,6 @@ export default function ArticlePage() {
                         )
                     })
 
-                    const showImg = isArchivalImageAllowed(section.image)
                     const isMidSection = i === Math.floor(article.sections.length / 2)
                     const isLastSection = i === article.sections.length - 1
 
@@ -246,17 +244,7 @@ export default function ArticlePage() {
                                 ) : (
                                     <h2>{headingText}</h2>
                                 )}
-                                {showImg ? (
-                                    <div className="encyclopedia-card-image">
-                                        <div>{paragraphs}</div>
-                                        <figure className="wiki-thumb">
-                                            <img src={assetUrl(section.image)} alt={section.imageAlt || section.heading} />
-                                            {section.imageAlt && (
-                                                <figcaption className="wiki-thumb-caption">{section.imageAlt}</figcaption>
-                                            )}
-                                        </figure>
-                                    </div>
-                                ) : paragraphs}
+                                {paragraphs}
                                 {!displayEncrypted && !article.hidden && isMidSection && driftFragment && (
                                     <p className="locale-drift-fragment">{driftFragment}</p>
                                 )}

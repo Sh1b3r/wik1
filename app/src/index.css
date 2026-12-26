@@ -3303,3 +3303,646 @@ body::after {
     border-top: 1px dotted #969487;
     padding-top: 8px;
 }
+
+/* ==========================================================================
+   1998 AUTHENTIC WEB 1.0 OVERHAUL
+   Повністю зістарений папір, 0px радіус, 0 тіней, 1px рамки, serif/mono.
+   Стилі гри (.speeder-game-wrapper) залишаються недоторканими.
+   ========================================================================== */
+
+:root {
+    --bg-page: #d9d2be;
+    --surface: #ebe6d6;
+    --surface-muted: #e0d9c5;
+    --border-color: #8a826e;
+    --border-dark: #6b6453;
+    --text-main: #181713;
+    --a-color: #16326e;
+    --a-visited: #572b66;
+    --a-red: #8c1b1b;
+}
+
+html,
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 15px;
+    line-height: 1.48;
+}
+
+/* Вимкнення всіх сучасних заокруглень, тіней і плавних переходів поза грою */
+body :where(*):not(.speeder-game-wrapper, .speeder-game-wrapper *) {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+/* Дуже легка текстура зістареного паперу / ЕЛТ-монітора */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9000;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(45, 38, 22, 0.024) 0px,
+            rgba(45, 38, 22, 0.024) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(ellipse at center, transparent 52%, rgba(56, 46, 26, 0.14) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        display: none;
+    }
+}
+
+/* Класичні гіперпосилання 1998 року */
+a {
+    color: var(--a-color);
+    text-decoration: underline;
+}
+
+a:visited {
+    color: var(--a-visited);
+}
+
+a:hover {
+    color: #8c1414;
+    text-decoration: underline;
+}
+
+a.new,
+a.new:visited {
+    color: var(--a-red);
+    text-decoration: underline dotted;
+}
+
+/* Прелоадер у стилі статичного HTML-дзеркала */
+.preloader {
+    background-color: var(--bg-page);
+}
+
+.preloader-box {
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    outline: 3px double var(--border-color);
+    outline-offset: -5px;
+    padding: 16px 24px;
+}
+
+.preloader-text {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.25rem;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+}
+
+.preloader-sub {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.75rem;
+    color: #4f4a3c;
+}
+
+/* Компактна ширина сторінки та статична (не липка) шапка */
+header {
+    position: static;
+    width: calc(100% - 24px);
+    max-width: 980px;
+    margin: 12px auto 0;
+    padding: 8px 12px;
+    gap: 8px 14px;
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border-color);
+    border-bottom: 3px double #756d5b;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.55rem;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    font-weight: bold;
+    color: #11100c;
+}
+
+.header-tagline {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    color: #4b4639;
+}
+
+.header-nav {
+    gap: 7px;
+    font-size: 0.9rem;
+}
+
+.retro-pipe {
+    color: #7d7561;
+    font-family: "Courier New", Courier, monospace;
+}
+
+/* Класична форма пошуку HTML 3.2 (без сучасних SVG-іконок) */
+.form {
+    height: auto;
+    width: auto;
+    min-width: 220px;
+    max-width: 100%;
+    background: transparent;
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.form label {
+    height: auto;
+    flex: 1;
+}
+
+.form input {
+    background: #f5f1e4;
+    border: 1px inset #7c7563;
+    color: #161511;
+    padding: 3px 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    height: 26px;
+    width: 100%;
+}
+
+.form input::placeholder {
+    color: #6d6654;
+}
+
+.search-go-btn {
+    padding: 3px 8px !important;
+    height: 26px;
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 0.84rem !important;
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.mobile-search-toggle {
+    background: #d8d1bc;
+    border: 1px outset #f5f1e4;
+    outline: 1px solid #6b6453;
+    color: #161511;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    width: auto;
+    height: 26px;
+    padding: 0 8px;
+}
+
+.search-suggestions {
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    top: calc(100% + 2px);
+}
+
+.search-suggestion-item {
+    background: var(--surface);
+    color: var(--a-color);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    border-bottom: 1px dotted #a8a08a;
+    padding: 4px 8px;
+}
+
+.search-suggestion-item:hover {
+    background: #26241d;
+    color: #ebe6d6;
+}
+
+.search-suggestion-item:hover .suggestion-cat {
+    color: #cfc7b2;
+}
+
+.search-suggestion-all {
+    background: var(--surface-muted);
+    color: var(--a-color);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.76rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.search-error {
+    background: #efe5d8;
+    border: 1px solid #8c1b1b;
+    color: #8c1b1b;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+}
+
+/* Основний контейнер та компактна ширина дзеркала */
+.mw-content-container {
+    width: calc(100% - 24px);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.main-card-container {
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.main-card {
+    margin-top: 10px;
+    padding: 10px 12px;
+    gap: 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-color);
+    font-size: 0.94rem;
+    align-items: stretch;
+}
+
+.left-card h1 {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.38rem;
+    margin: 0 0 4px 0;
+    border-bottom: 1px dotted #a8a08a;
+    padding-bottom: 3px;
+}
+
+.left-card p,
+.right p {
+    margin: 2px 0;
+    line-height: 1.42;
+}
+
+.right {
+    border-left: 1px solid #a8a08a;
+    padding-left: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+}
+
+/* Плоска таблична смуга категорій на головній (без сучасних «пігулок») */
+.home-categories-bar {
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    margin: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+.home-categories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+}
+
+.home-category-chip {
+    background: transparent;
+    border: 0;
+    outline: 0;
+    padding: 1px 2px;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 0.88rem;
+    color: var(--a-color);
+    text-decoration: underline;
+}
+
+.home-category-chip:hover {
+    background: transparent;
+    color: #8c1414;
+}
+
+.home-cat-count {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: #4a4538;
+    margin-left: 2px;
+}
+
+.home-archive-all-link {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Щільна симетрична 2-колонкова сітка головної сторінки */
+.wiki-main-page-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.col-left,
+.col-right {
+    gap: 10px;
+}
+
+.grid-block-left,
+.grid-block-right,
+.grid-block-bottom {
+    background-color: var(--surface);
+    border: 1px solid var(--border-color);
+    padding: 9px 11px;
+    font-size: 0.94rem;
+}
+
+.grid-block-left > a,
+.grid-block-right > a,
+.grid-block-bottom > a {
+    display: block;
+    width: 100%;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.04rem;
+    font-weight: bold;
+    border-bottom: 1px dotted #b4ac96;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.grid-block-bottom {
+    margin-top: 10px;
+    align-items: stretch;
+    text-align: left;
+}
+
+.block-desc {
+    margin: 0;
+    line-height: 1.44;
+    font-size: 0.92rem;
+}
+
+/* Сторінка статті — суворий друкований аркуш 1998 року */
+.content {
+    width: 100%;
+    max-width: 980px;
+    margin: 10px auto;
+    padding: 14px 18px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-color);
+    gap: 0.8rem;
+    font-size: 0.98rem;
+}
+
+.content h1 {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.5rem;
+    border-bottom: 3px double #756d5b;
+    padding-bottom: 4px;
+    margin: 0 0 8px 0;
+    color: #11100c;
+}
+
+.content h2 {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.15rem;
+    border-bottom: 1px solid #968e78;
+    padding-bottom: 3px;
+    margin: 12px 0 6px 0;
+    color: #11100c;
+}
+
+.content p {
+    margin: 0 0 8px 0;
+    line-height: 1.5;
+    font-size: 0.98rem;
+}
+
+.wiki-site-sub {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 0.84rem;
+    color: #4f4a3c;
+    border-bottom: 1px dotted #b4ac96;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+}
+
+/* Повна відсутність зображень у статтях/картках (навіть якщо щось залишиться в розмітці) */
+.wiki-thumb,
+.block-img,
+.encyclopedia-card-image img {
+    display: none !important;
+}
+
+/* Гармонізація кнопок, інпутів, архіву та таблиць у стилі HTML 3.2 */
+.retro-btn {
+    background-color: #d8d1bc;
+    color: #161511 !important;
+    border: 1px outset #f5f1e4;
+    outline: 1px solid #6b6453;
+    padding: 3px 9px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.retro-btn:hover {
+    background-color: #e3ddc9;
+}
+
+.retro-btn:active,
+.retro-btn.active {
+    border-style: inset;
+    background-color: #26241d;
+    color: #ebe6d6 !important;
+}
+
+.retro-input {
+    background-color: #f5f1e4;
+    color: #161511;
+    border: 1px inset #7c7563;
+    padding: 3px 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.86rem;
+}
+
+.retro-hr {
+    border: 0;
+    border-top: 1px solid #8a826e;
+    border-bottom: 1px solid #f4efe0;
+    margin: 10px 0;
+}
+
+.archive-page {
+    gap: 10px;
+}
+
+.archive-stats-box,
+.archive-discovered-panel,
+.archive-entry,
+.sec00-fieldset,
+.sector-key-card,
+.intercept-card {
+    background-color: #e5decb;
+    border: 1px solid var(--border-color);
+}
+
+.archive-entry {
+    background-color: var(--surface);
+    padding: 8px 10px;
+}
+
+.archive-entry:hover {
+    border-color: var(--border-dark);
+}
+
+.archive-cat-pill {
+    background: #ded7c3;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    outline: 0;
+    padding: 2px 7px;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 0.82rem;
+}
+
+.archive-cat-pill.active {
+    background: #26241d;
+    color: #ebe6d6;
+    border-color: #161511;
+}
+
+.archive-hidden-badge {
+    background: #26241d;
+    color: #ebe6d6;
+    border: 1px solid #161511;
+}
+
+.archive-hidden-badge:hover {
+    background: #3d3a2f;
+}
+
+.retro-table {
+    background: var(--surface);
+    border-collapse: collapse;
+}
+
+.retro-table th {
+    background: var(--surface-muted);
+    border: 1px solid var(--border-color);
+}
+
+.retro-table td {
+    border: 1px solid #a8a08a;
+}
+
+.cipher-stage-row {
+    background: #dfd8c3;
+    border: 1px solid var(--border-color);
+}
+
+.cipher-chip,
+.clue-chip,
+.encrypted-brand-chip {
+    background: #dfd8c3;
+    border: 1px solid #7d7561;
+    color: #161511;
+}
+
+.cipher-chip:hover,
+.clue-chip:hover {
+    background: #d3cbb2;
+    border-color: #161511;
+}
+
+.intercept-card.user-capture {
+    background: #dce3d5;
+    border-color: #4f6b4b;
+}
+
+/* Старий табличний підвал, бейджі та лічильник */
+footer {
+    width: calc(100% - 24px);
+    max-width: 980px;
+    margin: 16px auto 20px;
+    padding: 12px 14px;
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border-color);
+    border-top: 3px double #756d5b;
+    font-size: 0.86rem;
+}
+
+footer p {
+    width: 100%;
+    margin: 0 auto 10px;
+}
+
+.footer-a {
+    width: 100%;
+    gap: 6px 14px;
+    font-size: 0.84rem;
+}
+
+.retro-hit-counter {
+    background: #171612;
+    color: #b9c99b;
+    border: 1px inset #6b6453;
+    padding: 2px 8px;
+}
+
+.retro-badge-88 {
+    background: #d8d1bc;
+    border: 1px solid #756d5b;
+    outline: 0;
+    color: #26241d;
+    width: auto;
+    min-width: 92px;
+    height: 30px;
+    padding: 2px 7px;
+    font-size: 0.6rem;
+    white-space: nowrap;
+}
+
+.retro-badge-link {
+    background: #26241d;
+    color: #e5dec8 !important;
+    border-color: #161511;
+}
+
+/* Мобільна адаптивність для 1998-макета */
+@media (max-width: 760px) {
+    header,
+    .mw-content-container,
+    footer {
+        width: calc(100% - 14px);
+    }
+
+    .main-card {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .right {
+        border-left: 0;
+        border-top: 1px dotted #a8a08a;
+        padding-left: 0;
+        padding-top: 8px;
+        width: 100%;
+    }
+
+    .wiki-main-page-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 10px 12px;
+    }
+
+    .form {
+        min-width: 0;
+        width: 100%;
+    }
+}
