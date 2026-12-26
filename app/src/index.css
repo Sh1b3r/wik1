@@ -4170,3 +4170,32 @@ footer p {
     line-height: 1.5;
     color: #000000;
 }
+
+.mic-level-row {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8rem;
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mic-level-bar {
+    color: #006600;
+    letter-spacing: 0.04em;
+}
+
+.mic-live-transcript {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    color: #000000;
+    background: #ffffff;
+    border: 1px dotted #808080;
+    padding: 4px 8px;
+}
+
+.intercept-del-btn {
+    margin-left: auto;
+    font-size: 0.74rem;
+    padding: 0 2px;
+}

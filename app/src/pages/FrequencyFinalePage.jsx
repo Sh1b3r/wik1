@@ -71,6 +71,9 @@ export default function FrequencyFinalePage() {
         return `${import.meta.env.BASE_URL}audio/response-0000-${initLang}.mp3`
     })
     const [lastSavedAudioUrl, setLastSavedAudioUrl] = useState('')
+    const [lastSavedTranscript, setLastSavedTranscript] = useState('')
+    const [micLevel, setMicLevel] = useState(0)
+    const [liveTranscript, setLiveTranscript] = useState('')
     const [finaleOpen, setFinaleOpen] = useState(() => isFinaleUnlocked())
     const [overrideInput, setOverrideInput] = useState('')
     const [overrideErr, setOverrideErr] = useState(false)
@@ -80,6 +83,7 @@ export default function FrequencyFinalePage() {
     const canvasRef = useRef(null)
     const rafRef = useRef(null)
     const recorderRef = useRef(null)
+    const stoppingRef = useRef(false)
     const streamRef = useRef(null)
     const chunksRef = useRef([])
     const recordStartRef = useRef(0)
@@ -87,6 +91,8 @@ export default function FrequencyFinalePage() {
     const autoStopTimerRef = useRef(null)
     const micAudioCtxRef = useRef(null)
     const analyserRef = useRef(null)
+    const recognitionRef = useRef(null)
+    const liveTranscriptRef = useRef('')
     const speechStopRef = useRef(null)
     const lineTimersRef = useRef([])
     const keyDownAtRef = useRef(0)
@@ -125,6 +131,12 @@ export default function FrequencyFinalePage() {
             clearTimeout(autoStopTimerRef.current)
             autoStopTimerRef.current = null
         }
+        if (recognitionRef.current) {
+            const oldRec = recognitionRef.current
+            recognitionRef.current = null
+            try { oldRec.stop() } catch { /* ignore */ }
+        }
+        setMicLevel(0)
         if (streamRef.current) {
             streamRef.current.getTracks().forEach((tr) => {
                 try { tr.stop() } catch { /* ignore */ }
@@ -308,11 +320,35 @@ export default function FrequencyFinalePage() {
     }
 
     const handleStopRecording = () => {
+        if (stoppingRef.current) return
+        stoppingRef.current = true
         unlockRadioAudio()
+        if (tickTimerRef.current) {
+            clearInterval(tickTimerRef.current)
+            tickTimerRef.current = null
+        }
+        if (autoStopTimerRef.current) {
+            clearTimeout(autoStopTimerRef.current)
+            autoStopTimerRef.current = null
+        }
         const rec = recorderRef.current
         if (rec && rec.state !== 'inactive') {
             try { rec.stop() } catch { /* ignore */ }
         }
+    }
+
+    const formatMicError = (err) => {
+        const name = err?.name || ''
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+            return 'Доступ до мікрофона заборонено браузером — натисніть іконку замка/мікрофона біля адресного рядка, дозвольте мікрофон і натисніть «Записати голос» ще раз.'
+        }
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+            return 'Мікрофон не знайдено — перевірте підключення мікрофона в Windows.'
+        }
+        if (name === 'NotReadableError' || name === 'AbortError') {
+            return 'Мікрофон зайнятий іншою програмою — закрийте її та спробуйте знову.'
+        }
+        return `Не вдалося відкрити мікрофон (${name || 'error'}).`
     }
 
     const handleStartRecording = async () => {
@@ -328,15 +364,24 @@ export default function FrequencyFinalePage() {
             !navigator.mediaDevices?.getUserMedia ||
             typeof MediaRecorder === 'undefined'
         ) {
-            setMicError('Мікрофон недоступний — активний телеграфний канал (CW / текст).')
+            setMicError('Мікрофон недоступний у цьому браузері — перевірте дозволи або використайте телеграф нижче.')
             return
         }
 
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true,
+                },
+            })
             streamRef.current = stream
             chunksRef.current = []
+            liveTranscriptRef.current = ''
+            setLiveTranscript('')
 
+            let levelDataBuf = null
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext
                 if (AudioCtx) {
@@ -347,8 +392,32 @@ export default function FrequencyFinalePage() {
                     src.connect(analyser)
                     micAudioCtxRef.current = aCtx
                     analyserRef.current = analyser
+                    levelDataBuf = new Uint8Array(analyser.frequencyBinCount)
                 }
             } catch { /* ignore visualizer errors */ }
+
+            // Живе розпізнавання мови (прогресивне покращення)
+            try {
+                const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition
+                if (SpeechRec) {
+                    const sr = new SpeechRec()
+                    sr.lang = audioLang === 'en' ? 'en-US' : 'ru-RU'
+                    sr.interimResults = true
+                    sr.continuous = true
+                    sr.onresult = (ev) => {
+                        let txt = ''
+                        for (let i = 0; i < ev.results.length; i++) {
+                            txt += `${ev.results[i][0]?.transcript || ''} `
+                        }
+                        const cleaned = txt.replace(/\s+/g, ' ').trim()
+                        liveTranscriptRef.current = cleaned
+                        setLiveTranscript(cleaned)
+                    }
+                    sr.onerror = () => {}
+                    recognitionRef.current = sr
+                    sr.start()
+                }
+            } catch { /* ignore speech recognition errors */ }
 
             const mimeType = pickBestAudioMime()
             const recorder = mimeType
@@ -360,18 +429,34 @@ export default function FrequencyFinalePage() {
             }
 
             recorder.onstop = async () => {
+                if (!recorderRef.current) return
                 const durSec = Math.max(0.5, (Date.now() - recordStartRef.current) / 1000)
                 const finalMime = recorder.mimeType || mimeType || 'audio/webm'
-                const blob = chunksRef.current.length > 0
-                    ? new Blob(chunksRef.current, { type: finalMime })
-                    : createMorseWavBlob('SOS')
-                stopMicResources()
+                const capturedChunks = [...chunksRef.current]
+                const spokenText = liveTranscriptRef.current.trim() || callText.trim() || 'Живий голосовий запис'
                 recorderRef.current = null
+                stoppingRef.current = false
+                chunksRef.current = []
+                stopMicResources()
                 setElapsedSec(0)
+
+                if (capturedChunks.length === 0) {
+                    setStatus('idle')
+                    setMicError('Запис вийшов порожнім — утримуйте запис щонайменше 1 секунду і скажіть щось у мікрофон.')
+                    return
+                }
+
+                const blob = new Blob(capturedChunks, { type: finalMime })
+                if (blob.size < 256) {
+                    setStatus('idle')
+                    setMicError('Запис вийшов порожнім — утримуйте запис щонайменше 1 секунду і скажіть щось у мікрофон.')
+                    return
+                }
 
                 try {
                     setLastSavedAudioUrl(URL.createObjectURL(blob))
                 } catch { /* ignore */ }
+                setLastSavedTranscript(spokenText)
 
                 // Сразу показываем ответ и запускаем воспроизведение
                 triggerIncomingResponse('voice')
@@ -380,7 +465,7 @@ export default function FrequencyFinalePage() {
                     blob,
                     durationSec: durSec,
                     mode: 'voice',
-                    callText: callText.trim() || 'голосовий виклик',
+                    callText: spokenText,
                     frequency: FREQUENCY_LABEL,
                     sessionId: profile.id,
                     mimeType: finalMime,
@@ -393,37 +478,52 @@ export default function FrequencyFinalePage() {
             }
 
             recorderRef.current = recorder
+            stoppingRef.current = false
             recordStartRef.current = Date.now()
             setElapsedSec(0)
             setStatus('recording')
-            recorder.start()
+            recorder.start(250)
 
             tickTimerRef.current = setInterval(() => {
                 setElapsedSec((Date.now() - recordStartRef.current) / 1000)
+                if (analyserRef.current && levelDataBuf) {
+                    analyserRef.current.getByteTimeDomainData(levelDataBuf)
+                    let sumSq = 0
+                    for (let i = 0; i < levelDataBuf.length; i++) {
+                        const v = (levelDataBuf[i] - 128) / 128
+                        sumSq += v * v
+                    }
+                    const rms = Math.sqrt(sumSq / levelDataBuf.length)
+                    setMicLevel(Math.min(100, Math.round(rms * 360)))
+                }
             }, 100)
             autoStopTimerRef.current = setTimeout(() => {
                 handleStopRecording()
             }, MAX_RECORD_MS)
-        } catch {
+        } catch (err) {
             stopMicResources()
             setStatus('idle')
-            setMicError('Мікрофон недоступний — активний телеграфний канал (CW / текст).')
+            setMicError(formatMicError(err))
         }
     }
 
     const handleTelegraphTransmit = (e) => {
         if (e) e.preventDefault()
         unlockRadioAudio()
-        const msg = callText.trim() || 'SOS'
+        const msg = callText.trim()
         playCwBeep(680, 95)
+
+        triggerIncomingResponse(msg ? 'telegraph' : 'ping')
+
+        // Зберігаємо CW-запис лише якщо користувач справді ввів текст або натискав ключ CW
+        if (!msg) return
 
         const wavBlob = createMorseWavBlob(msg)
         const approxDur = Math.max(1.8, Math.min(7.5, wavBlob.size / 16000))
         try {
             setLastSavedAudioUrl(URL.createObjectURL(wavBlob))
         } catch { /* ignore */ }
-
-        triggerIncomingResponse('telegraph')
+        setLastSavedTranscript(msg)
 
         saveInterceptRecording({
             blob: wavBlob,
@@ -615,7 +715,23 @@ export default function FrequencyFinalePage() {
                         >
                             {status === 'recording' ? '[ ■ ПЕРЕДАТИ В ЕФІР ]' : '[ ● ЗАПИСАТИ ГОЛОС ]'}
                         </button>
+                        {status === 'recording' && (
+                            <span className="mic-level-row" aria-label={`Рівень мікрофона ${micLevel}%`}>
+                                MIC:{' '}
+                                <span className="mic-level-bar">
+                                    {'▮'.repeat(Math.round(micLevel / 12.5))}
+                                    {'▯'.repeat(Math.max(0, 8 - Math.round(micLevel / 12.5)))}
+                                </span>{' '}
+                                {elapsedSec.toFixed(1)}s
+                            </span>
+                        )}
                     </div>
+
+                    {status === 'recording' && liveTranscript && (
+                        <div className="mic-live-transcript" aria-live="polite">
+                            «{liveTranscript}»
+                        </div>
+                    )}
 
                     {micError && (
                         <div className="frequency-mic-fallback" role="status">
@@ -658,10 +774,17 @@ export default function FrequencyFinalePage() {
                 {lastSavedAudioUrl && (
                     <div className="intercept-card user-capture">
                         <div className="intercept-meta-row">
-                            <strong>Твоя передача збережена</strong>
+                            <strong>
+                                {lastSavedMode === 'voice'
+                                    ? 'Твій живий голос збережено в «Перехоплених записах»'
+                                    : 'Твоя телеграма збережена'}
+                            </strong>
                             <span>{FREQUENCY_LABEL}</span>
-                            <span>{lastSavedMode === 'voice' ? 'VOICE' : 'CW'}</span>
+                            <span>{lastSavedMode === 'voice' ? 'LIVE VOICE' : 'CW'}</span>
                         </div>
+                        {lastSavedTranscript && (
+                            <p className="intercept-transcript">«{lastSavedTranscript}»</p>
+                        )}
                         <audio controls preload="metadata" src={lastSavedAudioUrl} className="intercept-audio" />
                     </div>
                 )}

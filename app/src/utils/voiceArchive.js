@@ -391,6 +391,24 @@ export function createIncomingResponseWavBlob() {
     return new Blob([buffer], { type: 'audio/wav' })
 }
 
+export async function deleteInterceptRecording(id) {
+    if (!id) return
+    const filtered = readMetaFallback().filter((m) => m.id !== id)
+    writeMetaFallback(filtered)
+    try {
+        const db = await openDb()
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite')
+            tx.objectStore(STORE_NAME).delete(id)
+            tx.oncomplete = () => resolve()
+            tx.onerror = () => reject(tx.error)
+        })
+        db.close()
+    } catch {
+        // ignore
+    }
+}
+
 export async function clearInterceptRecordings() {
     writeMetaFallback([])
     try {

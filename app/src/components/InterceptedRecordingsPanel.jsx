@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
     PREEXISTING_INTERCEPTS,
     clearInterceptRecordings,
+    deleteInterceptRecording,
     loadInterceptRecordings,
 } from '../utils/voiceArchive.js'
 import { playSyntheticIntercept } from '../utils/radioSynth.js'
@@ -70,6 +71,16 @@ export default function InterceptedRecordingsPanel() {
         })
     }
 
+    const handleDeleteOne = async (id) => {
+        if (playingId === id && stopRef.current) {
+            stopRef.current()
+            stopRef.current = null
+            setPlayingId(null)
+        }
+        await deleteInterceptRecording(id)
+        setRecordings((prev) => prev.filter((r) => r.id !== id))
+    }
+
     const handleClear = async () => {
         if (stopRef.current) {
             stopRef.current()
@@ -115,9 +126,17 @@ export default function InterceptedRecordingsPanel() {
                                 <div className="intercept-meta-row">
                                     <strong>ПЕРЕХОПЛЕННЯ #{num}</strong>
                                     <span>{rec.frequency || '0000.00 kHz'}</span>
-                                    <span>{rec.mode === 'voice' ? 'VOICE' : 'CW'}</span>
+                                    <span>{rec.mode === 'voice' ? 'LIVE VOICE' : 'CW'}</span>
                                     <span>{rec.durationSec ? `${rec.durationSec.toFixed(1)}s` : '—'}</span>
                                     <span className="intercept-stamp">00:61 // {rec.sessionId || 'СЕСІЯ'}</span>
+                                    <button
+                                        type="button"
+                                        className="quiet-link-btn intercept-del-btn"
+                                        title="Видалити запис"
+                                        onClick={() => handleDeleteOne(rec.id)}
+                                    >
+                                        [ ✕ ]
+                                    </button>
                                 </div>
                                 {rec.callText && (
                                     <p className="intercept-transcript">«{rec.callText}»</p>
@@ -179,7 +198,9 @@ export default function InterceptedRecordingsPanel() {
             {recordings.length > 0 && (
                 <div className="intercepts-footer-note">
                     <span>
-                        У цьому реєстрі зафіксовано ваш голос серед інших викликів. Ви не самі на частоті.
+                        {recordings.some((r) => r.mode === 'voice')
+                            ? 'У цьому реєстрі зафіксовано ваш живий голос серед інших викликів.'
+                            : 'У цьому реєстрі збережено ваші локальні сигнали серед інших викликів.'}
                     </span>
                     <button type="button" className="quiet-link-btn" onClick={handleClear}>
                         [ ∅ очистити локальні записи ]
