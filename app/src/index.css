@@ -3305,21 +3305,22 @@ body::after {
 }
 
 /* ==========================================================================
-   1998 AUTHENTIC WEB 1.0 OVERHAUL
-   Повністю зістарений папір, 0px радіус, 0 тіней, 1px рамки, serif/mono.
+   AUTHENTIC EARLY-BROWSER WEB 1.0 STYLING
+   Реальні дефолтні кольори браузера (білий фон, системний сірий, #0000ee/#551a8b/#ba0000),
+   0px радіус, без штучної «жовтизни», сканів і віньєтки.
    Стилі гри (.speeder-game-wrapper) залишаються недоторканими.
    ========================================================================== */
 
 :root {
-    --bg-page: #d9d2be;
-    --surface: #ebe6d6;
-    --surface-muted: #e0d9c5;
-    --border-color: #8a826e;
-    --border-dark: #6b6453;
-    --text-main: #181713;
-    --a-color: #16326e;
-    --a-visited: #572b66;
-    --a-red: #8c1b1b;
+    --bg-page: #ffffff;
+    --surface: #ffffff;
+    --surface-muted: #f2f2f2;
+    --border-color: #a0a0a0;
+    --border-dark: #767676;
+    --text-main: #000000;
+    --a-color: #0000ee;
+    --a-visited: #551a8b;
+    --a-red: #ba0000;
 }
 
 html,
@@ -3338,31 +3339,13 @@ body :where(*):not(.speeder-game-wrapper, .speeder-game-wrapper *) {
     transition: none !important;
 }
 
-/* Дуже легка текстура зістареного паперу / ЕЛТ-монітора */
+/* Без штучної текстури сканів чи віньєтки — чиста сторінка браузера */
 body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9000;
-    background:
-        repeating-linear-gradient(
-            to bottom,
-            rgba(45, 38, 22, 0.024) 0px,
-            rgba(45, 38, 22, 0.024) 1px,
-            transparent 1px,
-            transparent 3px
-        ),
-        radial-gradient(ellipse at center, transparent 52%, rgba(56, 46, 26, 0.14) 100%);
+    display: none !important;
+    content: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body::after {
-        display: none;
-    }
-}
-
-/* Класичні гіперпосилання 1998 року */
+/* Справжні дефолтні гіперпосилання браузера */
 a {
     color: var(--a-color);
     text-decoration: underline;
@@ -3373,26 +3356,25 @@ a:visited {
 }
 
 a:hover {
-    color: #8c1414;
+    color: #cc0000;
     text-decoration: underline;
 }
 
 a.new,
 a.new:visited {
     color: var(--a-red);
-    text-decoration: underline dotted;
+    text-decoration: underline;
 }
 
-/* Прелоадер у стилі статичного HTML-дзеркала */
+/* Прелоадер */
 .preloader {
-    background-color: var(--bg-page);
+    background-color: #ffffff;
 }
 
 .preloader-box {
-    background: var(--surface);
-    border: 1px solid var(--border-dark);
-    outline: 3px double var(--border-color);
-    outline-offset: -5px;
+    background: #f2f2f2;
+    border: 2px outset #ffffff;
+    outline: 1px solid #767676;
     padding: 16px 24px;
 }
 
@@ -3400,14 +3382,14 @@ a.new:visited {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 1.25rem;
     font-variant: small-caps;
-    letter-spacing: 0.06em;
-    color: var(--text-main);
+    letter-spacing: 0.04em;
+    color: #000000;
 }
 
 .preloader-sub {
     font-family: "Courier New", Courier, monospace;
     font-size: 0.75rem;
-    color: #4f4a3c;
+    color: #555555;
 }
 
 /* Компактна ширина сторінки та статична (не липка) шапка */
@@ -3420,7 +3402,7 @@ header {
     gap: 8px 14px;
     background-color: var(--surface-muted);
     border: 1px solid var(--border-color);
-    border-bottom: 3px double #756d5b;
+    border-bottom: 1px solid #808080;
     flex-wrap: wrap;
 }
 
@@ -3428,15 +3410,15 @@ header h1 {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 1.55rem;
     font-variant: small-caps;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     font-weight: bold;
-    color: #11100c;
+    color: #000000;
 }
 
 .header-tagline {
     font-family: "Courier New", Courier, monospace;
     font-size: 0.72rem;
-    color: #4b4639;
+    color: #444444;
 }
 
 .header-nav {
@@ -3445,11 +3427,11 @@ header h1 {
 }
 
 .retro-pipe {
-    color: #7d7561;
+    color: #808080;
     font-family: "Courier New", Courier, monospace;
 }
 
-/* Класична форма пошуку HTML 3.2 (без сучасних SVG-іконок) */
+/* Класична форма пошуку HTML 3.2 */
 .form {
     height: auto;
     width: auto;
@@ -3468,9 +3450,9 @@ header h1 {
 }
 
 .form input {
-    background: #f5f1e4;
-    border: 1px inset #7c7563;
-    color: #161511;
+    background: #ffffff;
+    border: 2px inset #a0a0a0;
+    color: #000000;
     padding: 3px 6px;
     font-family: "Courier New", Courier, monospace;
     font-size: 13px;
@@ -3479,11 +3461,11 @@ header h1 {
 }
 
 .form input::placeholder {
-    color: #6d6654;
+    color: #767676;
 }
 
 .search-go-btn {
-    padding: 3px 8px !important;
+    padding: 2px 8px !important;
     height: 26px;
     font-family: "Times New Roman", Times, Georgia, serif !important;
     font-size: 0.84rem !important;
@@ -3493,10 +3475,10 @@ header h1 {
 }
 
 .mobile-search-toggle {
-    background: #d8d1bc;
-    border: 1px outset #f5f1e4;
-    outline: 1px solid #6b6453;
-    color: #161511;
+    background: #e4e4e4;
+    border: 2px outset #ffffff;
+    outline: 1px solid #767676;
+    color: #000000;
     font-family: "Courier New", Courier, monospace;
     font-size: 0.78rem;
     width: auto;
@@ -3505,40 +3487,40 @@ header h1 {
 }
 
 .search-suggestions {
-    background: var(--surface);
-    border: 1px solid var(--border-dark);
+    background: #ffffff;
+    border: 1px solid #767676;
     top: calc(100% + 2px);
 }
 
 .search-suggestion-item {
-    background: var(--surface);
-    color: var(--a-color);
+    background: #ffffff;
+    color: #0000ee;
     font-family: "Times New Roman", Times, Georgia, serif;
-    border-bottom: 1px dotted #a8a08a;
+    border-bottom: 1px dotted #c0c0c0;
     padding: 4px 8px;
 }
 
 .search-suggestion-item:hover {
-    background: #26241d;
-    color: #ebe6d6;
+    background: #000080;
+    color: #ffffff;
 }
 
 .search-suggestion-item:hover .suggestion-cat {
-    color: #cfc7b2;
+    color: #dcdcdc;
 }
 
 .search-suggestion-all {
-    background: var(--surface-muted);
-    color: var(--a-color);
+    background: #f2f2f2;
+    color: #0000ee;
     font-family: "Courier New", Courier, monospace;
     font-size: 0.76rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid #a0a0a0;
 }
 
 .search-error {
-    background: #efe5d8;
-    border: 1px solid #8c1b1b;
-    color: #8c1b1b;
+    background: #fff4f4;
+    border: 1px solid #ba0000;
+    color: #ba0000;
     font-family: "Courier New", Courier, monospace;
     font-size: 0.78rem;
 }
@@ -3560,8 +3542,8 @@ header h1 {
     margin-top: 10px;
     padding: 10px 12px;
     gap: 14px;
-    background-color: var(--surface);
-    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    border: 1px solid #b0b0b0;
     font-size: 0.94rem;
     align-items: stretch;
 }
@@ -3570,7 +3552,7 @@ header h1 {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 1.38rem;
     margin: 0 0 4px 0;
-    border-bottom: 1px dotted #a8a08a;
+    border-bottom: 1px dotted #c0c0c0;
     padding-bottom: 3px;
 }
 
@@ -3581,7 +3563,7 @@ header h1 {
 }
 
 .right {
-    border-left: 1px solid #a8a08a;
+    border-left: 1px solid #c0c0c0;
     padding-left: 14px;
     display: flex;
     flex-direction: column;
@@ -3590,10 +3572,10 @@ header h1 {
     font-size: 0.84rem;
 }
 
-/* Плоска таблична смуга категорій на головній (без сучасних «пігулок») */
+/* Плоска таблична смуга категорій на головній */
 .home-categories-bar {
-    background-color: var(--surface-muted);
-    border: 1px solid var(--border-color);
+    background-color: #f2f2f2;
+    border: 1px solid #a0a0a0;
     padding: 6px 10px;
     margin: 10px 0;
     display: flex;
@@ -3622,13 +3604,13 @@ header h1 {
 
 .home-category-chip:hover {
     background: transparent;
-    color: #8c1414;
+    color: #cc0000;
 }
 
 .home-cat-count {
     font-family: "Courier New", Courier, monospace;
     font-size: 0.78rem;
-    color: #4a4538;
+    color: #555555;
     margin-left: 2px;
 }
 
@@ -3653,8 +3635,8 @@ header h1 {
 .grid-block-left,
 .grid-block-right,
 .grid-block-bottom {
-    background-color: var(--surface);
-    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    border: 1px solid #b0b0b0;
     padding: 9px 11px;
     font-size: 0.94rem;
 }
@@ -3667,7 +3649,7 @@ header h1 {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 1.04rem;
     font-weight: bold;
-    border-bottom: 1px dotted #b4ac96;
+    border-bottom: 1px dotted #d0d0d0;
     padding-bottom: 3px;
     margin-bottom: 5px;
     text-align: left;
@@ -3685,14 +3667,14 @@ header h1 {
     font-size: 0.92rem;
 }
 
-/* Сторінка статті — суворий друкований аркуш 1998 року */
+/* Сторінка статті — чиста HTML-сторінка браузера */
 .content {
     width: 100%;
     max-width: 980px;
     margin: 10px auto;
     padding: 14px 18px;
-    background-color: var(--surface);
-    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    border: 1px solid #b0b0b0;
     gap: 0.8rem;
     font-size: 0.98rem;
 }
@@ -3700,19 +3682,19 @@ header h1 {
 .content h1 {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 1.5rem;
-    border-bottom: 3px double #756d5b;
+    border-bottom: 1px solid #808080;
     padding-bottom: 4px;
     margin: 0 0 8px 0;
-    color: #11100c;
+    color: #000000;
 }
 
 .content h2 {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 1.15rem;
-    border-bottom: 1px solid #968e78;
+    border-bottom: 1px solid #b0b0b0;
     padding-bottom: 3px;
     margin: 12px 0 6px 0;
-    color: #11100c;
+    color: #000000;
 }
 
 .content p {
@@ -3724,25 +3706,25 @@ header h1 {
 .wiki-site-sub {
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 0.84rem;
-    color: #4f4a3c;
-    border-bottom: 1px dotted #b4ac96;
+    color: #444444;
+    border-bottom: 1px dotted #c8c8c8;
     padding-bottom: 4px;
     margin-bottom: 2px;
 }
 
-/* Повна відсутність зображень у статтях/картках (навіть якщо щось залишиться в розмітці) */
+/* Повна відсутність зображень у статтях/картках */
 .wiki-thumb,
 .block-img,
 .encyclopedia-card-image img {
     display: none !important;
 }
 
-/* Гармонізація кнопок, інпутів, архіву та таблиць у стилі HTML 3.2 */
+/* Справжні системні кнопки й поля введення (HTML 3.2 / Win98) */
 .retro-btn {
-    background-color: #d8d1bc;
-    color: #161511 !important;
-    border: 1px outset #f5f1e4;
-    outline: 1px solid #6b6453;
+    background-color: #e4e4e4;
+    color: #000000 !important;
+    border: 2px outset #ffffff;
+    outline: 1px solid #767676;
     padding: 3px 9px;
     font-family: "Courier New", Courier, monospace;
     font-size: 0.8rem;
@@ -3750,20 +3732,20 @@ header h1 {
 }
 
 .retro-btn:hover {
-    background-color: #e3ddc9;
+    background-color: #eeeeee;
 }
 
 .retro-btn:active,
 .retro-btn.active {
     border-style: inset;
-    background-color: #26241d;
-    color: #ebe6d6 !important;
+    background-color: #cccccc;
+    color: #000000 !important;
 }
 
 .retro-input {
-    background-color: #f5f1e4;
-    color: #161511;
-    border: 1px inset #7c7563;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px inset #a0a0a0;
     padding: 3px 6px;
     font-family: "Courier New", Courier, monospace;
     font-size: 0.86rem;
@@ -3771,8 +3753,8 @@ header h1 {
 
 .retro-hr {
     border: 0;
-    border-top: 1px solid #8a826e;
-    border-bottom: 1px solid #f4efe0;
+    border-top: 1px solid #a0a0a0;
+    border-bottom: 1px solid #ffffff;
     margin: 10px 0;
 }
 
@@ -3782,27 +3764,27 @@ header h1 {
 
 .archive-stats-box,
 .archive-discovered-panel,
-.archive-entry,
 .sec00-fieldset,
 .sector-key-card,
 .intercept-card {
-    background-color: #e5decb;
-    border: 1px solid var(--border-color);
+    background-color: #f5f5f5;
+    border: 1px solid #a0a0a0;
 }
 
 .archive-entry {
-    background-color: var(--surface);
+    background-color: #ffffff;
+    border: 1px solid #b0b0b0;
     padding: 8px 10px;
 }
 
 .archive-entry:hover {
-    border-color: var(--border-dark);
+    border-color: #767676;
 }
 
 .archive-cat-pill {
-    background: #ded7c3;
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
+    background: #e4e4e4;
+    color: #000000;
+    border: 1px solid #a0a0a0;
     outline: 0;
     padding: 2px 7px;
     font-family: "Times New Roman", Times, Georgia, serif;
@@ -3810,60 +3792,60 @@ header h1 {
 }
 
 .archive-cat-pill.active {
-    background: #26241d;
-    color: #ebe6d6;
-    border-color: #161511;
+    background: #000080;
+    color: #ffffff;
+    border-color: #000080;
 }
 
 .archive-hidden-badge {
-    background: #26241d;
-    color: #ebe6d6;
-    border: 1px solid #161511;
+    background: #333333;
+    color: #ffffff;
+    border: 1px solid #000000;
 }
 
 .archive-hidden-badge:hover {
-    background: #3d3a2f;
+    background: #555555;
 }
 
 .retro-table {
-    background: var(--surface);
+    background: #ffffff;
     border-collapse: collapse;
 }
 
 .retro-table th {
-    background: var(--surface-muted);
-    border: 1px solid var(--border-color);
+    background: #f2f2f2;
+    border: 1px solid #a0a0a0;
 }
 
 .retro-table td {
-    border: 1px solid #a8a08a;
+    border: 1px solid #c0c0c0;
 }
 
 .cipher-stage-row {
-    background: #dfd8c3;
-    border: 1px solid var(--border-color);
+    background: #f2f2f2;
+    border: 1px solid #a0a0a0;
 }
 
 .cipher-chip,
 .clue-chip,
 .encrypted-brand-chip {
-    background: #dfd8c3;
-    border: 1px solid #7d7561;
-    color: #161511;
+    background: #f2f2f2;
+    border: 1px solid #a0a0a0;
+    color: #000000;
 }
 
 .cipher-chip:hover,
 .clue-chip:hover {
-    background: #d3cbb2;
-    border-color: #161511;
+    background: #e4e4e4;
+    border-color: #000000;
 }
 
 .intercept-card.user-capture {
-    background: #dce3d5;
-    border-color: #4f6b4b;
+    background: #eef5ee;
+    border-color: #4a7a4a;
 }
 
-/* Старий табличний підвал, бейджі та лічильник */
+/* Підвал, класичні бейджі та лічильник */
 footer {
     width: calc(100% - 24px);
     max-width: 980px;
@@ -3871,7 +3853,7 @@ footer {
     padding: 12px 14px;
     background-color: var(--surface-muted);
     border: 1px solid var(--border-color);
-    border-top: 3px double #756d5b;
+    border-top: 1px solid #808080;
     font-size: 0.86rem;
 }
 
@@ -3887,17 +3869,17 @@ footer p {
 }
 
 .retro-hit-counter {
-    background: #171612;
-    color: #b9c99b;
-    border: 1px inset #6b6453;
+    background: #000000;
+    color: #00dd00;
+    border: 2px inset #808080;
     padding: 2px 8px;
 }
 
 .retro-badge-88 {
-    background: #d8d1bc;
-    border: 1px solid #756d5b;
+    background: #e4e4e4;
+    border: 1px solid #767676;
     outline: 0;
-    color: #26241d;
+    color: #000000;
     width: auto;
     min-width: 92px;
     height: 30px;
@@ -3907,12 +3889,12 @@ footer p {
 }
 
 .retro-badge-link {
-    background: #26241d;
-    color: #e5dec8 !important;
-    border-color: #161511;
+    background: #000080;
+    color: #ffffff !important;
+    border-color: #000080;
 }
 
-/* Мобільна адаптивність для 1998-макета */
+/* Мобільна адаптивність */
 @media (max-width: 760px) {
     header,
     .mw-content-container,
@@ -3927,7 +3909,7 @@ footer p {
 
     .right {
         border-left: 0;
-        border-top: 1px dotted #a8a08a;
+        border-top: 1px dotted #c0c0c0;
         padding-left: 0;
         padding-top: 8px;
         width: 100%;
@@ -3949,8 +3931,8 @@ footer p {
 
 /* Інструкція та автопідбір у Дешифраторі */
 .machine-guide-box {
-    background: #e3dcc8;
-    border: 1px solid #8a826e;
+    background: #f5f5f5;
+    border: 1px solid #a0a0a0;
     padding: 8px 14px;
     font-size: 0.88rem;
     line-height: 1.48;
@@ -3967,20 +3949,20 @@ footer p {
 
 .res-label {
     font-size: 0.78rem;
-    color: #3f3b30;
+    color: #333333;
     margin-right: 3px;
 }
 
 .res-match {
     font-size: 0.74rem;
     font-weight: bold;
-    color: #1b5c29;
+    color: #006600;
     margin-left: 4px;
 }
 
 .autoscan-panel {
-    background: #e5decb;
-    border: 1px solid #8a826e;
+    background: #f5f5f5;
+    border: 1px solid #a0a0a0;
     padding: 8px 10px;
     display: flex;
     flex-direction: column;
@@ -3991,13 +3973,13 @@ footer p {
     font-family: "Courier New", Courier, monospace;
     font-size: 0.8rem;
     font-weight: bold;
-    color: #26241d;
+    color: #000000;
 }
 
 .autoscan-empty {
     font-family: "Courier New", Courier, monospace;
     font-size: 0.8rem;
-    color: #555042;
+    color: #555555;
 }
 
 .autoscan-row {
@@ -4006,14 +3988,14 @@ footer p {
     align-items: center;
     gap: 6px 10px;
     padding: 5px 7px;
-    background: #ebe6d6;
-    border: 1px dotted #8a826e;
+    background: #ffffff;
+    border: 1px dotted #a0a0a0;
     font-family: "Courier New", Courier, monospace;
     font-size: 0.8rem;
 }
 
 .autoscan-score {
-    color: #1b5c29;
+    color: #006600;
     letter-spacing: 0.04em;
     flex-shrink: 0;
 }
@@ -4022,5 +4004,5 @@ footer p {
     flex: 1 1 180px;
     min-width: 120px;
     overflow-wrap: anywhere;
-    color: #181713;
+    color: #000000;
 }
